@@ -56,7 +56,7 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 | 🟢 | **[Log curves and colour spaces](docs/features/log.md)** | Two more Log types, each a log curve together with its own colour space: S-Log3 with S-Gamut3.Cine, and Log3G10 with REDWideGamutRGB, next to the stock N-Log with BT.2020. Choosing a Log type changes both the curve and the colour space of the recording. View assist for each | Test recordings in all three Log types decode with the right metadata. Colour and view assist should still be checked on a real camera |
 | 🟢 | **[RAW pre-capture](docs/features/precapture.md)** | C15 and C30 pre-release bursts saved as RAW, RAW+JPEG or JPEG (stock saves JPEG only), following the ordinary Image quality setting | C15 and C30 bursts write one RAW file per frame, each with its previews, next to the JPEG when both are chosen |
 | 🟢 | **[High ISO NR in N-Log](docs/features/nlog-nr.md)** | The High ISO NR setting works in N-Log for H.265 and ProRes 422 HQ (stock greys it out), with the noise reduction tables Nikon made for N-Log in the ZR's firmware 2.00 | The menu row is available, the chosen level reaches the noise reduction, and the tables in use match the ZR's. How it looks can only be judged on a camera |
-| 🟡 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00 | The build sends the setting each time the camera sets up the sensor's readout for live view. The emulator has no image sensor, so the effect comes from a temporary test on a real camera |
+| 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00 | The build sends the setting each time the camera sets up the sensor's readout for live view. The emulator has no image sensor, so the effect comes from a temporary test on a real camera |
 
 🟢 works in the emulator · 🟡 partly working · 🔧 in progress, not in the current build
 
@@ -87,7 +87,6 @@ These are in no particular order. Items marked *feasibility* first need research
 - IBIS/VR for video: find and eliminate hitching
 
 **Image quality**
-- Optimized noise reduction for stills and video
 - DGO mode for stills and video (stretch goal)
 
 **Stills**

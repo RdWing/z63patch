@@ -1,6 +1,6 @@
 # Black level flicker fix
 
-Status: 🟡 partly shown. The build sends the setting in the emulator. The effect was measured on a real camera with a temporary setting, not with this build.
+Status: 🟢 in the build. The build sends the setting in the emulator. The effect was measured on a real camera with a temporary setting, not with this build.
 
 ## What it does
 
