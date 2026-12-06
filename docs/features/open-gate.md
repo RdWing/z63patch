@@ -6,19 +6,19 @@ Status: 🟢 works in the emulator. Never run on a camera.
 
 The Z6III records video from a 16:9 window of its sensor. Open gate records the full 3:2 sensor height instead, so you get more image above and below the frame to reframe, stabilise or crop for vertical delivery later.
 
-Six frame sizes are added, all in N-RAW:
+Ten frame size and rate combinations are added, all in N-RAW:
 
 | Menu entry | Recorded size | Frame rates |
 | --- | --- | --- |
-| [FX 3:2] 6048x4032 | 6K, full sensor | 30p, 25p, 24p |
-| [FX 3:2] 4032x2688 | 4K, scaled from the full sensor | 30p, 25p, 24p |
+| [FX 3:2] 6048x4032 | 6K, full sensor | 60p, 50p, 30p, 25p, 24p |
+| [FX 3:2] 4032x2688 | 4K, scaled from the full sensor | 60p, 50p, 30p, 25p, 24p |
 
 ## How you use it
 
 Open gate is a frame size. With N-RAW as the file type, choose one of the `[FX 3:2]` entries in either place:
 
 - **Frame size/frame rate** in the video recording menu. The entries use the same 6K and 4K icons as the regular sizes, with an `[FX 3:2]` label.
-- The frame size control in the **i-menu**. The six 3:2 options come after the regular ones, and the line above the strip reads `[FX 3:2]` for them.
+- The frame size control in the **i-menu**. The 3:2 options come after the regular ones, and the line above the strip reads `[FX 3:2]` for them.
 
 Open gate is on only while a 3:2 frame size is selected. Choosing any regular frame size, in either place, or switching to another file type, turns it off.
 
@@ -31,9 +31,9 @@ When open gate is on:
 - Recorded files carry the full-frame size and crop information, so editing software sees a 3:2 clip.
 - It combines with [anamorphic desqueeze](desqueeze.md).
 
-<img src="../images/open-gate-frame-size-rows.png" alt="Six views of the Frame size/frame rate page with the [FX 3:2] 6048x4032 and 4032x2688 entries at 30p, 25p and 24p">
+<img src="../images/open-gate-frame-size-rows.png" alt="Six views (from the earlier build, before 60p and 50p were added) of the Frame size/frame rate page with the [FX 3:2] 6048x4032 and 4032x2688 entries at 30p, 25p and 24p">
 
-<sub>Emulator screenshot: the six `[FX 3:2]` entries on the Frame size/frame rate page, each highlighted in turn.</sub>
+<sub>Emulator screenshot: the `[FX 3:2]` entries at 30p, 25p and 24p on the Frame size/frame rate page, each highlighted in turn. This is from the earlier build; the current build also lists 60p and 50p.</sub>
 
 <img src="../images/open-gate-imenu-strip.png" alt="i-menu frame size strip with the title [FX 3:2] 6048x4032; 30p">
 
@@ -53,15 +53,19 @@ All in the emulator:
 - Live view, the recording border, AF areas and touch in 3:2, also with desqueeze.
 - Removing the card while open gate is on.
 - A short 6K 3:2 test clip with 6048x4032 size information in the file.
+- 6K 3:2 at 60p and 4K 3:2 at 50p: the rows appear, live view goes to 3:2, and short clips carry the right size and frame rate.
+- Switching the camera on with a 60p 3:2 size stored: 3:2 with the patch on, the regular 16:9 60p size without the arm file.
 
 The emulator stands in for the image sensor and the RAW encoder, so it can't judge the picture itself.
 
 ## Still unknown
 
 - Whether the real sensor and RAW encoder accept full-height readout at video frame rates. This is the biggest open question, and only a camera can answer it.
+- **60p and 50p.** At 60p the full-height frame is about 18% more pixels per second than the camera's own 6K 60p, which is more than this camera ever reads out or encodes on stock firmware. The data written to the card stays just under stock 6K 60p. Whether the sensor and the encoder keep up can only be shown on a camera.
+- Whether a proxy file is written at 60p and 50p.
 - Real-length clips, heat and sustained recording time.
-- Remaining-time and bitrate figures in the menus haven't been checked against real files.
+- Remaining-time and bitrate figures in the menus haven't been checked against real files. The remaining time shown is the camera's estimate for the matching 16:9 size.
 
 See also [known limits](../known-limits.md): after power-on in movie mode a stored 3:2 choice takes effect only at the next recording, lever move, card change or changed setting, and pressing OK on the highlighted regular size in the i-menu list doesn't switch 3:2 off.
 
-Open gate in H.265 and ProRes, and at 50p and 60p, isn't built. On paper the sensor timing and data rate for 50p/60p look sufficient.
+Open gate in H.265 and ProRes isn't in the build.

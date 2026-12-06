@@ -1,9 +1,6 @@
 # RAW pre-capture
 
-> [!NOTE]
-> **In progress: not in the current build yet.** RAW pre-capture worked in the emulator in an earlier build, as described below. It is being reworked to fit the current build, which doesn't contain it yet, so installing the current build won't give you this feature.
-
-Status: 🔧 in progress. Not in the current build. Earlier build tested in the emulator only. Never run on a camera.
+Status: 🟢 works in the emulator. Never run on a camera.
 
 ## What it does
 
@@ -13,20 +10,45 @@ With z63patch, C15 and C30 bursts can be saved as RAW, RAW+JPEG or JPEG.
 
 ## How you use it
 
-Select C15 or C30 in the release-mode bar, then set **Image quality** to the format you want. The burst follows that setting. Stock firmware uses a separate **Image quality (HSFC)** setting in these modes instead.
+Select C15 or C30 in the release-mode bar. The burst follows the camera's ordinary **Image quality** setting:
+
+| Image quality | What a C15 or C30 burst saves |
+| --- | --- |
+| RAW + JPEG | A RAW file and a JPEG for every frame |
+| RAW | A RAW file for every frame, no JPEG |
+| JPEG | JPEG only, exactly as stock |
+
+There is no extra menu row and no setting of the patch's own for this.
+
+## Why the RAW files are High efficiency
+
+Pre-capture RAW files are always High efficiency RAW. The camera already holds each frame of these bursts in that form, at about 3 bits per pixel, so the RAW file is that data as it is: nothing is compressed a second time and nothing is thrown away on the way to the card. A frame comes to roughly 9 MB. Choosing RAW + JPEG writes both files for each frame.
+
+High efficiency★ and lossless would mean holding larger frames, so fewer would fit in the buffer. They aren't offered for these bursts.
 
 ## Design notes
 
-The patch keeps the RAW frames the burst captures and writes each one as a normal NEF, alongside the JPEG when you ask for both. Files use the camera's usual names and folders, and playback shows them like any other RAW file.
+The camera's own file writer writes the RAW files. The patch keeps each frame's RAW data until that writer has used it and then lets the camera free it as usual. The patch itself writes nothing to the card and keeps no list of frames of its own, so the number of RAW frames in a burst is limited only by the camera's buffer.
+
+Each RAW file carries the usual embedded previews, taken from the JPEG the camera makes for that frame anyway. Files use the camera's usual names and folders.
 
 ## Tested so far
 
-- 94 complete RAW+JPEG pairs across all six JPEG grades.
-- C15 RAW, C15 JPEG and C30 RAW bursts, with every file decoding and a clean card afterwards.
-- One C30 burst wrote 17 NEFs, and playback showed the last one as RAW L, 6048×4032.
+All in the emulator:
+
+- C30 RAW + JPEG: 17 RAW files and 17 JPEGs for a 17-frame burst, in matching pairs. C15 the same with 10 and 10.
+- C30 RAW: 18 RAW files and no JPEG.
+- C30 JPEG: identical to stock.
+- Every RAW file has the full 6064×4040 sensor image and previews that decode; the large previews are the same picture as the paired JPEG.
+- Two bursts in a row, and holds of 4 and 8 seconds, with the camera's buffer fully released afterwards.
+- A single RAW + JPEG photo outside these modes is unchanged from stock.
 
 ## Still unknown
 
-- How many RAW frames a real camera can buffer, and how fast it can write them to the card. The emulator's timing isn't the camera's.
+- How many RAW frames a real camera can buffer, and how fast it writes them. The emulator's timing isn't the camera's.
+- What happens when the buffer runs out in the middle of a RAW burst. The emulator never got there, so this has not been seen.
+- Whether Nikon's and other RAW converters accept the files, and how in-camera playback shows them.
 - Battery and heat during long pre-capture sessions.
 - Sustained C30/C60 RAW bursts without pre-capture are a separate item [under investigation](../../README.md#under-investigation).
+
+See also [known limits](../known-limits.md#raw-pre-capture).

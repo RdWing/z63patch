@@ -341,11 +341,12 @@ class Interlocks(unittest.TestCase):
         return bytes(c)
 
     def test_reviewed_image_passes_every_interlock(self):
-        self.assertEqual(hashlib.sha256(self.image).hexdigest(), '34f6e79ff23f198c03086dbed752fbb472a0f1fb7a1c5038e52bca90284927a4')
+        self.assertEqual(hashlib.sha256(self.image).hexdigest(), '54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b')
         out = PG.check_gate_main(self.stock, self.image)
         self.assertTrue(all(out['checks'].values()))
-        self.assertEqual(out['records'], 273)
-        self.assertEqual(out['composition'], ['marker', 'menu', 'indicators', 'prores', 'h265', 'nraw', 'desqueeze', 'log', 'viewassist', 'open_gate'])
+        self.assertEqual(out['records'], 291)
+        self.assertEqual(out['composition'], ['marker', 'menu', 'indicators', 'prores', 'h265', 'nraw', 'desqueeze', 'log', 'viewassist', 'open_gate',
+                                              'precapture_raw', 'nlognr', 'blacklevel'])
         self.assertEqual(sum(r['changed_bytes'] for r in out['changed_ranges']), out['changed_bytes'])
 
     def test_verify_gate_refusal_refuses_the_package(self):
@@ -374,7 +375,7 @@ class Interlocks(unittest.TestCase):
             PG.loader_inputs_stock(self.stock, self.mutate(0x41801140))
         # Even with the verifier answering "accepted", the package interlocks still refuse.
         from z63patch import verify_gate as VG
-        accepted = dict(accepted=True, install_table=dict(records=273), groups=0x7ff, composition=[])
+        accepted = dict(accepted=True, install_table=dict(records=291), groups=0x3fff, composition=[])
         with mock.patch.object(VG, 'verify', return_value=accepted):
             for va in (0x40300000, 0x410143EC, 0x40168400):
                 with self.assertRaises(ValueError):
@@ -414,7 +415,7 @@ class RealBodyClearWrapper(unittest.TestCase):
         packet, manifest = PG.build_gate_package(raw, material, profile=wrapped, cipher=clear, decipher=decipher)
         self.assertEqual(manifest['main_sha256'], profile['gate_package']['arm-time-all']['main_sha256'])
         self.assertEqual(manifest['body_sha256'], profile['gate_package']['arm-time-all']['body_sha256'])
-        self.assertEqual(manifest['gate']['records'], 273)
+        self.assertEqual(manifest['gate']['records'], 291)
         self.assertEqual(packet[608:608 + 581844], raw[608:608 + 581844])
         self.assertEqual(packet[596:608], rule_tail(packet[576:596]))
         for m in manifest['members']:
@@ -444,7 +445,7 @@ class RealPackage(unittest.TestCase):
         packet, manifest = PG.build_gate_package(raw, material)
         again, _ = PG.build_gate_package(raw, material)
         self.assertEqual(packet, again)
-        self.assertEqual(manifest['main_sha256'], '34f6e79ff23f198c03086dbed752fbb472a0f1fb7a1c5038e52bca90284927a4')
+        self.assertEqual(manifest['main_sha256'], '54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b')
         self.assertEqual(manifest['status'], 'DO_NOT_FLASH')
         self.assertTrue(all(manifest['checks'].values()))
         self.assertNotIn(material.key.hex(), repr(manifest))

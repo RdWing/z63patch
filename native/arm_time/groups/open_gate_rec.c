@@ -160,6 +160,10 @@ u64 g10_nctg_height(OG_ARGS) {
     u32 flag=1,mode=0;
     if(ph&&a0&&a1){flag=rb8(a0+0xec);mode=z63g_ld32(a0+0xc);}
     u64 result=stock_og_nctg_height(OG_PASS);
+#ifdef Z63_OG_HEVC
+    /* H.265 3:2 session: main file, mode 2: the height 0x870 -> 0xA00. */
+    if(ph&&a0&&a1&&!flag&&(u32)result==1u&&mode==2u&&hv_on(p)&&og_ld16(a1+0xa6)==0x870u){*(volatile u16 *)(uintptr_t)(a1+0xa6)=0xa00;return result;}
+#endif
     if(!ph||!a0||!a1||flag||(u32)result!=1u||(mode!=6u&&mode!=4u))return result;
     u32 k=og_rec_kind(p);
     if(!k)return result;
@@ -199,6 +203,16 @@ u64 g10_nctg_crop(OG_ARGS) {
     u32 flag=ph&&a0?rb8(a0+0xec):1u;
     u64 result=stock_og_nctg_crop(OG_PASS);
     if(!ph||!a0||!a1||flag||(u32)result!=1u)return result;
+#ifdef Z63_OG_HEVC
+    /* H.265 3:2 session: stock UHD writes the crop area {6, 6064, 4040, 6064, 3416, 0, 312} (the
+     * 16:9 band of the 4040-row sensor area, emulator clip tag 0x0200001B); the session uses all
+     * 4040 rows: active rows 4040, top 0. Any other content is left as stock wrote it. */
+    if(hv_on(p)) {
+        volatile u16 *h=(volatile u16 *)(uintptr_t)(a1+0x336);
+        if(h[1]==6064u&&h[2]==4040u&&h[3]==6064u&&h[4]==3416u&&h[5]==0u&&h[6]==312u){h[4]=4040;h[6]=0;og_put8(p,OG_REC_CROP,0x40u);}
+        return result;
+    }
+#endif
     u32 k=og_rec_kind(p);
     if(!k)return result;
     volatile u16 *c=(volatile u16 *)(uintptr_t)(a1+0x336);

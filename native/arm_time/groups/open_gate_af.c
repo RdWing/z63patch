@@ -274,21 +274,52 @@ u64 g10_af_family(OG_ARGS) {
     return stock_af_family(OG_PASS);
 }
 
+/* ---- the view pass at a menu close (compositions without the desqueeze group) ----
+ * Built only with Z63_OG_VIEW_PASS (the stages without group 7). Without it the three sites below
+ * decide on the latch (og_plan_kind) and af_view_kind is not built.
+ * Stock runs its view pass (0x40F18B58: the area at [sp+0x158] from the getter below, then the AF
+ * grid records, the compare record 0xA03D75E1C (0x40F0FBB4), the change mask, the window class from
+ * the area and the window leaf) at the menu close BEFORE the live-view applier, where g10_replan
+ * moves the latch. With the latch alone that pass decides from the plan before the pick, and its
+ * results (window, compare copy, grid, the area it stores) stay one state behind until the next
+ * pass. af_view_kind gives that pass the kind g10_replan is about to latch, from the same pure rule
+ * (og_rule_replan_kind on the STORED word, no marks written). It differs from og_plan_kind only when
+ * all of these hold, else it is og_plan_kind exactly:
+ *  - G10 LIVE, G2 LIVE (the stored word is ours) and group 7 not in phase (with group 7 armed its
+ *    own menu-close prediction drives window and mask, and nothing here changes);
+ *  - readiness 0xA048BB160 reads 1 (movie view, a ready card: never photo view);
+ *  - the pipeline is not running a movie or photo class (state 2 with classes 5..12): a menu, the
+ *    pass before the applier; nothing recording (movie work and outstanding 0).
+ * A re-plan the applier refuses (ACT or TX counted) leaves these results one state ahead until the
+ * next pass, as group 7's prediction does. */
+#ifdef Z63_OG_VIEW_PASS
+__attribute__((section(".text.og_late"))) u32 af_view_kind(u64 p);   /* defined at the end of open_gate.c; own section, linked after the group text */
+#endif
+
 /* ---- AF local area (old site 0x40F18D38 str w8,[sp,#0x158]; property 0x2024) ----
  * Getter path: the property read 0x40F0C0B0(1, &key, &out) at 0x40F18D14; with success (w0 bit 0)
  * an area 4 in [out] becomes 0 in open gate. Override path: B 0x40F18CF8 (w8 = [x23+0x94]) into
- * g10_afa_local_ovr, which keeps every register but w8 and branches to the join 0x40F18D2C. */
+ * g10_afa_local_ovr, which keeps every register but w8 and branches to the join 0x40F18D2C.
+ * Both sites are in the view pass only: with Z63_OG_VIEW_PASS they decide on af_view_kind. */
 __attribute__((used)) u64 g10_af_area4(u64 w) {
     u64 p=z63g_page();
     u32 ph=p?z63g_phase(p,G10):0;
+#ifdef Z63_OG_VIEW_PASS
+    return (u32)w==4u&&ph&&af_view_kind(p)?0u:(u32)w;
+#else
     return (u32)w==4u&&af_on(p,ph)?0u:(u32)w;
+#endif
 }
 u64 g10_afa_local_get(OG_ARGS) {
     u64 p=z63g_page();
     u32 ph=p?z63g_phase(p,G10):0;
     u64 r=stock_af_prop(OG_PASS);
     if(!ph||!(r&1u)||!a1||!a2||z63g_ld32(a1)!=0x2024u||z63g_ld32(a2)!=4u)return r;
+#ifdef Z63_OG_VIEW_PASS
+    if(af_view_kind(p))*(volatile u32 *)(uintptr_t)a2=0;
+#else
     if(og_plan_kind(p))*(volatile u32 *)(uintptr_t)a2=0;
+#endif
     return r;
 }
 __asm__(
@@ -343,7 +374,11 @@ static u32 af_grid_kind_ok(u64 req) {
 u64 g10_afa_grid(OG_ARGS) {
     u64 p=z63g_page();
     u32 ph=p?z63g_phase(p,G10):0;
+#ifdef Z63_OG_VIEW_PASS
+    if(!ph||!a0||!a1||z63g_ld32(a0+0xcu)!=4u||!af_view_kind(p)||!af_grid_kind_ok(a0))return stock_af_grid(OG_PASS);
+#else
     if(!ph||!a0||!a1||z63g_ld32(a0+0xcu)!=4u||!og_plan_kind(p)||!af_grid_kind_ok(a0))return stock_af_grid(OG_PASS);
+#endif
     volatile u32 req[8],rec[8];
     #pragma clang loop unroll(full)
     for(u32 i=0;i<7u;i++)req[i]=z63g_ld32(a0+4u*i);

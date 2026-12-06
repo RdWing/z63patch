@@ -19,7 +19,7 @@
  * old-layout units and their reviewed bytes are untouched (z63patch/units.py source identities).
  *
  * Decode: a record is valid when its marker is v2 (0xa000) or v3 (0xc000), its fields are in
- * range and its check term d = check ^ crc8(payload) is 0, or, with bit 20 set, one of the six
+ * range and its check term d = check ^ crc8(payload) is 0, or, with bit 20 set, one of the ten
  * pair terms. open_gate = 1 only for bit 20 with the term of the CURRENT N-RAW size and rate (the
  * setting slots of keys 0x05000F4E / 0x05000F50, one aligned load each, read only when d != 0).
  * A record bound to another pair, and a record written before the binding (bit 20 with a plain check),
@@ -36,6 +36,16 @@
 #ifndef Z63_OG_CUR_SIZE
 #define Z63_OG_CUR_SIZE() z63g_ld32(0xa03f0f110ull)   /* key 0x05000F4E, N-RAW frame size (slot proven by replay) */
 #define Z63_OG_CUR_RATE() z63g_ld32(0xa03f0f118ull)   /* key 0x05000F50, N-RAW frame rate */
+#endif
+#if defined(Z63_OG_HEVC10)&&!defined(Z63_OG_HEVC_SIZE_OF)
+/* The 10-bit part: the size / rate slots of the file type the record's H.265 choice belongs to
+ * (bit 20 clear: H.265 10-bit, keys 0x07000F41 / 0x07000F42; set: H.265 8-bit, keys 0x07000F3F /
+ * 0x07000F40), whatever the current file type is. */
+#define Z63_OG_HEVC_SIZE_OF(ten) z63g_ld32((ten)?0xa03f0efccull:0xa03f0efc4ull)
+#define Z63_OG_HEVC_RATE_OF(ten) z63g_ld32((ten)?0xa03f0efd0ull:0xa03f0efc8ull)
+#elif defined(Z63_OG_HEVC)&&!defined(Z63_OG_HEVC10)&&!defined(Z63_OG_HEVC_CUR_SIZE)
+#define Z63_OG_HEVC_CUR_SIZE() z63g_ld32(0xa03f0efc4ull)   /* key 0x07000F3F, H.265 8-bit frame size */
+#define Z63_OG_HEVC_CUR_RATE() z63g_ld32(0xa03f0efc8ull)   /* key 0x07000F40, H.265 8-bit frame rate */
 #endif
 
 int z63_settings_encode_bound(uint32_t original, const struct z63_feature_settings *s,
@@ -72,6 +82,22 @@ int z63_settings_decode(uint32_t word, struct z63_feature_settings *out) {
         (payload>>5)&7u,(payload>>8)&3u,(payload>>10)&3u,0u};
     if(!z63_settings_valid(&s)) return Z63_RECORD_FOREIGN;
     if(d) {
+#ifdef Z63_OG_HEVC
+        /* An H.265 3:2 term: open_gate when it names the CURRENT H.265 8-bit size and rate (so a
+         * save of another field keeps it, and a changed row drops it, as for the pair terms). */
+        if(z63_og_hevc_find(d)<Z63_OG_HEVC_NONE) {
+#ifdef Z63_OG_HEVC10
+            /* The 10-bit part: the slots of the file type the choice belongs to (bit 20 clear:
+             * H.265 10-bit), so a choice of one file type never names the other's row. */
+            uint32_t ten=!((payload>>12)&1u),hs=Z63_OG_HEVC_SIZE_OF(ten),hr=Z63_OG_HEVC_RATE_OF(ten);
+#else
+            uint32_t hs=Z63_OG_HEVC_CUR_SIZE(),hr=Z63_OG_HEVC_CUR_RATE();
+#endif
+            s.open_gate=d==z63_og_hevc_term(z63_og_hevc_index(hs,hr));
+            *out=s;
+            return (payload&0xe000u)==0xc000u?Z63_RECORD_V3:Z63_RECORD_V2;
+        }
+#endif
         uint32_t size=Z63_OG_CUR_SIZE(),rate=Z63_OG_CUR_RATE();
         s.open_gate=d==z63_og_bind_term(z63_og_bind_index(size,rate));
     }
@@ -86,9 +112,23 @@ static int settings_encode_term(uint32_t original, const struct z63_feature_sett
     struct z63_feature_settings previous;
     if(!out || !z63_settings_valid(s) || (original&255u)>1 ||
        z63_settings_decode(original,&previous)==Z63_RECORD_FOREIGN) return 0;
-    if(s->open_gate && z63_og_bind_find(term)>=6u) return 0;
+#ifdef Z63_OG_HEVC10
+    /* term | Z63_OG_HEVC_TEN_TERM, H.265 terms only: the 10-bit form (bit 20 clear). */
+    uint32_t ten=term>>8;
+    term&=255u;
+    if(ten>1u||(s->open_gate&&ten&&z63_og_hevc_find(term)>=Z63_OG_HEVC_NONE)) return 0;
+#endif
+#ifdef Z63_OG_HEVC
+    if(s->open_gate && z63_og_bind_find(term)>=Z63_OG_BIND_NONE && z63_og_hevc_find(term)>=Z63_OG_HEVC_NONE) return 0;
+#else
+    if(s->open_gate && z63_og_bind_find(term)>=Z63_OG_BIND_NONE) return 0;
+#endif
     uint32_t payload=(((original>>8)&0xe000u)==0xc000u?0xc000u:0xa000u)|s->prores|(s->h265<<2)|(s->desqueeze<<5)|
+#ifdef Z63_OG_HEVC10
+        (s->log_colour<<8)|(s->nraw<<10)|((s->open_gate&&!ten)<<12);
+#else
         (s->log_colour<<8)|(s->nraw<<10)|(s->open_gate<<12);
+#endif
     *out=(original&255u)|(payload<<8)|((settings_crc(payload)^(s->open_gate?term:0u))<<24);
     return 1;
 }
@@ -98,10 +138,31 @@ static int settings_encode_term(uint32_t original, const struct z63_feature_sett
 int z63_settings_encode(uint32_t original, const struct z63_feature_settings *s,
                         uint32_t *out) {
     uint32_t m=(original>>8)&0xe000u;
+#ifdef Z63_OG_HEVC10
+    /* An H.265 choice keeps its file type: the 10-bit form (bit 20 clear) is written as such. */
+    uint32_t t=m==0xa000u||m==0xc000u?settings_term(original):0u;
+    if(z63_og_hevc_find(t)<Z63_OG_HEVC_NONE&&!((original>>20)&1u))t|=Z63_OG_HEVC_TEN_TERM;
+    return settings_encode_term(original,s,t,out);
+#else
     return settings_encode_term(original,s,m==0xa000u||m==0xc000u?settings_term(original):0u,out);
+#endif
 }
 /* G10's open-gate pick: with s->open_gate bind to (size, rate), which must be an eligible pair. */
 int z63_settings_encode_bound(uint32_t original, const struct z63_feature_settings *s,
                               uint32_t size, uint32_t rate, uint32_t *out) {
     return settings_encode_term(original,s,z63_og_bind_term(z63_og_bind_index(size,rate)),out);
 }
+#ifdef Z63_OG_HEVC10
+/* The H.265 3:2 pick, 10-bit part: with s->open_gate bind to (size, rate) of H.265 10-bit (ten 1,
+ * bit 20 clear) or 8-bit (ten 0, bit 20 set); (size, rate) must be an H.265 pair. */
+int z63_settings_encode_hevc(uint32_t original, const struct z63_feature_settings *s,
+                             uint32_t size, uint32_t rate, uint32_t ten, uint32_t *out) {
+    return settings_encode_term(original,s,z63_og_hevc_term(z63_og_hevc_index(size,rate))|(ten?Z63_OG_HEVC_TEN_TERM:0u),out);
+}
+#elif defined(Z63_OG_HEVC)
+/* The H.265 3:2 pick: with s->open_gate bind to (H.265 8-bit size, rate), which must be an H.265 pair. */
+int z63_settings_encode_hevc(uint32_t original, const struct z63_feature_settings *s,
+                             uint32_t size, uint32_t rate, uint32_t *out) {
+    return settings_encode_term(original,s,z63_og_hevc_term(z63_og_hevc_index(size,rate)),out);
+}
+#endif

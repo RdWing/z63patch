@@ -3,21 +3,21 @@
   "target": "Z6III C2.01",
   "status": "DO_NOT_FLASH",
   "stage": "s7-all",
-  "output_sha256": "34f6e79ff23f198c03086dbed752fbb472a0f1fb7a1c5038e52bca90284927a4",
+  "output_sha256": "54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b",
   "edits": [
     {
       "offset": 262144,
       "address": "0x401a0000",
-      "bytes": 18816,
+      "bytes": 19264,
       "purpose": "arm-time gate core (S7-ALL)",
-      "after_sha256": "75ccd3bffe76436867babc5eaeb59d99c0b104c6449708fa25880d8a8d050a15"
+      "after_sha256": "6c3bdd05c99e8bad2ebfd6c3eec31482411fbd808cdd37cf9e8f3e4edc0bfa70"
     },
     {
       "offset": 282624,
       "address": "0x401a5000",
       "bytes": 3512,
       "purpose": "arm-time gate core, card-detect arming section (S7-ALL)",
-      "after_sha256": "7e69c7191de70077b84c80e3994b3e8465230ae73ff30d3e124f4f946f15dd7e"
+      "after_sha256": "24d8863dfbf2eb65c27039d8a9ba9c9fb4bbb9ab3f597caf75265131e5fa8a05"
     },
     {
       "offset": 352256,
@@ -29,23 +29,23 @@
     {
       "offset": 356352,
       "address": "0x401b7000",
-      "bytes": 10572,
+      "bytes": 10804,
       "purpose": "arm-time group 2 menu code",
-      "after_sha256": "e11d02996a1f8ac6e2f4e66bcfcd07b3601b2817c5614e6853982a6d77ac95b4"
+      "after_sha256": "83e3b05ba7a8d6a641d5d9c3b70b6b822d3725fd454a808aef1c40647fdded38"
     },
     {
       "offset": 286720,
       "address": "0x401a6000",
       "bytes": 12296,
       "purpose": "arm-time group 2 menu asset",
-      "after_sha256": "39939824cefdd1ebc52414c2f94521a6148e965938557847a26cb8a91b92e683"
+      "after_sha256": "23892e03a4f44a7af6c16eb5e441932e529a74d3ec31da13044169f64c883322"
     },
     {
       "offset": 376832,
       "address": "0x401bc000",
-      "bytes": 7864,
+      "bytes": 8140,
       "purpose": "arm-time group 3 indicators code",
-      "after_sha256": "c8ca48e4902b77ce885a4634aeb29815c69a0525fcbace74c69146076952d159"
+      "after_sha256": "999029e6863940ece609da958dfd2a327024112661e4c23c12e285f06d1330da"
     },
     {
       "offset": 311296,
@@ -57,37 +57,37 @@
     {
       "offset": 389120,
       "address": "0x401bf000",
-      "bytes": 7712,
+      "bytes": 7760,
       "purpose": "arm-time group 4 prores code",
-      "after_sha256": "ff9739c59ad341610472ed1eaa9f22955ef7eb740ea70d4d8b551e4f4322b3d0"
+      "after_sha256": "c0bfcf0cf289f7c479fa6ed0420ad2d366fd502714a427a6fdc22cb149bb87ca"
     },
     {
       "offset": 413696,
       "address": "0x401c5000",
-      "bytes": 4229,
+      "bytes": 4453,
       "purpose": "arm-time group 5 h265 code",
-      "after_sha256": "3d2f17336acfcb66605e8665b8b84ecec32ede39e0984974b9d84e28bfc9def2"
+      "after_sha256": "036ef7d960a536ea8ea5edc135f4f326e82a6447e8c3450ead4332832a281e00"
     },
     {
       "offset": 421888,
       "address": "0x401c7000",
-      "bytes": 8747,
+      "bytes": 8987,
       "purpose": "arm-time group 6 nraw code",
-      "after_sha256": "eb457047e56069c93d2c21ad5ad7e9d38a612a80d7deed4b6a54e50fcabacb95"
+      "after_sha256": "3bf07c1f5a3e15f6261e75f9b637552671b4ad4d8c7aa1587264336cd08efc9d"
     },
     {
       "offset": 438272,
       "address": "0x401cb000",
-      "bytes": 11328,
+      "bytes": 11168,
       "purpose": "arm-time group 7 desqueeze code",
-      "after_sha256": "7a895fc782dda93afa3bf499ab64b67964ceeb78a36b27c72a82d19d84167242"
+      "after_sha256": "bc23cb1075a44015c81de6ac1e11bd05753e7bf68549b0e4bf596da17d3a02f1"
     },
     {
       "offset": 458752,
       "address": "0x401d0000",
-      "bytes": 9328,
+      "bytes": 9408,
       "purpose": "arm-time group 8 log code",
-      "after_sha256": "afe2f508f5b4a90a7e91929348261c19745c66b508b1ae3dd7d77c5e9e8cc1fe"
+      "after_sha256": "82ccc0aad6ce5fa3f559957fe2b2ba5accc6b31f6e204d2b07113fe57521a8f4"
     },
     {
       "offset": 344064,
@@ -120,9 +120,9 @@
     {
       "offset": 491520,
       "address": "0x401d8000",
-      "bytes": 7108,
+      "bytes": 8320,
       "purpose": "arm-time group 9 viewassist code",
-      "after_sha256": "891aba934429bfcfd501e38102a591a24f8d2fa692d036719c945e79296522ff"
+      "after_sha256": "61ca975983707332351e5ebc20c2444624b8f90c9101af246a4c71a09fc982a5"
     },
     {
       "offset": 503808,
@@ -134,9 +134,9 @@
     {
       "offset": 507904,
       "address": "0x401dc000",
-      "bytes": 42928,
+      "bytes": 43120,
       "purpose": "arm-time group 10 open_gate code",
-      "after_sha256": "9ed5577f0d48983a08f36bceaf7c5bdde1cb5c721f7ee03c0a7cf5c75e017ddb"
+      "after_sha256": "186cf6e16422624b642979075c9a07353258513f7324d31ff51976fe0d97f01c"
     },
     {
       "offset": 593920,
@@ -148,37 +148,86 @@
     {
       "offset": 594176,
       "address": "0x401f1100",
-      "bytes": 92,
+      "bytes": 220,
       "purpose": "arm-time group 10 open_gate asset",
-      "after_sha256": "4a3b11d9284a1e36cff10331f9c16452d9492bf672249a1547eefa181ae80ef0"
+      "after_sha256": "039abee9d63e77847a61bce83721fe19384f30fdea702f113c9047b9fdeee5b3"
     },
     {
       "offset": 606208,
       "address": "0x401f4000",
-      "bytes": 220,
+      "bytes": 236,
       "purpose": "arm-time group 10 open_gate derived asset (z63patch.gate_groups.open_gate_imenu:imenu_tables)",
-      "after_sha256": "64dfafcc4e4b3d1d59bdfb19c580768520092599714427cc1d060a5b3c3c8bf9"
+      "after_sha256": "af8a06fdf942344bb75023105e69a22c324bfd8e9b8a7f2acbf5b7b55b8eb279"
+    },
+    {
+      "offset": 573440,
+      "address": "0x401ec000",
+      "bytes": 4180,
+      "purpose": "arm-time group 11 precapture_raw code",
+      "after_sha256": "4aeb0e25c2a0142ad0905dcd37ef9f221d9bc16f205c93b53ed324ee19894f91"
+    },
+    {
+      "offset": 401408,
+      "address": "0x401c2000",
+      "bytes": 4696,
+      "purpose": "arm-time group 12 nlognr code",
+      "after_sha256": "55393e959958139f124c0f89dcf6aa081e3d0d29c89df418c4d72fdfd350f1b7"
+    },
+    {
+      "offset": 409600,
+      "address": "0x401c4000",
+      "bytes": 2312,
+      "purpose": "arm-time group 12 nlognr derived asset (z63patch.nlog_tdnr:build)",
+      "after_sha256": "ccd0f667aed4e6e2e7f5e8aebe42d79aa8b6f5cb1430deb3eb347d47fccc7d6a"
+    },
+    {
+      "offset": 307200,
+      "address": "0x401ab000",
+      "bytes": 2176,
+      "purpose": "arm-time group 12 nlognr derived asset (z63patch.nlog_nr_tables:build)",
+      "after_sha256": "eae902ca47c6ab157d9b39799389f3d49d9bfdcede24cd5e02cebc746b230d6d"
+    },
+    {
+      "offset": 327680,
+      "address": "0x401b0000",
+      "bytes": 16162,
+      "purpose": "arm-time group 12 nlognr derived asset (z63patch.nlog_nr_tables:build_b)",
+      "after_sha256": "437d74a9b8662fbab9d7ad71ddb93bfeb49df52922dbf6a86e17f746ffba99ea"
+    },
+    {
+      "offset": 407552,
+      "address": "0x401c3800",
+      "bytes": 1920,
+      "purpose": "arm-time group 12 nlognr clone tdnr of 0x4113524c..0x411359cc",
+      "after_sha256": "7972457c04edd74dd5682ec50dc8d5473184632517c8135d92d73df85fcbc29d"
+    },
+    {
+      "offset": 397312,
+      "address": "0x401c1000",
+      "bytes": 676,
+      "purpose": "arm-time group 13 blacklevel code",
+      "after_sha256": "f5378d1fde660199e06bf086f8388402e0762b6e938ee75e51f74a911c26dccd"
     },
     {
       "offset": 614400,
       "address": "0x401f6000",
-      "bytes": 10920,
-      "purpose": "arm-time install table (273 records)",
-      "after_sha256": "3dc533c8af03e296ecea57327def3949f06b27a3cfa40a99cb2593fbea06be88"
+      "bytes": 11640,
+      "purpose": "arm-time install table (291 records)",
+      "after_sha256": "2dd2d7d90b1d27254b9fc448b8acbe915189107baacf02af5d1564929ed4e5b9"
     },
     {
       "offset": 655104,
       "address": "0x401fff00",
       "bytes": 64,
       "purpose": "arm-time patch header",
-      "after_sha256": "750e97777e3a578efcf289a3bc595823d41b856f0000c4f6b8fd9af613e46f45"
+      "after_sha256": "02fd400f5cc7a7454b746e23ae15435741e5f74ceca5ddb82ae009de9da5f0b7"
     },
     {
       "offset": 216832,
       "address": "0x40194f00",
       "bytes": 112,
       "purpose": "arm-time guard v2 (copied text W3)",
-      "after_sha256": "6bb1442e82be25082b9ea1d4797ca9d98921f9c423bdbb9b61f46e0b957fbd97"
+      "after_sha256": "5dfdf5ec9dbaedf5dc0b5489b529cdcf042577ec835b15fa30887e1c024a426c"
     },
     {
       "offset": 1865356,
@@ -188,7 +237,7 @@
       "after_sha256": "d24b4b1d41c31afa8878599646b0980a1d3a8cde96f49b47d1d5438e4f909ae3"
     }
   ],
-  "stock_digest": "03278baf522d095a048d90d9e355de4c759d417021092ac53ddef499b76bb893",
+  "stock_digest": "855b86c65b5ac63506dddd02ef4cd05cedff4a3d2b61a136433fd1140e4e1fc2",
   "composition": [
     "marker",
     "menu",
@@ -199,9 +248,12 @@
     "desqueeze",
     "log",
     "viewassist",
-    "open_gate"
+    "open_gate",
+    "precapture_raw",
+    "nlognr",
+    "blacklevel"
   ],
-  "groups": 2047,
+  "groups": 16383,
   "group_ids": {
     "0": "infrastructure",
     "1": "marker",
@@ -213,14 +265,17 @@
     "7": "desqueeze",
     "8": "log",
     "9": "viewassist",
-    "10": "open_gate"
+    "10": "open_gate",
+    "11": "precapture_raw",
+    "12": "nlognr",
+    "13": "blacklevel"
   },
   "code": {
     "address": "0x401a0000",
-    "bytes": 18816,
-    "end": "0x401a4980",
+    "bytes": 19264,
+    "end": "0x401a4b40",
     "limit": "0x401a5000",
-    "sha256": "75ccd3bffe76436867babc5eaeb59d99c0b104c6449708fa25880d8a8d050a15",
+    "sha256": "6c3bdd05c99e8bad2ebfd6c3eec31482411fbd808cdd37cf9e8f3e4edc0bfa70",
     "sections": [
       {
         "index": 4,
@@ -233,7 +288,7 @@
         "index": 2,
         "name": ".text",
         "va": "0x401a0030",
-        "bytes": 18312,
+        "bytes": 18756,
         "executable": true
       },
       {
@@ -247,37 +302,37 @@
       {
         "index": 8,
         "name": ".rodata",
-        "va": "0x401a47c0",
+        "va": "0x401a4980",
         "bytes": 366,
         "executable": false
       },
       {
         "index": 9,
         "name": ".rodata.cst32",
-        "va": "0x401a4930",
+        "va": "0x401a4af0",
         "bytes": 64,
         "executable": false
       },
       {
         "index": 10,
         "name": ".rodata.cst8",
-        "va": "0x401a4970",
+        "va": "0x401a4b30",
         "bytes": 16,
         "executable": false
       }
     ],
-    "relocations": 113,
+    "relocations": 119,
     "symbols": {
       "z63_capture_dispatch": {
         "va": "0x401a00f4",
         "bytes": 108
       },
       "z63_enter": {
-        "va": "0x401a0370",
+        "va": "0x401a03c4",
         "bytes": 308
       },
       "z63_leave": {
-        "va": "0x401a04a4",
+        "va": "0x401a04f8",
         "bytes": 156
       },
       "z63_movie_dispatch": {
@@ -296,44 +351,60 @@
         "va": "0x401a02a4",
         "bytes": 8
       },
+      "z63_site_lv_mask": {
+        "va": "0x401a02c8",
+        "bytes": 64
+      },
+      "z63_site_lv_mask_c": {
+        "va": "0x401a093c",
+        "bytes": 80
+      },
+      "z63_site_lv_window": {
+        "va": "0x401a0308",
+        "bytes": 20
+      },
+      "z63_site_lv_window_c": {
+        "va": "0x401a0a18",
+        "bytes": 136
+      },
       "z63_admit": {
-        "va": "0x401a0540",
+        "va": "0x401a0594",
         "bytes": 420
       },
       "z63_exit": {
-        "va": "0x401a06e4",
+        "va": "0x401a0738",
         "bytes": 124
       },
       "z63_effective": {
-        "va": "0x401a0760",
+        "va": "0x401a07b4",
         "bytes": 68
       },
       "z63_site_lv_display": {
-        "va": "0x401a07a4",
+        "va": "0x401a07f8",
         "bytes": 256
       },
       "z63_site_nctg_class": {
-        "va": "0x401a08e8",
+        "va": "0x401a0aa0",
         "bytes": 304
       },
       "z63_site_nraw_budget": {
-        "va": "0x401a0ad4",
+        "va": "0x401a0c8c",
         "bytes": 324
       },
       "z63_site_nraw_copy": {
-        "va": "0x401a0c18",
+        "va": "0x401a0dd0",
         "bytes": 368
       },
       "z63_site_pb_preview": {
-        "va": "0x401a0d88",
+        "va": "0x401a0f40",
         "bytes": 304
       },
       "z63_site_prores_copy": {
-        "va": "0x401a0eb8",
+        "va": "0x401a1070",
         "bytes": 288
       },
       "z63_site_video_refresh": {
-        "va": "0x401a0fd8",
+        "va": "0x401a1190",
         "bytes": 260
       },
       "z63_entry": {
@@ -341,19 +412,19 @@
         "bytes": 40
       },
       "z63_armed": {
-        "va": "0x401a10dc",
+        "va": "0x401a1294",
         "bytes": 1768
       }
     },
-    "build_header": "/* Generated by z63patch/gate.py: the composition. Do not edit. */\n#define Z63_CARD_PRESENT 1\n#define Z63_TABLE 0x401f6000ull\n#define Z63_GROUPS 0x7ffu\n#define Z63_RECORDS 273u\n#define Z63_DEPS {0x0,0x0,0x0,0x0,0x4,0x0,0x0,0x4,0xc,0x100,0x4,0x0,0x0,0x0,0x0,0x0}\n#define Z63_QNEED 0x40cu\n#define Z63_QTERM_COUNT 3u\n#define Z63_MOVIE_HOLD 0x400u\n#define Z63_QM_OK 0x7ffu\n#define Z63_NODEFER 0x4u\n#define Z63_QM_CLASSES 0x480u\n#define Z63_QM_IMENU 1\n#define Z63_QM_SCREEN 1\n#define Z63_QTERMS {{0xa03d9c278ull,0xffu,0x0u,2,1,0,0},{0xa0282ef48ull,0x4u,0x0u,3,4,0,0},{0xa03d9c278ull,0xffu,0x0u,10,1,0,0}}\n#define Z63_SITE_LV_DISPLAY_CONTRIBUTORS(X) X(9,z63h_lv_display_g9)\n#define Z63_SITE_LV_DISPLAY_PRE(X) X(9,z63h_lv_display_g9)\n#define Z63_SITE_LV_DISPLAY_POST(X) \n#define Z63_SITE_NCTG_CLASS_CONTRIBUTORS(X) X(4,z63h_nctg_class_g4)\n#define Z63_SITE_NCTG_CLASS_CLS(X) X(4,z63h_nctg_class_g4)\n#define Z63_SITE_NRAW_BUDGET_CONTRIBUTORS(X) X(6,z63h_nraw_budget_g6) X(10,z63h_nraw_budget_g10)\n#define Z63_SITE_NRAW_BUDGET_DECIDE(X) X(10,z63h_nraw_budget_g10) X(6,z63h_nraw_budget_g6)\n#define Z63_SITE_NRAW_COPY_CONTRIBUTORS(X) X(6,z63h_nraw_copy_g6) X(10,z63h_nraw_copy_g10)\n#define Z63_SITE_NRAW_COPY_COPY(X) X(6,z63h_nraw_copy_g6) X(10,z63h_nraw_copy_g10)\n#define Z63_SITE_PB_PREVIEW_CONTRIBUTORS(X) X(7,z63h_pb_preview_g7) X(10,z63h_pb_preview_g10)\n#define Z63_SITE_PB_PREVIEW_PRE(X) X(10,z63h_pb_preview_g10) X(7,z63h_pb_preview_g7)\n#define Z63_SITE_PRORES_COPY_CONTRIBUTORS(X) X(4,z63h_prores_copy_g4)\n#define Z63_SITE_PRORES_COPY_COPY(X) X(4,z63h_prores_copy_g4)\n#define Z63_SITE_VIDEO_REFRESH_CONTRIBUTORS(X) X(1,z63h_video_refresh_g1) X(2,z63h_video_refresh_g2)\n#define Z63_SITE_VIDEO_REFRESH_AFTER(X) X(1,z63h_video_refresh_g1) X(2,z63h_video_refresh_g2)\n#define Z63_DATA16 1\n#define Z63_ROWS_GROUP 2u\n#define Z63_ROWS_COUNT 48u\n#define Z63_ROWS_TEMPLATE 0x401a6000ull\n#define Z63_RESTORE_COUNT 2u\n#define Z63_RESTORE_CBS(X) X(6,z63r_g6) X(10,z63r_g10)\n#define Z63_PUBCB_COUNT 3u\n#define Z63_PUBCBS(X) X(4,z63p_g4) X(6,z63p_g6) X(10,z63p_g10)\n#define Z63_HOLD_COUNT 3u\n#define Z63_HOLDS(X) X(4,0x8b4u) X(6,0x9a0u) X(8,0x9a8u)\n#define Z63_ENTRY 1\n#define Z63_BREAKCB_COUNT 1u\n#define Z63_BREAKCBS(X) X(10,z63n_g10)\n#define Z63_NRAW_BUDGET_CAP og_budget_cap\n#define Z63_AFTER {0x0,0x0,0x0,0x100,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0}\n#define Z63_SAN_COUNT 7u\n#define Z63_SANS {{0xa028cb2c8ull,0x401a6000ull,0x401aa000ull,0x43cb7c58ull,0x0u,2,8,{0,0}},{0xa028cb2d0ull,0x401a6000ull,0x401aa000ull,0x43cb7d68ull,0x0u,2,8,{0,0}},{0xa028cb2d8ull,0x401a6000ull,0x401aa000ull,0x43cb7dc0ull,0x0u,2,8,{0,0}},{0xa028cb2e0ull,0x1ull,0x2ull,0x2ull,0x7u,2,2,{0,0}},{0xa028cb2e0ull,0x3ull,0x9ull,0x2ull,0x7u,2,2,{0,0}},{0xa02fa4fa0ull,0x8100ull,0x8101ull,0xff00ull,0x0u,9,2,{0,0}},{0xa02fa4fa0ull,0x8200ull,0x8201ull,0xff00ull,0x0u,9,2,{0,0}}}\n",
-    "sites_include": "#include \"sites/lv_display.c\"\n#include \"sites/nctg_class.c\"\n#include \"sites/nraw_budget.c\"\n#include \"sites/nraw_copy.c\"\n#include \"sites/pb_preview.c\"\n#include \"sites/prores_copy.c\"\n#include \"sites/video_refresh.c\"\n",
+    "build_header": "/* Generated by z63patch/gate.py: the composition. Do not edit. */\n#define Z63_CARD_PRESENT 1\n#define Z63_TABLE 0x401f6000ull\n#define Z63_GROUPS 0x3fffu\n#define Z63_RECORDS 291u\n#define Z63_DEPS {0x0,0x0,0x0,0x0,0x4,0x0,0x0,0x4,0xc,0x100,0x4,0x0,0x0,0x0,0x0,0x0}\n#define Z63_QNEED 0x40cu\n#define Z63_QTERM_COUNT 3u\n#define Z63_MOVIE_HOLD 0x400u\n#define Z63_QM_OK 0x3fffu\n#define Z63_NODEFER 0x4u\n#define Z63_QM_CLASSES 0x480u\n#define Z63_QM_IMENU 1\n#define Z63_QM_SCREEN 1\n#define Z63_QTERMS {{0xa03d9c278ull,0xffu,0x0u,2,1,0,0},{0xa0282ef48ull,0x4u,0x0u,3,4,0,0},{0xa03d9c278ull,0xffu,0x0u,10,1,0,0}}\n#define Z63_SITE_LV_DISPLAY_CONTRIBUTORS(X) X(9,z63h_lv_display_g9)\n#define Z63_SITE_LV_DISPLAY_PRE(X) X(9,z63h_lv_display_g9)\n#define Z63_SITE_LV_DISPLAY_POST(X) \n#define Z63_SITE_LV_MASK_CONTRIBUTORS(X) X(7,z63h_lv_mask_g7)\n#define Z63_SITE_LV_MASK_PRE(X) X(7,z63h_lv_mask_g7)\n#define Z63_SITE_LV_WINDOW_CONTRIBUTORS(X) X(7,z63h_lv_window_g7)\n#define Z63_SITE_LV_WINDOW_POST(X) X(7,z63h_lv_window_g7)\n#define Z63_SITE_NCTG_CLASS_CONTRIBUTORS(X) X(4,z63h_nctg_class_g4)\n#define Z63_SITE_NCTG_CLASS_CLS(X) X(4,z63h_nctg_class_g4)\n#define Z63_SITE_NRAW_BUDGET_CONTRIBUTORS(X) X(6,z63h_nraw_budget_g6) X(10,z63h_nraw_budget_g10)\n#define Z63_SITE_NRAW_BUDGET_DECIDE(X) X(10,z63h_nraw_budget_g10) X(6,z63h_nraw_budget_g6)\n#define Z63_SITE_NRAW_COPY_CONTRIBUTORS(X) X(6,z63h_nraw_copy_g6) X(10,z63h_nraw_copy_g10)\n#define Z63_SITE_NRAW_COPY_COPY(X) X(6,z63h_nraw_copy_g6) X(10,z63h_nraw_copy_g10)\n#define Z63_SITE_PB_PREVIEW_CONTRIBUTORS(X) X(7,z63h_pb_preview_g7) X(10,z63h_pb_preview_g10)\n#define Z63_SITE_PB_PREVIEW_PRE(X) X(10,z63h_pb_preview_g10) X(7,z63h_pb_preview_g7)\n#define Z63_SITE_PRORES_COPY_CONTRIBUTORS(X) X(4,z63h_prores_copy_g4)\n#define Z63_SITE_PRORES_COPY_COPY(X) X(4,z63h_prores_copy_g4)\n#define Z63_SITE_VIDEO_REFRESH_CONTRIBUTORS(X) X(1,z63h_video_refresh_g1) X(2,z63h_video_refresh_g2)\n#define Z63_SITE_VIDEO_REFRESH_AFTER(X) X(1,z63h_video_refresh_g1) X(2,z63h_video_refresh_g2)\n#define Z63_DATA16 1\n#define Z63_ROWS_GROUP 2u\n#define Z63_ROWS_COUNT 48u\n#define Z63_ROWS_TEMPLATE 0x401a6000ull\n#define Z63_RESTORE_COUNT 2u\n#define Z63_RESTORE_CBS(X) X(6,z63r_g6) X(10,z63r_g10)\n#define Z63_PUBCB_COUNT 3u\n#define Z63_PUBCBS(X) X(4,z63p_g4) X(6,z63p_g6) X(10,z63p_g10)\n#define Z63_HOLD_COUNT 3u\n#define Z63_HOLDS(X) X(4,0x8b4u) X(6,0x9a0u) X(8,0x9a8u)\n#define Z63_ENTRY 1\n#define Z63_BREAKCB_COUNT 1u\n#define Z63_BREAKCBS(X) X(10,z63n_g10)\n#define Z63_NRAW_BUDGET_CAP og_budget_cap\n#define Z63_AFTER {0x0,0x0,0x0,0x100,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0}\n#define Z63_SAN_COUNT 7u\n#define Z63_SANS {{0xa028cb2c8ull,0x401a6000ull,0x401aa000ull,0x43cb7c58ull,0x0u,2,8,{0,0}},{0xa028cb2d0ull,0x401a6000ull,0x401aa000ull,0x43cb7d68ull,0x0u,2,8,{0,0}},{0xa028cb2d8ull,0x401a6000ull,0x401aa000ull,0x43cb7dc0ull,0x0u,2,8,{0,0}},{0xa028cb2e0ull,0x1ull,0x2ull,0x2ull,0x7u,2,2,{0,0}},{0xa028cb2e0ull,0x3ull,0x9ull,0x2ull,0x7u,2,2,{0,0}},{0xa02fa4fa0ull,0x8100ull,0x8101ull,0xff00ull,0x0u,9,2,{0,0}},{0xa02fa4fa0ull,0x8200ull,0x8201ull,0xff00ull,0x0u,9,2,{0,0}}}\n",
+    "sites_include": "#include \"sites/lv_display.c\"\n#include \"sites/lv_mask.c\"\n#include \"sites/lv_window.c\"\n#include \"sites/nctg_class.c\"\n#include \"sites/nraw_budget.c\"\n#include \"sites/nraw_copy.c\"\n#include \"sites/pb_preview.c\"\n#include \"sites/prores_copy.c\"\n#include \"sites/video_refresh.c\"\n",
     "card": {
       "section": ".text.z63card",
       "address": "0x401a5000",
       "bytes": 3512,
       "end": "0x401a5db8",
       "limit": "0x401a6000",
-      "sha256": "7e69c7191de70077b84c80e3994b3e8465230ae73ff30d3e124f4f946f15dd7e"
+      "sha256": "24d8863dfbf2eb65c27039d8a9ba9c9fb4bbb9ab3f597caf75265131e5fa8a05"
     }
   },
   "group_code": {
@@ -433,14 +504,14 @@
         "0x401bc000"
       ],
       "address": "0x401b7000",
-      "bytes": 10572,
-      "sha256": "e11d02996a1f8ac6e2f4e66bcfcd07b3601b2817c5614e6853982a6d77ac95b4",
+      "bytes": 10804,
+      "sha256": "83e3b05ba7a8d6a641d5d9c3b70b6b822d3725fd454a808aef1c40647fdded38",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401b7000",
-          "bytes": 10572,
+          "bytes": 10804,
           "executable": true
         },
         {
@@ -459,11 +530,11 @@
           "bytes": 0
         },
         "settings_encode_term": {
-          "va": "0x401b7460",
-          "bytes": 612
+          "va": "0x401b74dc",
+          "bytes": 640
         },
         "descriptor": {
-          "va": "0x401b8d70",
+          "va": "0x401b8e58",
           "bytes": 32
         },
         "g2_elements": {
@@ -479,7 +550,7 @@
           "bytes": 40
         },
         "mode": {
-          "va": "0x401b8ca8",
+          "va": "0x401b8d90",
           "bytes": 200
         },
         "g2_items_qb": {
@@ -503,7 +574,7 @@
           "bytes": 40
         },
         "g2_font": {
-          "va": "0x401b8d90",
+          "va": "0x401b8e78",
           "bytes": 308
         },
         "t_20": {
@@ -575,15 +646,15 @@
           "bytes": 8
         },
         "pick_quality": {
-          "va": "0x401b8ec4",
+          "va": "0x401b8fac",
           "bytes": 436
         },
         "save_field": {
-          "va": "0x401b9078",
+          "va": "0x401b9160",
           "bytes": 636
         },
         "row_texts": {
-          "va": "0x401b8558",
+          "va": "0x401b8640",
           "bytes": 740
         },
         "save_failed": {
@@ -591,7 +662,7 @@
           "bytes": 12
         },
         "pick_reset": {
-          "va": "0x401b92f4",
+          "va": "0x401b93dc",
           "bytes": 460
         },
         "ids_dq": {
@@ -643,7 +714,7 @@
           "bytes": 24
         },
         "z63s_commit": {
-          "va": "0x401b957c",
+          "va": "0x401b9664",
           "bytes": 976
         },
         "ids_reset_qa": {
@@ -744,86 +815,86 @@
         },
         "z63_settings_decode": {
           "va": "0x401b7058",
-          "bytes": 636
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401b72d4",
+          "va": "0x401b7350",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401b7340",
+          "va": "0x401b73bc",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401b76c4",
-          "bytes": 92
+          "va": "0x401b775c",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401b7720",
+          "va": "0x401b7808",
           "bytes": 196
         },
         "z63_g2_open_nraw": {
-          "va": "0x401b77e4",
+          "va": "0x401b78cc",
           "bytes": 124
         },
         "z63_g2_open_quality": {
-          "va": "0x401b7860",
+          "va": "0x401b7948",
           "bytes": 512
         },
         "z63_g2_open_desqueeze": {
-          "va": "0x401b7a60",
+          "va": "0x401b7b48",
           "bytes": 472
         },
         "z63_g2_guard_desqueeze": {
-          "va": "0x401b7c38",
+          "va": "0x401b7d20",
           "bytes": 140
         },
         "z63_g2_guard_desqueeze_parent": {
-          "va": "0x401b7cc4",
+          "va": "0x401b7dac",
           "bytes": 164
         },
         "z63_g2_open_log": {
-          "va": "0x401b7d68",
+          "va": "0x401b7e50",
           "bytes": 312
         },
         "z63_g2_guard_log": {
-          "va": "0x401b7ea0",
+          "va": "0x401b7f88",
           "bytes": 140
         },
         "z63_g2_guard_log_parent": {
-          "va": "0x401b7f2c",
+          "va": "0x401b8014",
           "bytes": 164
         },
         "z63_g2_pick_quality": {
-          "va": "0x401b7fd0",
+          "va": "0x401b80b8",
           "bytes": 260
         },
         "z63_g2_pick_reset": {
-          "va": "0x401b80d4",
+          "va": "0x401b81bc",
           "bytes": 228
         },
         "z63_g2_pick_desqueeze": {
-          "va": "0x401b81b8",
+          "va": "0x401b82a0",
           "bytes": 380
         },
         "z63_g2_pick_log": {
-          "va": "0x401b8334",
+          "va": "0x401b841c",
           "bytes": 380
         },
         "z63_g2_video_entry": {
-          "va": "0x401b84b0",
+          "va": "0x401b8598",
           "bytes": 168
         },
         "z63h_video_refresh_g2": {
-          "va": "0x401b883c",
+          "va": "0x401b8924",
           "bytes": 312
         },
         "z63_g2_sub_entry": {
-          "va": "0x401b8974",
+          "va": "0x401b8a5c",
           "bytes": 820
         },
         "z63_g2_save_result": {
-          "va": "0x401b94c0",
+          "va": "0x401b95a8",
           "bytes": 188
         },
         "z63_g2_rows": {
@@ -867,7 +938,7 @@
         {
           "address": "0x401a6000",
           "bytes": 12296,
-          "sha256": "39939824cefdd1ebc52414c2f94521a6148e965938557847a26cb8a91b92e683"
+          "sha256": "23892e03a4f44a7af6c16eb5e441932e529a74d3ec31da13044169f64c883322"
         }
       ],
       "clones": [],
@@ -981,14 +1052,14 @@
         "0x401bf000"
       ],
       "address": "0x401bc000",
-      "bytes": 7864,
-      "sha256": "c8ca48e4902b77ce885a4634aeb29815c69a0525fcbace74c69146076952d159",
+      "bytes": 8140,
+      "sha256": "999029e6863940ece609da958dfd2a327024112661e4c23c12e285f06d1330da",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401bc000",
-          "bytes": 7864,
+          "bytes": 8140,
           "executable": true
         }
       ],
@@ -999,19 +1070,19 @@
           "bytes": 0
         },
         "settings_encode_term": {
-          "va": "0x401bc618",
-          "bytes": 612
+          "va": "0x401bc694",
+          "bytes": 640
         },
         "hold": {
-          "va": "0x401bcb00",
-          "bytes": 1156
+          "va": "0x401bcbe8",
+          "bytes": 1200
         },
         "menu_icon": {
-          "va": "0x401bcf84",
+          "va": "0x401bd098",
           "bytes": 1044
         },
         "lv_icon": {
-          "va": "0x401bd590",
+          "va": "0x401bd6a4",
           "bytes": 1504
         },
         "z63_g3_icon_index": {
@@ -1031,7 +1102,7 @@
           "bytes": 8
         },
         "z63_g3_menu_draw": {
-          "va": "0x401bc99c",
+          "va": "0x401bca84",
           "bytes": 356
         },
         "z63_settings_valid": {
@@ -1040,34 +1111,34 @@
         },
         "z63_settings_decode": {
           "va": "0x401bc210",
-          "bytes": 636
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401bc48c",
+          "va": "0x401bc508",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401bc4f8",
+          "va": "0x401bc574",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401bc87c",
-          "bytes": 92
+          "va": "0x401bc914",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401bc8d8",
+          "va": "0x401bc9c0",
           "bytes": 196
         },
         "z63_g3_lv_icons": {
-          "va": "0x401bd398",
+          "va": "0x401bd4ac",
           "bytes": 504
         },
         "z63_g3_imenu_icon": {
-          "va": "0x401bdb70",
+          "va": "0x401bdc84",
           "bytes": 396
         },
         "z63_g3_setter": {
-          "va": "0x401bdcfc",
+          "va": "0x401bde10",
           "bytes": 444
         }
       },
@@ -1110,27 +1181,27 @@
         "0x401c1000"
       ],
       "address": "0x401bf000",
-      "bytes": 7712,
-      "sha256": "ff9739c59ad341610472ed1eaa9f22955ef7eb740ea70d4d8b551e4f4322b3d0",
+      "bytes": 7760,
+      "sha256": "c0bfcf0cf289f7c479fa6ed0420ad2d366fd502714a427a6fdc22cb149bb87ca",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401bf000",
-          "bytes": 7532,
+          "bytes": 7580,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata",
-          "va": "0x401c0d70",
+          "va": "0x401c0da0",
           "bytes": 148,
           "executable": false
         },
         {
           "index": 5,
           "name": ".rodata.cst16",
-          "va": "0x401c0e10",
+          "va": "0x401c0e40",
           "bytes": 16,
           "executable": false
         }
@@ -1143,22 +1214,22 @@
         },
         "prores_field": {
           "va": "0x401c0ba8",
-          "bytes": 452
+          "bytes": 500
         },
         "play_labels": {
-          "va": "0x401c0d70",
+          "va": "0x401c0da0",
           "bytes": 56
         },
         "names": {
-          "va": "0x401c0da8",
+          "va": "0x401c0dd8",
           "bytes": 92
         },
         "rate_num": {
-          "va": "0x401c0e10",
+          "va": "0x401c0e40",
           "bytes": 16
         },
         "$d": {
-          "va": "0x401c0e10",
+          "va": "0x401c0e40",
           "bytes": 0
         },
         "g4_fourcc": {
@@ -1241,27 +1312,27 @@
         "0x401c7000"
       ],
       "address": "0x401c5000",
-      "bytes": 4229,
-      "sha256": "3d2f17336acfcb66605e8665b8b84ecec32ede39e0984974b9d84e28bfc9def2",
+      "bytes": 4453,
+      "sha256": "036ef7d960a536ea8ea5edc135f4f326e82a6447e8c3450ead4332832a281e00",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401c5000",
-          "bytes": 4132,
+          "bytes": 4364,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata",
-          "va": "0x401c6030",
+          "va": "0x401c6110",
           "bytes": 64,
           "executable": false
         },
         {
           "index": 6,
           "name": ".rodata.str1.1",
-          "va": "0x401c6070",
+          "va": "0x401c6150",
           "bytes": 21,
           "executable": false
         }
@@ -1273,19 +1344,19 @@
           "bytes": 0
         },
         "z63_h265_quality.shares": {
-          "va": "0x401c6030",
+          "va": "0x401c6110",
           "bytes": 20
         },
         "z63_h265_label.labels": {
-          "va": "0x401c6048",
+          "va": "0x401c6128",
           "bytes": 40
         },
         "settings_encode_term": {
-          "va": "0x401c58b8",
-          "bytes": 612
+          "va": "0x401c5934",
+          "bytes": 640
         },
         "$d": {
-          "va": "0x401c6070",
+          "va": "0x401c6150",
           "bytes": 0
         },
         "z63_g5_select": {
@@ -1293,7 +1364,7 @@
           "bytes": 8
         },
         "z63_g5_copy": {
-          "va": "0x401c5c3c",
+          "va": "0x401c5d24",
           "bytes": 1000
         },
         "z63_g5_threshold": {
@@ -1318,22 +1389,22 @@
         },
         "z63_settings_decode": {
           "va": "0x401c54b0",
-          "bytes": 636
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401c572c",
+          "va": "0x401c57a8",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401c5798",
+          "va": "0x401c5814",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401c5b1c",
-          "bytes": 92
+          "va": "0x401c5bb4",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401c5b78",
+          "va": "0x401c5c60",
           "bytes": 196
         }
       },
@@ -1362,27 +1433,27 @@
         "0x401cb000"
       ],
       "address": "0x401c7000",
-      "bytes": 8747,
-      "sha256": "eb457047e56069c93d2c21ad5ad7e9d38a612a80d7deed4b6a54e50fcabacb95",
+      "bytes": 8987,
+      "sha256": "3bf07c1f5a3e15f6261e75f9b637552671b4ad4d8c7aa1587264336cd08efc9d",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401c7000",
-          "bytes": 8720,
+          "bytes": 8952,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata.str4.4",
-          "va": "0x401c9210",
+          "va": "0x401c9300",
           "bytes": 16,
           "executable": false
         },
         {
           "index": 5,
           "name": ".rodata",
-          "va": "0x401c9220",
+          "va": "0x401c9310",
           "bytes": 11,
           "executable": false
         }
@@ -1394,51 +1465,51 @@
           "bytes": 0
         },
         "z63_nraw_configure.indices": {
-          "va": "0x401c9210",
+          "va": "0x401c9300",
           "bytes": 16
         },
         "settings_encode_term": {
-          "va": "0x401c770c",
-          "bytes": 612
+          "va": "0x401c7788",
+          "bytes": 640
         },
         "g6_enter": {
-          "va": "0x401c7df8",
+          "va": "0x401c7ee0",
           "bytes": 524
         },
         "z63_g6_menu_text.basic": {
-          "va": "0x401c9225",
+          "va": "0x401c9315",
           "bytes": 6
         },
         "z63_g6_menu_text.fine": {
-          "va": "0x401c9220",
+          "va": "0x401c9310",
           "bytes": 5
         },
         "g6_align": {
-          "va": "0x401c87a8",
+          "va": "0x401c8890",
           "bytes": 584
         },
         "g6_align_pair": {
-          "va": "0x401c8f10",
+          "va": "0x401c8ff8",
           "bytes": 340
         },
         "g6_fix_descriptor": {
-          "va": "0x401c8c04",
+          "va": "0x401c8cec",
           "bytes": 556
         },
         "g6_fix_pair": {
-          "va": "0x401c8e30",
+          "va": "0x401c8f18",
           "bytes": 224
         },
         "g6_fix_tier": {
-          "va": "0x401c90e4",
+          "va": "0x401c91cc",
           "bytes": 300
         },
         "g6_tier_bits": {
-          "va": "0x401c9064",
+          "va": "0x401c914c",
           "bytes": 128
         },
         "$d": {
-          "va": "0x401c9220",
+          "va": "0x401c9310",
           "bytes": 0
         },
         "z63_nraw_budget": {
@@ -1455,46 +1526,46 @@
         },
         "z63_settings_decode": {
           "va": "0x401c7304",
-          "bytes": 636
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401c7580",
+          "va": "0x401c75fc",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401c75ec",
+          "va": "0x401c7668",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401c7970",
-          "bytes": 92
+          "va": "0x401c7a08",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401c79cc",
+          "va": "0x401c7ab4",
           "bytes": 196
         },
         "z63h_nraw_copy_g6": {
-          "va": "0x401c7a90",
+          "va": "0x401c7b78",
           "bytes": 872
         },
         "z63h_nraw_budget_g6": {
-          "va": "0x401c8004",
+          "va": "0x401c80ec",
           "bytes": 1096
         },
         "z63_g6_menu_value": {
-          "va": "0x401c844c",
+          "va": "0x401c8534",
           "bytes": 392
         },
         "z63_g6_menu_text": {
-          "va": "0x401c85d4",
+          "va": "0x401c86bc",
           "bytes": 412
         },
         "z63p_g6": {
-          "va": "0x401c8770",
+          "va": "0x401c8858",
           "bytes": 56
         },
         "z63r_g6": {
-          "va": "0x401c89f0",
+          "va": "0x401c8ad8",
           "bytes": 532
         }
       },
@@ -1528,128 +1599,124 @@
         "0x401d0000"
       ],
       "address": "0x401cb000",
-      "bytes": 11328,
-      "sha256": "7a895fc782dda93afa3bf499ab64b67964ceeb78a36b27c72a82d19d84167242",
+      "bytes": 11168,
+      "sha256": "bc23cb1075a44015c81de6ac1e11bd05753e7bf68549b0e4bf596da17d3a02f1",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401cb000",
-          "bytes": 11300,
+          "bytes": 11152,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata.cst16",
-          "va": "0x401cdc30",
+          "va": "0x401cdb90",
           "bytes": 16,
           "executable": false
         }
       ],
-      "relocations": 23,
+      "relocations": 19,
       "symbols": {
         "$x": {
           "va": "0x401cb000",
           "bytes": 0
         },
         "settings_encode_term": {
-          "va": "0x401cb48c",
-          "bytes": 612
+          "va": "0x401cb4dc",
+          "bytes": 640
         },
         "g7_view": {
-          "va": "0x401cbe30",
+          "va": "0x401cbe68",
           "bytes": 100
         },
         "g7_og_pass": {
-          "va": "0x401cbe94",
+          "va": "0x401cbecc",
           "bytes": 504
         },
         "g7_og_latched": {
-          "va": "0x401cc08c",
+          "va": "0x401cc0c4",
           "bytes": 72
         },
         "g7_numerator": {
-          "va": "0x401cdc30",
+          "va": "0x401cdb90",
           "bytes": 16
         },
         "g7_og": {
-          "va": "0x401cc9c8",
+          "va": "0x401cc934",
           "bytes": 156
         },
         "g7_nav_rec": {
-          "va": "0x401cda0c",
+          "va": "0x401cd978",
           "bytes": 88
         },
         "g7_points16": {
-          "va": "0x401cda64",
+          "va": "0x401cd9d0",
           "bytes": 356
         },
         "g7_point": {
-          "va": "0x401cdbc8",
+          "va": "0x401cdb34",
           "bytes": 92
         },
         "$d": {
-          "va": "0x401cdc30",
+          "va": "0x401cdb90",
           "bytes": 0
         },
-        "g7_mask_cmp": {
-          "va": "0x401cb000",
-          "bytes": 44
-        },
-        "z63_g7_mask_c": {
-          "va": "0x401cc0d4",
-          "bytes": 1048
-        },
         "z63_settings_valid": {
-          "va": "0x401cb02c",
+          "va": "0x401cb000",
           "bytes": 88
         },
         "z63_settings_decode": {
-          "va": "0x401cb084",
-          "bytes": 636
+          "va": "0x401cb058",
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401cb300",
+          "va": "0x401cb350",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401cb36c",
+          "va": "0x401cb3bc",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401cb6f0",
-          "bytes": 92
+          "va": "0x401cb75c",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401cb74c",
+          "va": "0x401cb808",
           "bytes": 196
         },
-        "g7_view_window": {
-          "va": "0x401cb810",
-          "bytes": 1568
+        "z63h_lv_window_g7": {
+          "va": "0x401cb8cc",
+          "bytes": 1436
+        },
+        "z63h_lv_mask_g7": {
+          "va": "0x401cc10c",
+          "bytes": 844
         },
         "g7_af_rect": {
-          "va": "0x401cc4ec",
+          "va": "0x401cc458",
           "bytes": 568
         },
         "g7_touch": {
-          "va": "0x401cc724",
+          "va": "0x401cc690",
           "bytes": 676
         },
         "g7_nav_rect": {
-          "va": "0x401cca64",
+          "va": "0x401cc9d0",
           "bytes": 884
         },
         "g7_lit": {
-          "va": "0x401ccdd8",
+          "va": "0x401ccd44",
           "bytes": 1068
         },
         "g7_pb_fit": {
-          "va": "0x401cd204",
+          "va": "0x401cd170",
           "bytes": 1088
         },
         "z63h_pb_preview_g7": {
-          "va": "0x401cd644",
+          "va": "0x401cd5b0",
           "bytes": 968
         }
       },
@@ -1663,8 +1730,6 @@
       ],
       "source": "native/arm_time/groups/desqueeze.c",
       "stock_calls": {
-        "stock_window": "0x411894d8",
-        "stock_memcmp": "0x4163b3c0",
         "stock_af_rect": "0x40394e88",
         "stock_touch": "0x4045c1fc",
         "stock_gui_refresh": "0x403a4bf0",
@@ -1689,14 +1754,14 @@
         "0x401d8000"
       ],
       "address": "0x401d0000",
-      "bytes": 9328,
-      "sha256": "afe2f508f5b4a90a7e91929348261c19745c66b508b1ae3dd7d77c5e9e8cc1fe",
+      "bytes": 9408,
+      "sha256": "82ccc0aad6ce5fa3f559957fe2b2ba5accc6b31f6e204d2b07113fe57521a8f4",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401d0000",
-          "bytes": 9260,
+          "bytes": 9340,
           "executable": true
         },
         {
@@ -1710,14 +1775,14 @@
         {
           "index": 5,
           "name": ".rodata",
-          "va": "0x401d2430",
+          "va": "0x401d2480",
           "bytes": 41,
           "executable": false
         },
         {
           "index": 6,
           "name": ".rodata.cst16",
-          "va": "0x401d2460",
+          "va": "0x401d24b0",
           "bytes": 16,
           "executable": false
         }
@@ -1734,38 +1799,38 @@
         },
         "g8_type": {
           "va": "0x401d12b4",
-          "bytes": 440
+          "bytes": 520
         },
         "g8_type_once": {
           "va": "0x401d0aac",
           "bytes": 616
         },
         "g8_last": {
-          "va": "0x401d1bf4",
+          "va": "0x401d1c44",
           "bytes": 48
         },
         "slog3_key": {
-          "va": "0x401d2430",
+          "va": "0x401d2480",
           "bytes": 20
         },
         "z63_g8_name.names": {
-          "va": "0x401d2460",
+          "va": "0x401d24b0",
           "bytes": 16
         },
         "z63_g8_tone_refresh.n_log": {
-          "va": "0x401d2444",
+          "va": "0x401d2494",
           "bytes": 6
         },
         "z63_g8_tone_refresh.log3g10": {
-          "va": "0x401d2451",
+          "va": "0x401d24a1",
           "bytes": 8
         },
         "z63_g8_tone_refresh.s_log3": {
-          "va": "0x401d244a",
+          "va": "0x401d249a",
           "bytes": 7
         },
         "$d": {
-          "va": "0x401d2460",
+          "va": "0x401d24b0",
           "bytes": 0
         },
         "z63_g8_m1_site": {
@@ -1813,7 +1878,7 @@
           "bytes": 52
         },
         "z63_g8_cpxs_after": {
-          "va": "0x401d146c",
+          "va": "0x401d14bc",
           "bytes": 608
         },
         "z63_g8_lv_icon": {
@@ -1841,23 +1906,23 @@
           "bytes": 272
         },
         "z63_g8_nlg": {
-          "va": "0x401d16cc",
+          "va": "0x401d171c",
           "bytes": 664
         },
         "z63_g8_cc_copy": {
-          "va": "0x401d1964",
+          "va": "0x401d19b4",
           "bytes": 656
         },
         "z63_g8_tag": {
-          "va": "0x401d1c24",
+          "va": "0x401d1c74",
           "bytes": 624
         },
         "z63_g8_name": {
-          "va": "0x401d1e94",
+          "va": "0x401d1ee4",
           "bytes": 756
         },
         "z63_g8_tone_refresh": {
-          "va": "0x401d2188",
+          "va": "0x401d21d8",
           "bytes": 676
         }
       },
@@ -1956,14 +2021,14 @@
         "0x401db000"
       ],
       "address": "0x401d8000",
-      "bytes": 7108,
-      "sha256": "891aba934429bfcfd501e38102a591a24f8d2fa692d036719c945e79296522ff",
+      "bytes": 8320,
+      "sha256": "61ca975983707332351e5ebc20c2444624b8f90c9101af246a4c71a09fc982a5",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401d8000",
-          "bytes": 7108,
+          "bytes": 8320,
           "executable": true
         },
         {
@@ -1975,15 +2040,15 @@
           "asset": true
         }
       ],
-      "relocations": 33,
+      "relocations": 31,
       "symbols": {
         "$x": {
           "va": "0x401d8000",
           "bytes": 0
         },
         "settings_encode_term": {
-          "va": "0x401d85cc",
-          "bytes": 612
+          "va": "0x401d8648",
+          "bytes": 640
         },
         "$d": {
           "va": "0x401db000",
@@ -1994,8 +2059,8 @@
           "bytes": 120
         },
         "z63_g9_table": {
-          "va": "0x401d8950",
-          "bytes": 816
+          "va": "0x401d8a38",
+          "bytes": 840
         },
         "z63_g9_curves": {
           "va": "0x401d8078",
@@ -2006,7 +2071,7 @@
           "bytes": 116
         },
         "z63_g9_parse_c": {
-          "va": "0x401d9ad0",
+          "va": "0x401d9f8c",
           "bytes": 228
         },
         "z63_settings_valid": {
@@ -2015,22 +2080,22 @@
         },
         "z63_settings_decode": {
           "va": "0x401d81c4",
-          "bytes": 636
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401d8440",
+          "va": "0x401d84bc",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401d84ac",
+          "va": "0x401d8528",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401d8830",
-          "bytes": 92
+          "va": "0x401d88c8",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401d888c",
+          "va": "0x401d8974",
           "bytes": 196
         },
         "z63_g9_va_tables": {
@@ -2038,27 +2103,27 @@
           "bytes": 768
         },
         "z63_g9_cache_a": {
-          "va": "0x401d8c80",
-          "bytes": 1336
+          "va": "0x401d8d80",
+          "bytes": 1888
         },
         "z63_g9_cache_b": {
-          "va": "0x401d91b8",
-          "bytes": 1336
+          "va": "0x401d94e0",
+          "bytes": 1740
         },
         "z63_g9_pb_copy": {
-          "va": "0x401d96f0",
+          "va": "0x401d9bac",
           "bytes": 280
         },
         "z63_g9_pb_build": {
-          "va": "0x401d9808",
+          "va": "0x401d9cc4",
           "bytes": 300
         },
         "z63_g9_label": {
-          "va": "0x401d9934",
+          "va": "0x401d9df0",
           "bytes": 412
         },
         "z63h_lv_display_g9": {
-          "va": "0x401d9bb4",
+          "va": "0x401da070",
           "bytes": 16
         }
       },
@@ -2123,20 +2188,20 @@
         "0x401ec000"
       ],
       "address": "0x401dc000",
-      "bytes": 42928,
-      "sha256": "9ed5577f0d48983a08f36bceaf7c5bdde1cb5c721f7ee03c0a7cf5c75e017ddb",
+      "bytes": 43120,
+      "sha256": "186cf6e16422624b642979075c9a07353258513f7324d31ff51976fe0d97f01c",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401dc000",
-          "bytes": 42708,
+          "bytes": 43088,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata.str4.4",
-          "va": "0x401e66e0",
+          "va": "0x401e6850",
           "bytes": 16,
           "executable": false
         },
@@ -2152,73 +2217,142 @@
           "index": 6,
           "name": ".z63asset.401f1100",
           "va": "0x401f1100",
-          "bytes": 92,
+          "bytes": 220,
           "executable": false,
           "asset": true
         },
         {
           "index": 7,
-          "name": ".rodata",
-          "va": "0x401e66f0",
-          "bytes": 168,
-          "executable": false
-        },
-        {
-          "index": 8,
           "name": ".rodata.cst16",
-          "va": "0x401e67a0",
+          "va": "0x401e6860",
           "bytes": 16,
           "executable": false
         }
       ],
-      "relocations": 231,
+      "relocations": 213,
       "symbols": {
         "$x": {
           "va": "0x401dc000",
           "bytes": 0
         },
         "z63_nraw_configure.indices": {
-          "va": "0x401e66e0",
+          "va": "0x401e6850",
           "bytes": 16
         },
         "settings_encode_term": {
-          "va": "0x401dcf48",
-          "bytes": 612
+          "va": "0x401dcfac",
+          "bytes": 640
         },
         "og_chosen": {
-          "va": "0x401e56f0",
+          "va": "0x401e5724",
           "bytes": 520
         },
         "og_words_to_stock": {
-          "va": "0x401de428",
+          "va": "0x401de4f8",
           "bytes": 732
         },
         "og_unsync": {
-          "va": "0x401e58f8",
+          "va": "0x401e592c",
           "bytes": 1184
         },
         "og_fix_pair": {
-          "va": "0x401e5d98",
+          "va": "0x401e5dcc",
           "bytes": 288
         },
         "og_block_mixed": {
-          "va": "0x401df11c",
+          "va": "0x401df1ec",
           "bytes": 332
         },
         "og_post_kind": {
-          "va": "0x401dfb60",
+          "va": "0x401dfc30",
           "bytes": 216
         },
         "ent_slot": {
-          "va": "0x401e0354",
-          "bytes": 480
+          "va": "0x401e0430",
+          "bytes": 340
+        },
+        "ent_store": {
+          "va": "0x401e6168",
+          "bytes": 380
+        },
+        "ent_mark": {
+          "va": "0x401e0740",
+          "bytes": 368
+        },
+        "ent_stored_on": {
+          "va": "0x401e62e4",
+          "bytes": 36
+        },
+        "ent_next": {
+          "va": "0x401e6308",
+          "bytes": 260
+        },
+        "ent_commit": {
+          "va": "0x401e2578",
+          "bytes": 960
+        },
+        "im_position": {
+          "va": "0x401e12a4",
+          "bytes": 136
+        },
+        "im_step": {
+          "va": "0x401e1540",
+          "bytes": 584
+        },
+        "im_title": {
+          "va": "0x401e2120",
+          "bytes": 424
+        },
+        "im_title_stock": {
+          "va": "0x401e640c",
+          "bytes": 64
+        },
+        "im_title_text": {
+          "va": "0x401e644c",
+          "bytes": 112
+        },
+        "im_next": {
+          "va": "0x401e2508",
+          "bytes": 112
+        },
+        "og_nrfh_step": {
+          "va": "0x401e64bc",
+          "bytes": 388
+        },
+        "og_pb_file": {
+          "va": "0x401e4d84",
+          "bytes": 212
+        },
+        "og_fix_tier": {
+          "va": "0x401e5eec",
+          "bytes": 636
         },
         "ent_l4": {
           "va": "0x401f1064",
           "bytes": 25
         },
+        "ent_r1": {
+          "va": "0x401f1119",
+          "bytes": 25
+        },
         "ent_l1": {
           "va": "0x401f1019",
+          "bytes": 25
+        },
+        "ent_r5": {
+          "va": "0x401f1132",
+          "bytes": 25
+        },
+        "ent_r0": {
+          "va": "0x401f1100",
+          "bytes": 25
+        },
+        "ent_l0": {
+          "va": "0x401f1000",
+          "bytes": 25
+        },
+        "ent_r6": {
+          "va": "0x401f114b",
           "bytes": 25
         },
         "ent_l2": {
@@ -2229,76 +2363,20 @@
           "va": "0x401f104b",
           "bytes": 25
         },
-        "ent_l0": {
-          "va": "0x401f1000",
-          "bytes": 25
-        },
         "ent_l5": {
           "va": "0x401f107d",
           "bytes": 25
         },
-        "ent_mark": {
-          "va": "0x401e06e4",
-          "bytes": 332
-        },
-        "ent_stored_on": {
-          "va": "0x401e6134",
-          "bytes": 36
-        },
-        "ent_next": {
-          "va": "0x401e6158",
-          "bytes": 180
-        },
-        "ent_commit": {
-          "va": "0x401e2544",
-          "bytes": 960
-        },
-        "im_position": {
-          "va": "0x401e1250",
-          "bytes": 148
-        },
-        "im_step": {
-          "va": "0x401e14f8",
-          "bytes": 600
-        },
-        "im_title": {
-          "va": "0x401e20fc",
-          "bytes": 408
-        },
-        "im_title_stock": {
-          "va": "0x401e620c",
-          "bytes": 64
-        },
-        "im_title_text": {
-          "va": "0x401e624c",
-          "bytes": 244
-        },
-        "im_next": {
-          "va": "0x401e24d4",
-          "bytes": 112
-        },
-        "og_nrfh_step": {
-          "va": "0x401e6340",
-          "bytes": 388
-        },
-        "og_pb_file": {
-          "va": "0x401e4d50",
-          "bytes": 212
-        },
-        "og_fix_tier": {
-          "va": "0x401e5eb8",
-          "bytes": 636
-        },
         "og_ifd_45": {
-          "va": "0x401e64c4",
+          "va": "0x401e6640",
           "bytes": 248
         },
         "og_ifd_step": {
-          "va": "0x401e65bc",
+          "va": "0x401e6738",
           "bytes": 280
         },
         "$d": {
-          "va": "0x401e67a0",
+          "va": "0x401e6860",
           "bytes": 0
         },
         "g10_t_d78c": {
@@ -2306,7 +2384,7 @@
           "bytes": 124
         },
         "g10_value": {
-          "va": "0x401de74c",
+          "va": "0x401de81c",
           "bytes": 256
         },
         "g10_t_d804": {
@@ -2322,8 +2400,8 @@
           "bytes": 32
         },
         "g10_ent_icons_c": {
-          "va": "0x401e0830",
-          "bytes": 564
+          "va": "0x401e08b0",
+          "bytes": 560
         },
         "g10_ent_icons_mark": {
           "va": "0x401dc1bc",
@@ -2334,7 +2412,7 @@
           "bytes": 24
         },
         "g10_im_dcur_c": {
-          "va": "0x401e12e4",
+          "va": "0x401e132c",
           "bytes": 396
         },
         "g10_im_lapply": {
@@ -2342,363 +2420,363 @@
           "bytes": 28
         },
         "g10_im_lapply_c": {
-          "va": "0x401e1928",
-          "bytes": 988
+          "va": "0x401e1960",
+          "bytes": 968
         },
         "g10_im_avail": {
           "va": "0x401dc210",
-          "bytes": 52
+          "bytes": 40
         },
         "g10_im_codes": {
-          "va": "0x401dc244",
-          "bytes": 72
+          "va": "0x401dc238",
+          "bytes": 60
         },
         "g10_im_slabels": {
-          "va": "0x401dc28c",
+          "va": "0x401dc274",
           "bytes": 84
         },
         "g10_im_labels": {
-          "va": "0x401f1100",
-          "bytes": 92
+          "va": "0x401f1170",
+          "bytes": 108
         },
         "g10_af_fwd": {
-          "va": "0x401dc2e0",
+          "va": "0x401dc2c8",
           "bytes": 192
         },
         "g10_af_enter": {
-          "va": "0x401e3504",
+          "va": "0x401e3538",
           "bytes": 852
         },
         "g10_af_fwd_back": {
-          "va": "0x401dc370",
+          "va": "0x401dc358",
           "bytes": 0
         },
         "g10_af_leave": {
-          "va": "0x401e3858",
+          "va": "0x401e388c",
           "bytes": 152
         },
         "g10_af_inv": {
-          "va": "0x401dc3a0",
+          "va": "0x401dc388",
           "bytes": 192
         },
         "g10_af_inv_back": {
-          "va": "0x401dc430",
+          "va": "0x401dc418",
           "bytes": 0
         },
         "g10_af_size_f": {
-          "va": "0x401dc460",
+          "va": "0x401dc448",
           "bytes": 132
         },
         "g10_af_plane": {
-          "va": "0x401e38f0",
+          "va": "0x401e3924",
           "bytes": 132
         },
         "g10_af_size_i": {
-          "va": "0x401dc4e4",
+          "va": "0x401dc4cc",
           "bytes": 132
         },
         "g10_af_fam_f": {
-          "va": "0x401dc568",
+          "va": "0x401dc550",
           "bytes": 44
         },
         "g10_af_fam_i": {
-          "va": "0x401dc594",
+          "va": "0x401dc57c",
           "bytes": 44
         },
         "g10_af_d2e0_f": {
-          "va": "0x401dc5c0",
+          "va": "0x401dc5a8",
           "bytes": 40
         },
         "g10_af_d2e0_i": {
-          "va": "0x401dc5e8",
+          "va": "0x401dc5d0",
           "bytes": 40
         },
         "g10_afa_local_ovr": {
-          "va": "0x401dc610",
+          "va": "0x401dc5f8",
           "bytes": 116
         },
         "g10_af_area4": {
-          "va": "0x401e3adc",
+          "va": "0x401e3b10",
           "bytes": 180
         },
         "g10_cls_d24": {
-          "va": "0x401dc684",
+          "va": "0x401dc66c",
           "bytes": 72
         },
         "g10_af_class_fix": {
-          "va": "0x401e3ea0",
+          "va": "0x401e3ed4",
           "bytes": 192
         },
         "g10_cls_e0ec": {
-          "va": "0x401dc6cc",
+          "va": "0x401dc6b4",
           "bytes": 72
         },
         "g10_pb_attr": {
-          "va": "0x401dc714",
+          "va": "0x401dc6fc",
           "bytes": 108
         },
         "g10_pb_phase": {
-          "va": "0x401e4528",
+          "va": "0x401e455c",
           "bytes": 144
         },
         "g10_pb_latch": {
-          "va": "0x401e45b8",
+          "va": "0x401e45ec",
           "bytes": 492
         },
         "g10_pb_film": {
-          "va": "0x401dc780",
+          "va": "0x401dc768",
           "bytes": 112
         },
         "g10_pb_film_c": {
-          "va": "0x401e47a4",
+          "va": "0x401e47d8",
           "bytes": 312
         },
         "g10_replan": {
-          "va": "0x401dc7f0",
+          "va": "0x401dc7d8",
           "bytes": 76
         },
         "g10_replan_c": {
-          "va": "0x401e5288",
+          "va": "0x401e52bc",
           "bytes": 104
         },
         "z63_nraw_budget": {
-          "va": "0x401dc83c",
+          "va": "0x401dc824",
           "bytes": 576
         },
         "z63_nraw_configure": {
-          "va": "0x401dca7c",
+          "va": "0x401dca64",
           "bytes": 108
         },
         "z63_settings_valid": {
-          "va": "0x401dcae8",
+          "va": "0x401dcad0",
           "bytes": 88
         },
         "z63_settings_decode": {
-          "va": "0x401dcb40",
-          "bytes": 636
+          "va": "0x401dcb28",
+          "bytes": 760
         },
         "z63_nv_decode": {
-          "va": "0x401dcdbc",
+          "va": "0x401dce20",
           "bytes": 108
         },
         "z63_settings_encode": {
-          "va": "0x401dce28",
+          "va": "0x401dce8c",
           "bytes": 288
         },
         "z63_settings_encode_bound": {
-          "va": "0x401dd1ac",
-          "bytes": 92
+          "va": "0x401dd22c",
+          "bytes": 172
         },
         "z63_nv_encode": {
-          "va": "0x401dd208",
+          "va": "0x401dd2d8",
           "bytes": 196
         },
         "og_size_word": {
-          "va": "0x401dd2cc",
+          "va": "0x401dd39c",
           "bytes": 112
         },
         "og_size": {
-          "va": "0x401dd33c",
+          "va": "0x401dd40c",
           "bytes": 680
         },
         "og_on": {
-          "va": "0x401dd5e4",
+          "va": "0x401dd6b4",
           "bytes": 28
         },
         "og_kind_latched": {
-          "va": "0x401dd600",
+          "va": "0x401dd6d0",
           "bytes": 64
         },
         "og_plan_kind": {
-          "va": "0x401dd640",
+          "va": "0x401dd710",
           "bytes": 164
         },
         "og_stored_kind": {
-          "va": "0x401dd6e4",
+          "va": "0x401dd7b4",
           "bytes": 128
         },
         "og_sync": {
-          "va": "0x401dd764",
+          "va": "0x401dd834",
           "bytes": 1276
         },
         "og_budget_cap": {
-          "va": "0x401ddc60",
+          "va": "0x401ddd30",
           "bytes": 420
         },
         "z63h_nraw_budget_g10": {
-          "va": "0x401dde04",
+          "va": "0x401dded4",
           "bytes": 1084
         },
         "z63h_nraw_copy_g10": {
-          "va": "0x401de240",
+          "va": "0x401de310",
           "bytes": 404
         },
         "z63r_g10": {
-          "va": "0x401de3d4",
+          "va": "0x401de4a4",
           "bytes": 84
         },
         "z63n_g10": {
-          "va": "0x401de704",
+          "va": "0x401de7d4",
           "bytes": 72
         },
         "g10_plan": {
-          "va": "0x401de84c",
+          "va": "0x401de91c",
           "bytes": 2256
         },
         "g10_dims": {
-          "va": "0x401df268",
+          "va": "0x401df338",
           "bytes": 868
         },
         "g10_sens": {
-          "va": "0x401df5cc",
+          "va": "0x401df69c",
           "bytes": 1092
         },
         "g10_eb40": {
-          "va": "0x401dfa10",
+          "va": "0x401dfae0",
           "bytes": 336
         },
         "g10_ebc0": {
-          "va": "0x401dfc38",
+          "va": "0x401dfd08",
           "bytes": 400
         },
         "g10_ec38": {
-          "va": "0x401dfdc8",
+          "va": "0x401dfe98",
           "bytes": 356
         },
         "g10_ee00": {
-          "va": "0x401dff2c",
+          "va": "0x401dfffc",
           "bytes": 384
         },
         "g10_cls": {
-          "va": "0x401e00ac",
+          "va": "0x401e017c",
           "bytes": 256
         },
         "g10_ent_show": {
-          "va": "0x401e01ac",
-          "bytes": 424
+          "va": "0x401e027c",
+          "bytes": 436
         },
         "g10_ent_show_mark": {
-          "va": "0x401e0534",
-          "bytes": 432
+          "va": "0x401e0584",
+          "bytes": 444
         },
         "g10_ent_cursor": {
-          "va": "0x401e0a64",
-          "bytes": 476
+          "va": "0x401e0ae0",
+          "bytes": 456
         },
         "g10_ent_mark": {
-          "va": "0x401e0c40",
-          "bytes": 476
+          "va": "0x401e0ca8",
+          "bytes": 456
         },
         "g10_ent_lookup": {
-          "va": "0x401e0e1c",
+          "va": "0x401e0e70",
           "bytes": 576
         },
         "g10_im_strip": {
-          "va": "0x401e105c",
+          "va": "0x401e10b0",
           "bytes": 500
         },
         "g10_im_dprev": {
-          "va": "0x401e1470",
+          "va": "0x401e14b8",
           "bytes": 136
         },
         "g10_im_dnext": {
-          "va": "0x401e1750",
+          "va": "0x401e1788",
           "bytes": 136
         },
         "g10_im_dnew": {
-          "va": "0x401e17d8",
+          "va": "0x401e1810",
           "bytes": 336
         },
         "g10_im_dapply": {
-          "va": "0x401e1d04",
+          "va": "0x401e1d28",
           "bytes": 896
         },
         "g10_im_title": {
-          "va": "0x401e2084",
+          "va": "0x401e20a8",
           "bytes": 120
         },
         "g10_im_title2": {
-          "va": "0x401e2294",
+          "va": "0x401e22c8",
           "bytes": 120
         },
         "g10_im_rollback": {
-          "va": "0x401e230c",
+          "va": "0x401e2340",
           "bytes": 456
         },
         "g10_nraw_header": {
-          "va": "0x401e2904",
+          "va": "0x401e2938",
           "bytes": 1248
         },
         "g10_nctg_height": {
-          "va": "0x401e2de4",
+          "va": "0x401e2e18",
           "bytes": 376
         },
         "g10_nctg_proxy": {
-          "va": "0x401e2f5c",
+          "va": "0x401e2f90",
           "bytes": 456
         },
         "g10_nctg_crop": {
-          "va": "0x401e3124",
+          "va": "0x401e3158",
           "bytes": 300
         },
         "g10_proxy_sps": {
-          "va": "0x401e3250",
+          "va": "0x401e3284",
           "bytes": 692
         },
         "g10_af_family": {
-          "va": "0x401e3974",
+          "va": "0x401e39a8",
           "bytes": 360
         },
         "g10_afa_local_get": {
-          "va": "0x401e3b90",
+          "va": "0x401e3bc4",
           "bytes": 240
         },
         "g10_afa_grid": {
-          "va": "0x401e3c80",
+          "va": "0x401e3cb4",
           "bytes": 544
         },
         "g10_zoom_area": {
-          "va": "0x401e3f60",
+          "va": "0x401e3f94",
           "bytes": 240
         },
         "g10_zoom_bounds": {
-          "va": "0x401e4050",
+          "va": "0x401e4084",
           "bytes": 456
         },
         "g10_disp_size": {
-          "va": "0x401e4218",
+          "va": "0x401e424c",
           "bytes": 348
         },
         "g10_lit_mode": {
-          "va": "0x401e4374",
+          "va": "0x401e43a8",
           "bytes": 256
         },
         "g10_pb_setup": {
-          "va": "0x401e4474",
+          "va": "0x401e44a8",
           "bytes": 180
         },
         "g10_pb_class": {
-          "va": "0x401e48dc",
+          "va": "0x401e4910",
           "bytes": 288
         },
         "g10_pb_class_t": {
-          "va": "0x401e49fc",
+          "va": "0x401e4a30",
           "bytes": 288
         },
         "z63h_pb_preview_g10": {
-          "va": "0x401e4b1c",
+          "va": "0x401e4b50",
           "bytes": 564
         },
         "og_replan_step": {
-          "va": "0x401e4e24",
+          "va": "0x401e4e58",
           "bytes": 1124
         },
         "g10_twin_cmp": {
-          "va": "0x401e52f0",
+          "va": "0x401e5324",
           "bytes": 528
         },
         "z63p_g10": {
-          "va": "0x401e5500",
+          "va": "0x401e5534",
           "bytes": 496
         }
       },
@@ -2783,14 +2861,18 @@
         },
         {
           "address": "0x401f1100",
-          "bytes": 92,
-          "sha256": "4a3b11d9284a1e36cff10331f9c16452d9492bf672249a1547eefa181ae80ef0"
+          "bytes": 220,
+          "sha256": "039abee9d63e77847a61bce83721fe19384f30fdea702f113c9047b9fdeee5b3"
         }
       ],
       "clones": [],
       "entries": [],
       "rows": null,
       "text_slots": [
+        246,
+        247,
+        248,
+        249,
         286,
         287,
         288,
@@ -2802,8 +2884,8 @@
       "derived": [
         {
           "address": "0x401f4000",
-          "bytes": 220,
-          "sha256": "64dfafcc4e4b3d1d59bdfb19c580768520092599714427cc1d060a5b3c3c8bf9",
+          "bytes": 236,
+          "sha256": "af8a06fdf942344bb75023105e69a22c324bfd8e9b8a7f2acbf5b7b55b8eb279",
           "builder": "z63patch.gate_groups.open_gate_imenu:imenu_tables"
         }
       ],
@@ -2812,6 +2894,300 @@
       "publish": "z63p_g10",
       "restore_now": "z63n_g10",
       "pass_cap": "og_budget_cap"
+    },
+    "precapture_raw": {
+      "id": 11,
+      "slot": [
+        "0x401ec000",
+        "0x401ee000"
+      ],
+      "address": "0x401ec000",
+      "bytes": 4180,
+      "sha256": "4aeb0e25c2a0142ad0905dcd37ef9f221d9bc16f205c93b53ed324ee19894f91",
+      "sections": [
+        {
+          "index": 2,
+          "name": ".text",
+          "va": "0x401ec000",
+          "bytes": 4180,
+          "executable": true
+        }
+      ],
+      "relocations": 10,
+      "symbols": {
+        "$x": {
+          "va": "0x401ec000",
+          "bytes": 0
+        },
+        "pc_marked": {
+          "va": "0x401ec114",
+          "bytes": 180
+        },
+        "pc_has_raw": {
+          "va": "0x401ecc38",
+          "bytes": 328
+        },
+        "pc_admit": {
+          "va": "0x401ec690",
+          "bytes": 120
+        },
+        "pc_frame": {
+          "va": "0x401ecd80",
+          "bytes": 372
+        },
+        "pc_latch": {
+          "va": "0x401ecef4",
+          "bytes": 76
+        },
+        "pc_fill": {
+          "va": "0x401ec97c",
+          "bytes": 700
+        },
+        "pc_pv": {
+          "va": "0x401ecf40",
+          "bytes": 276
+        },
+        "z63_g11_keep": {
+          "va": "0x401ec000",
+          "bytes": 12
+        },
+        "z63_g11_keep_c": {
+          "va": "0x401ec01c",
+          "bytes": 248
+        },
+        "z63_g11_restore": {
+          "va": "0x401ec00c",
+          "bytes": 8
+        },
+        "z63_g11_restore_c": {
+          "va": "0x401ec1c8",
+          "bytes": 188
+        },
+        "z63_g11_release": {
+          "va": "0x401ec014",
+          "bytes": 8
+        },
+        "z63_g11_release_c": {
+          "va": "0x401ec708",
+          "bytes": 368
+        },
+        "z63_g11_mark": {
+          "va": "0x401ec284",
+          "bytes": 1036
+        },
+        "z63_g11_redirect": {
+          "va": "0x401ec878",
+          "bytes": 260
+        }
+      },
+      "requires": [],
+      "install_needs_q": false,
+      "state": [
+        "0x920",
+        128
+      ],
+      "source": "native/arm_time/groups/precapture.c",
+      "stock_calls": {
+        "stock_free_e": "0x41045c14",
+        "stock_now": "0x40c7a5f0",
+        "stock_id_step": "0x40f703d4",
+        "stock_entry": "0x40e91e44"
+      },
+      "assets": [],
+      "clones": [],
+      "entries": [],
+      "rows": null,
+      "text_slots": [],
+      "sanitise": [],
+      "derived": [],
+      "restore": null,
+      "restore_after": []
+    },
+    "nlognr": {
+      "id": 12,
+      "slot": [
+        "0x401c2000",
+        "0x401c4000"
+      ],
+      "address": "0x401c2000",
+      "bytes": 4696,
+      "sha256": "55393e959958139f124c0f89dcf6aa081e3d0d29c89df418c4d72fdfd350f1b7",
+      "sections": [
+        {
+          "index": 2,
+          "name": ".text",
+          "va": "0x401c2000",
+          "bytes": 4696,
+          "executable": true
+        }
+      ],
+      "relocations": 18,
+      "symbols": {
+        "$x": {
+          "va": "0x401c2000",
+          "bytes": 0
+        },
+        "z63g_act_enter": {
+          "va": "0x401c22c8",
+          "bytes": 316
+        },
+        "nr_pre": {
+          "va": "0x401c29fc",
+          "bytes": 460
+        },
+        "nr_fixed": {
+          "va": "0x401c2bc8",
+          "bytes": 252
+        },
+        "z63_nl_frame": {
+          "va": "0x401c2000",
+          "bytes": 124
+        },
+        "z63_nl_frame_c": {
+          "va": "0x401c2404",
+          "bytes": 588
+        },
+        "z63_nl_row": {
+          "va": "0x401c207c",
+          "bytes": 16
+        },
+        "z63_nl_r115": {
+          "va": "0x401c208c",
+          "bytes": 572
+        },
+        "z63_nl_tdnr": {
+          "va": "0x401c2650",
+          "bytes": 564
+        },
+        "z63_nl_q4": {
+          "va": "0x401c2884",
+          "bytes": 376
+        },
+        "z63_nl_q17": {
+          "va": "0x401c2cc4",
+          "bytes": 376
+        },
+        "z63_nl_q21": {
+          "va": "0x401c2e3c",
+          "bytes": 376
+        },
+        "z63_nl_q29": {
+          "va": "0x401c2fb4",
+          "bytes": 376
+        },
+        "z63_nl_q25": {
+          "va": "0x401c312c",
+          "bytes": 300
+        }
+      },
+      "requires": [],
+      "install_needs_q": false,
+      "state": null,
+      "source": "native/arm_time/groups/nlognr.c",
+      "stock_calls": {
+        "stock_r115": "0x403ffcd0",
+        "stock_tdnr": "0x4113524c",
+        "stock_frame": "0x40f1d988",
+        "stock_level": "0x40f0c1d8",
+        "stock_q25": "0x4112d9c8",
+        "stock_q4": "0x4112ab2c",
+        "stock_q17": "0x4112c5c0",
+        "stock_q21": "0x4112cfb4",
+        "stock_q29": "0x4112e3bc"
+      },
+      "assets": [],
+      "clones": [
+        {
+          "name": "tdnr",
+          "address": "0x401c3800",
+          "bytes": 1920,
+          "stock": [
+            "0x4113524c",
+            "0x411359cc"
+          ],
+          "stock_sha256": "1c784644087de643404c0554b61944525c5aa8a076f9d8d6926ebbf4cae71c6b",
+          "sha256": "7972457c04edd74dd5682ec50dc8d5473184632517c8135d92d73df85fcbc29d",
+          "patches": [
+            {
+              "offset": "0x7c",
+              "symbol": "z63_nl_row",
+              "link": true
+            }
+          ]
+        }
+      ],
+      "entries": [],
+      "rows": null,
+      "text_slots": [],
+      "sanitise": [],
+      "derived": [
+        {
+          "address": "0x401c4000",
+          "bytes": 2312,
+          "sha256": "ccd0f667aed4e6e2e7f5e8aebe42d79aa8b6f5cb1430deb3eb347d47fccc7d6a",
+          "builder": "z63patch.nlog_tdnr:build"
+        },
+        {
+          "address": "0x401ab000",
+          "bytes": 2176,
+          "sha256": "eae902ca47c6ab157d9b39799389f3d49d9bfdcede24cd5e02cebc746b230d6d",
+          "builder": "z63patch.nlog_nr_tables:build"
+        },
+        {
+          "address": "0x401b0000",
+          "bytes": 16162,
+          "sha256": "437d74a9b8662fbab9d7ad71ddb93bfeb49df52922dbf6a86e17f746ffba99ea",
+          "builder": "z63patch.nlog_nr_tables:build_b"
+        }
+      ],
+      "restore": null,
+      "restore_after": []
+    },
+    "blacklevel": {
+      "id": 13,
+      "slot": [
+        "0x401c1000",
+        "0x401c2000"
+      ],
+      "address": "0x401c1000",
+      "bytes": 676,
+      "sha256": "f5378d1fde660199e06bf086f8388402e0762b6e938ee75e51f74a911c26dccd",
+      "sections": [
+        {
+          "index": 2,
+          "name": ".text",
+          "va": "0x401c1000",
+          "bytes": 676,
+          "executable": true
+        }
+      ],
+      "relocations": 2,
+      "symbols": {
+        "$x": {
+          "va": "0x401c1000",
+          "bytes": 0
+        },
+        "z63_bl_send": {
+          "va": "0x401c1000",
+          "bytes": 676
+        }
+      },
+      "requires": [],
+      "install_needs_q": false,
+      "state": null,
+      "source": "native/arm_time/groups/blacklevel.c",
+      "stock_calls": {
+        "stock_send": "0x4116d570"
+      },
+      "assets": [],
+      "clones": [],
+      "entries": [],
+      "rows": null,
+      "text_slots": [],
+      "sanitise": [],
+      "derived": [],
+      "restore": null,
+      "restore_after": []
     }
   },
   "sites": {
@@ -2835,6 +3211,50 @@
           }
         ],
         "post": []
+      }
+    },
+    "lv_mask": {
+      "address": "0x0",
+      "addresses": [
+        "0x40f1b7f0",
+        "0x40f1b880"
+      ],
+      "adapter": "z63_site_lv_mask",
+      "contributors": [
+        {
+          "group": 7,
+          "hook": "z63h_lv_mask_g7"
+        }
+      ],
+      "roles": {
+        "pre": [
+          {
+            "group": 7,
+            "hook": "z63h_lv_mask_g7"
+          }
+        ]
+      }
+    },
+    "lv_window": {
+      "address": "0x0",
+      "addresses": [
+        "0x40f1bad4",
+        "0x40f1e160"
+      ],
+      "adapter": "z63_site_lv_window",
+      "contributors": [
+        {
+          "group": 7,
+          "hook": "z63h_lv_window_g7"
+        }
+      ],
+      "roles": {
+        "post": [
+          {
+            "group": 7,
+            "hook": "z63h_lv_window_g7"
+          }
+        ]
       }
     },
     "nctg_class": {
@@ -3039,7 +3459,10 @@
     ],
     "open_gate": [
       2
-    ]
+    ],
+    "precapture_raw": [],
+    "nlognr": [],
+    "blacklevel": []
   },
   "install_needs_q": [
     2,
@@ -3056,7 +3479,10 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12,
+    13
   ],
   "sets": {
     "video_menu": 1,
@@ -3066,7 +3492,7 @@
     "h265.selector": 5,
     "h265.threshold": 6,
     "nraw.menu": 7,
-    "desqueeze.view": 8,
+    "lv_window.view": 8,
     "log.producers": 9,
     "log.metadata": 10,
     "log.keys": 11,
@@ -3077,7 +3503,8 @@
     "open_gate.im": 16,
     "open_gate.rec": 17,
     "open_gate.af.alias": 18,
-    "open_gate.play": 19
+    "open_gate.play": 19,
+    "precapture_raw.pc": 20
   },
   "install_table": {
     "address": "0x401f6000",
@@ -3320,7 +3747,7 @@
         "tx_pins": 0,
         "owner": "site video_refresh",
         "address": "0xa028f5600",
-        "new": "0x401a0fd8",
+        "new": "0x401a1190",
         "purpose": "video menu refresh handler 0xA028F5600 -> z63_site_video_refresh (stock refresh once, then each contributor)"
       },
       {
@@ -3337,7 +3764,7 @@
         "tx_pins": 0,
         "owner": "menu",
         "address": "0xa028f55e0",
-        "new": "0x401b84b0",
+        "new": "0x401b8598",
         "purpose": "video menu entry handler 0xA028F55E0 -> z63_g2_video_entry (texts, then the stock entry)"
       },
       {
@@ -3354,7 +3781,7 @@
         "tx_pins": 0,
         "owner": "menu",
         "address": "0xa028f5928",
-        "new": "0x401b8974",
+        "new": "0x401b8a5c",
         "purpose": "sub-page entry handler 0xA028F5928 -> z63_g2_sub_entry (G2 pages; the stock entry for every other page)"
       },
       {
@@ -3371,7 +3798,7 @@
         "tx_pins": 1,
         "owner": "menu",
         "address": "0x41003a7c",
-        "new": "97c6d691",
+        "new": "97c6d6cb",
         "purpose": "settings worker save call 0x41003A7C: bl 0x41003538 -> bl z63_g2_save_result (records the result of a G2-admitted save)"
       },
       {
@@ -3507,7 +3934,7 @@
         "tx_pins": 0,
         "owner": "indicators",
         "address": "0x40430a18",
-        "new": "17f63260",
+        "new": "17f632a5",
         "purpose": "live-view frame-size owner tail: b 0x40435914 -> b z63_g3_lv_icons (fill w3, outline w4)"
       },
       {
@@ -3524,7 +3951,7 @@
         "tx_pins": 0,
         "owner": "indicators",
         "address": "0x404edcdc",
-        "new": "97f33fa5",
+        "new": "97f33fea",
         "purpose": "i-menu tile: bl 0x40409F44 -> bl z63_g3_imenu_icon (kind 1 numbers, fill set)"
       },
       {
@@ -3541,7 +3968,7 @@
         "tx_pins": 0,
         "owner": "indicators",
         "address": "0x4040a1e0",
-        "new": "97f6cec7",
+        "new": "97f6cf0c",
         "purpose": "shared icon setter 0x40331D04, BL in TEXT_BIND 0x4040A1AC: -> bl z63_g3_setter (type 1, union map)"
       },
       {
@@ -3558,7 +3985,7 @@
         "tx_pins": 0,
         "owner": "indicators",
         "address": "0x4040a248",
-        "new": "97f6cead",
+        "new": "97f6cef2",
         "purpose": "shared icon setter 0x40331D04, BL in 0x4040A210: -> bl z63_g3_setter (type 1, union map)"
       },
       {
@@ -3575,7 +4002,7 @@
         "tx_pins": 0,
         "owner": "indicators",
         "address": "0x40409f54",
-        "new": "17f6cf6a",
+        "new": "17f6cfaf",
         "purpose": "shared icon setter 0x40331D04, tail B in 0x40409F44: -> b z63_g3_setter (type 1, union map)"
       },
       {
@@ -3592,7 +4019,7 @@
         "tx_pins": 0,
         "owner": "site nctg_class",
         "address": "0xa02993530",
-        "new": "0x401a08e8",
+        "new": "0x401a0aa0",
         "purpose": "NCTG class getter pointer 0xA02993530 -> z63_site_nctg_class (stock getter once, then G5, G4)"
       },
       {
@@ -3609,7 +4036,7 @@
         "tx_pins": 0,
         "owner": "site prores_copy",
         "address": "0x40d20dd8",
-        "new": "97d20038",
+        "new": "97d200a6",
         "purpose": "ProRes rate-row copy call sites -> bl z63_site_prores_copy (stock copy once, then G4, G10)"
       },
       {
@@ -3626,7 +4053,7 @@
         "tx_pins": 0,
         "owner": "site prores_copy",
         "address": "0x40d22178",
-        "new": "97d1fb50",
+        "new": "97d1fbbe",
         "purpose": "ProRes rate-row copy call sites -> bl z63_site_prores_copy (stock copy once, then G4, G10)"
       },
       {
@@ -3643,7 +4070,7 @@
         "tx_pins": 0,
         "owner": "site prores_copy",
         "address": "0x40d22834",
-        "new": "97d1f9a1",
+        "new": "97d1fa0f",
         "purpose": "ProRes rate-row copy call sites -> bl z63_site_prores_copy (stock copy once, then G4, G10)"
       },
       {
@@ -3660,7 +4087,7 @@
         "tx_pins": 0,
         "owner": "site prores_copy",
         "address": "0x40d253b0",
-        "new": "97d1eec2",
+        "new": "97d1ef30",
         "purpose": "ProRes rate-row copy call sites -> bl z63_site_prores_copy (stock copy once, then G4, G10)"
       },
       {
@@ -3796,7 +4223,7 @@
         "tx_pins": 0,
         "owner": "site nraw_budget",
         "address": "0x40e678c4",
-        "new": "97cce484",
+        "new": "97cce4f2",
         "purpose": "N-RAW budget call sites -> bl z63_site_nraw_budget (G10, G6 decide, then the stock budget once)"
       },
       {
@@ -3813,7 +4240,7 @@
         "tx_pins": 0,
         "owner": "site nraw_budget",
         "address": "0x40e67a4c",
-        "new": "97cce422",
+        "new": "97cce490",
         "purpose": "N-RAW budget call sites -> bl z63_site_nraw_budget (G10, G6 decide, then the stock budget once)"
       },
       {
@@ -3830,7 +4257,7 @@
         "tx_pins": 0,
         "owner": "site nraw_copy",
         "address": "0x40d20de8",
-        "new": "97d1ff8c",
+        "new": "97d1fffa",
         "purpose": "N-RAW rate-row copy call sites -> bl z63_site_nraw_copy (stock copy once, then G6, G10)"
       },
       {
@@ -3847,7 +4274,7 @@
         "tx_pins": 0,
         "owner": "site nraw_copy",
         "address": "0x40d22184",
-        "new": "97d1faa5",
+        "new": "97d1fb13",
         "purpose": "N-RAW rate-row copy call sites -> bl z63_site_nraw_copy (stock copy once, then G6, G10)"
       },
       {
@@ -3864,7 +4291,7 @@
         "tx_pins": 0,
         "owner": "site nraw_copy",
         "address": "0x40d253cc",
-        "new": "97d1ee13",
+        "new": "97d1ee81",
         "purpose": "N-RAW rate-row copy call sites -> bl z63_site_nraw_copy (stock copy once, then G6, G10)"
       },
       {
@@ -3881,7 +4308,7 @@
         "tx_pins": 0,
         "owner": "nraw",
         "address": "0x40596350",
-        "new": "97f0c8a1",
+        "new": "97f0c8db",
         "purpose": "N-RAW quality row text: bl TEXT_STORE -> bl z63_g6_menu_text (FINE/BASIC for the empty stock label when the stored tier is Fine/Basic and consistent with Nikon's class)"
       },
       {
@@ -3898,76 +4325,76 @@
         "tx_pins": 0,
         "owner": "nraw",
         "address": "0x40596308",
-        "new": "97f0c851",
+        "new": "97f0c88b",
         "purpose": "N-RAW quality row value: bl SETTING_GET -> bl z63_g6_menu_value (High 1, Fine 2, Normal 0, Basic 3 when the tier is consistent with the stock value; else the stock value)"
       },
       {
         "order": 48,
         "kind": "code32",
         "cls": "A",
-        "groups": 1152,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
+        "groups": 128,
+        "set": 8,
+        "set_name": "lv_window.view",
+        "rank": 1,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "site pb_preview",
-        "address": "0x408170b0",
-        "new": "97e62736",
-        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
+        "owner": "site lv_window",
+        "address": "0x40f1bad4",
+        "new": "97ca120d",
+        "purpose": "LV window leaf call sites -> bl z63_site_lv_window (stock leaf once, then G7, then G10)"
       },
       {
         "order": 49,
         "kind": "code32",
         "cls": "A",
-        "groups": 1152,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
+        "groups": 128,
+        "set": 8,
+        "set_name": "lv_window.view",
+        "rank": 2,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "site pb_preview",
-        "address": "0x40817e50",
-        "new": "97e623ce",
-        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
+        "owner": "site lv_window",
+        "address": "0x40f1e160",
+        "new": "97ca086a",
+        "purpose": "LV window leaf call sites -> bl z63_site_lv_window (stock leaf once, then G7, then G10)"
       },
       {
         "order": 50,
         "kind": "code32",
         "cls": "A",
-        "groups": 1152,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
+        "groups": 128,
+        "set": 8,
+        "set_name": "lv_window.view",
+        "rank": 3,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "site pb_preview",
-        "address": "0x40818c74",
-        "new": "97e62045",
-        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
+        "owner": "site lv_mask",
+        "address": "0x40f1b7f0",
+        "new": "97ca12b6",
+        "purpose": "view-pass memcmp call sites -> bl z63_site_lv_mask (stock memcmp once, then G7, then G10 on the mask in w22)"
       },
       {
         "order": 51,
         "kind": "code32",
         "cls": "A",
-        "groups": 1152,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
+        "groups": 128,
+        "set": 8,
+        "set_name": "lv_window.view",
+        "rank": 4,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "site pb_preview",
-        "address": "0x40819f98",
-        "new": "97e61b7c",
-        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
+        "owner": "site lv_mask",
+        "address": "0x40f1b880",
+        "new": "97ca1292",
+        "purpose": "view-pass memcmp call sites -> bl z63_site_lv_mask (stock memcmp once, then G7, then G10 on the mask in w22)"
       },
       {
         "order": 52,
@@ -3982,8 +4409,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081a1ac",
-        "new": "97e61af7",
+        "address": "0x408170b0",
+        "new": "97e627a4",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -3999,8 +4426,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081bf24",
-        "new": "97e61399",
+        "address": "0x40817e50",
+        "new": "97e6243c",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4016,8 +4443,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081c824",
-        "new": "97e61159",
+        "address": "0x40818c74",
+        "new": "97e620b3",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4033,8 +4460,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081cc54",
-        "new": "97e6104d",
+        "address": "0x40819f98",
+        "new": "97e61bea",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4050,8 +4477,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081d7d4",
-        "new": "97e60d6d",
+        "address": "0x4081a1ac",
+        "new": "97e61b65",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4067,8 +4494,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081dab8",
-        "new": "97e60cb4",
+        "address": "0x4081bf24",
+        "new": "97e61407",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4084,8 +4511,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081dba8",
-        "new": "97e60c78",
+        "address": "0x4081c824",
+        "new": "97e611c7",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4101,8 +4528,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081ebfc",
-        "new": "97e60863",
+        "address": "0x4081cc54",
+        "new": "97e610bb",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4118,8 +4545,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4081ecdc",
-        "new": "97e6082b",
+        "address": "0x4081d7d4",
+        "new": "97e60ddb",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4135,8 +4562,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x408208c4",
-        "new": "97e60131",
+        "address": "0x4081dab8",
+        "new": "97e60d22",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4152,8 +4579,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x40820ab4",
-        "new": "97e600b5",
+        "address": "0x4081dba8",
+        "new": "97e60ce6",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4169,8 +4596,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x408287b0",
-        "new": "97e5e176",
+        "address": "0x4081ebfc",
+        "new": "97e608d1",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
@@ -4186,77 +4613,77 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "site pb_preview",
-        "address": "0x4082afe8",
-        "new": "97e5d768",
+        "address": "0x4081ecdc",
+        "new": "97e60899",
         "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
         "order": 65,
         "kind": "code32",
         "cls": "A",
-        "groups": 128,
-        "set": 8,
-        "set_name": "desqueeze.view",
-        "rank": 1,
+        "groups": 1152,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "desqueeze",
-        "address": "0x40f1bad4",
-        "new": "97cabf4f",
-        "purpose": "LV window leaf call -> g7_view_window: stock leaf, then the ratio on the movie-view window (output 0, classes 0-1) and the native/shown rows of the global window recorded"
+        "owner": "site pb_preview",
+        "address": "0x408208c4",
+        "new": "97e6019f",
+        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
         "order": 66,
         "kind": "code32",
         "cls": "A",
-        "groups": 128,
-        "set": 8,
-        "set_name": "desqueeze.view",
-        "rank": 2,
+        "groups": 1152,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "desqueeze",
-        "address": "0x40f1e160",
-        "new": "97cab5ac",
-        "purpose": "LV window leaf call -> g7_view_window: stock leaf, then the ratio on the movie-view window (output 0, classes 0-1) and the native/shown rows of the global window recorded"
+        "owner": "site pb_preview",
+        "address": "0x40820ab4",
+        "new": "97e60123",
+        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
         "order": 67,
         "kind": "code32",
         "cls": "A",
-        "groups": 128,
-        "set": 8,
-        "set_name": "desqueeze.view",
-        "rank": 3,
+        "groups": 1152,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "desqueeze",
-        "address": "0x40f1b7f0",
-        "new": "97cabe04",
-        "purpose": "view-pass memcmp -> g7_mask_cmp: stock memcmp (x0 kept), then the change mask in w22 gets 5 once per change of the wanted ratio (replaces the old record at 0x40F1B9EC)"
+        "owner": "site pb_preview",
+        "address": "0x408287b0",
+        "new": "97e5e1e4",
+        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
         "order": 68,
         "kind": "code32",
         "cls": "A",
-        "groups": 128,
-        "set": 8,
-        "set_name": "desqueeze.view",
-        "rank": 4,
+        "groups": 1152,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
         "wrapper_class": "C",
         "restore_needs_q": false,
         "all_or_none": false,
         "tx_pins": 0,
-        "owner": "desqueeze",
-        "address": "0x40f1b880",
-        "new": "97cabde0",
-        "purpose": "view-pass memcmp -> g7_mask_cmp: stock memcmp (x0 kept), then the change mask in w22 gets 5 once per change of the wanted ratio (replaces the old record at 0x40F1B9EC)"
+        "owner": "site pb_preview",
+        "address": "0x4082afe8",
+        "new": "97e5d7d6",
+        "purpose": "paused-movie preview call sites -> bl z63_site_pb_preview (G10 pre, G7 pre, stock preview once)"
       },
       {
         "order": 69,
@@ -4272,7 +4699,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40394324",
-        "new": "97f8e072",
+        "new": "97f8e04d",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -4289,7 +4716,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x403944fc",
-        "new": "97f8dffc",
+        "new": "97f8dfd7",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -4306,7 +4733,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x403945f4",
-        "new": "97f8dfbe",
+        "new": "97f8df99",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -4323,7 +4750,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40395064",
-        "new": "97f8dd22",
+        "new": "97f8dcfd",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -4340,7 +4767,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4045be6c",
-        "new": "97f5c22e",
+        "new": "97f5c209",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -4357,7 +4784,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4045bf3c",
-        "new": "97f5c1fa",
+        "new": "97f5c1d5",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -4374,7 +4801,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4045bf54",
-        "new": "97f5c1f4",
+        "new": "97f5c1cf",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -4391,7 +4818,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4045bf60",
-        "new": "97f5c1f1",
+        "new": "97f5c1cc",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -4408,7 +4835,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4045c0a8",
-        "new": "97f5c19f",
+        "new": "97f5c17a",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -4425,7 +4852,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40394368",
-        "new": "97f8e29c",
+        "new": "97f8e277",
         "purpose": "lit AF points call: after the stock fill, rows rescaled to the shown height"
       },
       {
@@ -4442,7 +4869,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40429a64",
-        "new": "97f68c00",
+        "new": "97f68bdb",
         "purpose": "navigator: the background rectangle at the caller's [sp+0x48] gets the squeezed height in place before the first set-rect call (the old stores at 0x40429A58/0x40429F98)"
       },
       {
@@ -4459,7 +4886,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4074fdd4",
-        "new": "97e9f50c",
+        "new": "97e9f4e7",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4476,7 +4903,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4074fdec",
-        "new": "97e9f506",
+        "new": "97e9f4e1",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4493,7 +4920,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4074fe04",
-        "new": "97e9f500",
+        "new": "97e9f4db",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4510,7 +4937,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x4074fe1c",
-        "new": "97e9f4fa",
+        "new": "97e9f4d5",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4527,7 +4954,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40750880",
-        "new": "97e9f261",
+        "new": "97e9f23c",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4544,7 +4971,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x40750898",
-        "new": "97e9f25b",
+        "new": "97e9f236",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4561,7 +4988,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x407508b0",
-        "new": "97e9f255",
+        "new": "97e9f230",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4578,7 +5005,7 @@
         "tx_pins": 0,
         "owner": "desqueeze",
         "address": "0x407508c8",
-        "new": "97e9f24f",
+        "new": "97e9f22a",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -4680,7 +5107,7 @@
         "tx_pins": 0,
         "owner": "log",
         "address": "0x411216b4",
-        "new": "97c2c006",
+        "new": "97c2c01a",
         "purpose": "NLG, ordinary route: memcpy of the N-Log row 0xA029EA808 takes the custom curve"
       },
       {
@@ -4697,7 +5124,7 @@
         "tx_pins": 0,
         "owner": "log",
         "address": "0x411258d4",
-        "new": "97c2af7e",
+        "new": "97c2af92",
         "purpose": "NLG, alternate route: memcpy of the N-Log row 0xA029EA808 takes the custom curve"
       },
       {
@@ -4731,7 +5158,7 @@
         "tx_pins": 0,
         "owner": "log",
         "address": "0xa029935b0",
-        "new": "0x401d1c24",
+        "new": "0x401d1c74",
         "purpose": "NCTG tone tag (descriptor 17 +0x18): leaf 0x40707108, then tag 2 -> 1 for file class < 5 with a type"
       },
       {
@@ -4748,7 +5175,7 @@
         "tx_pins": 0,
         "owner": "log",
         "address": "0xa02993f70",
-        "new": "0x401d1e94",
+        "new": "0x401d1ee4",
         "purpose": "NCTG 0x2000023 picture-control name (descriptor 56 +0x18): writer 0x40707EA8, then the type name at record +0x360"
       },
       {
@@ -4850,7 +5277,7 @@
         "tx_pins": 0,
         "owner": "log",
         "address": "0x406f54a8",
-        "new": "97eb712f",
+        "new": "97eb7143",
         "purpose": "colour-key value copy: S-Log3 key (20 bytes) instead of the N-Log key (22)"
       },
       {
@@ -4901,7 +5328,7 @@
         "tx_pins": 0,
         "owner": "site lv_display",
         "address": "0x40ea9934",
-        "new": "17cbdb9c",
+        "new": "17cbdbb1",
         "purpose": "LV display thunk tail 0x40EA9934 -> b z63_site_lv_display (G9 pre, stock builder once, G10 post)"
       },
       {
@@ -4952,7 +5379,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x402d4d38",
-        "new": "97fc0fd2",
+        "new": "97fc1012",
         "purpose": "LUT cache call A: bl 0x402D4E24 -> bl z63_g9_cache_a (CB marker 0x80|type)"
       },
       {
@@ -4969,7 +5396,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x402df580",
-        "new": "97fbe5c0",
+        "new": "97fbe600",
         "purpose": "LUT cache call A: bl 0x402D4E24 -> bl z63_g9_cache_a (CB marker 0x80|type)"
       },
       {
@@ -4986,7 +5413,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x402da7a4",
-        "new": "97fbfa85",
+        "new": "97fbfb4f",
         "purpose": "LUT cache call B: bl 0x402DDB30 -> bl z63_g9_cache_b (CB marker 0x80|type)"
       },
       {
@@ -5003,7 +5430,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x402db6fc",
-        "new": "97fbf6af",
+        "new": "97fbf779",
         "purpose": "LUT cache call B: bl 0x402DDB30 -> bl z63_g9_cache_b (CB marker 0x80|type)"
       },
       {
@@ -5020,7 +5447,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x406b41a0",
-        "new": "97ec9554",
+        "new": "97ec9683",
         "purpose": "playback info copy: bl 0x404106E8 -> bl z63_g9_pb_copy (classify 0xA03439CA0)"
       },
       {
@@ -5037,7 +5464,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x407fa000",
-        "new": "97e77e02",
+        "new": "97e77f31",
         "purpose": "playback info builder call: bl 0x407FA12C -> bl z63_g9_pb_build (classify x2)"
       },
       {
@@ -5054,7 +5481,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x407fb7fc",
-        "new": "97e77803",
+        "new": "97e77932",
         "purpose": "playback info builder call: bl 0x407FA12C -> bl z63_g9_pb_build (classify x2)"
       },
       {
@@ -5088,7 +5515,7 @@
         "tx_pins": 0,
         "owner": "viewassist",
         "address": "0x4067cc90",
-        "new": "97ed7329",
+        "new": "97ed7458",
         "purpose": "playback detail label copy: bl 0x4163BBB0 -> bl z63_g9_label (custom Log name over \"N-Log\")"
       },
       {
@@ -5105,7 +5532,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b368",
-        "new": "97c60d39",
+        "new": "97c60d6d",
         "purpose": "plan call: bl 0x4105D07C -> bl g10_plan (stock plan, then the 6K/4K record rows 4040 and the photo frontend block on the area-4 movie path)"
       },
       {
@@ -5122,7 +5549,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105ae3c",
-        "new": "17c60e84",
+        "new": "17c60eb8",
         "purpose": "plan tail: b 0x4105D07C -> b g10_plan (call-and-return; same post-fix)"
       },
       {
@@ -5139,7 +5566,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b2c4",
-        "new": "97c60fe9",
+        "new": "97c6101d",
         "purpose": "dims query call: bl 0x4105B32C -> bl g10_dims (then, on the latched 6K path under the hold, the rows it handed out 3432 -> 4040)"
       },
       {
@@ -5156,7 +5583,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b3c4",
-        "new": "97c60fa9",
+        "new": "97c60fdd",
         "purpose": "dims query call: bl 0x4105B32C -> bl g10_dims (then, on the latched 6K path under the hold, the rows it handed out 3432 -> 4040)"
       },
       {
@@ -5173,7 +5600,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b44c",
-        "new": "97c60f87",
+        "new": "97c60fbb",
         "purpose": "dims query call: bl 0x4105B32C -> bl g10_dims (then, on the latched 6K path under the hold, the rows it handed out 3432 -> 4040)"
       },
       {
@@ -5190,7 +5617,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b4d4",
-        "new": "97c60f65",
+        "new": "97c60f99",
         "purpose": "dims query call: bl 0x4105B32C -> bl g10_dims (then, on the latched 6K path under the hold, the rows it handed out 3432 -> 4040)"
       },
       {
@@ -5207,7 +5634,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105b55c",
-        "new": "97c60f43",
+        "new": "97c60f77",
         "purpose": "dims query call: bl 0x4105B32C -> bl g10_dims (then, on the latched 6K path under the hold, the rows it handed out 3432 -> 4040)"
       },
       {
@@ -5224,7 +5651,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x410ad7ac",
-        "new": "97c4c788",
+        "new": "97c4c7bc",
         "purpose": "sensor setup record copy: bl 0x4163B5C0 -> bl g10_sens (then, under the hold, both copies of the latched record to the open rows and block)"
       },
       {
@@ -5292,7 +5719,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41054608",
-        "new": "97c62d02",
+        "new": "97c62d36",
         "purpose": "leaf 0x4105EB40 call: 4K reduced rows 2288 -> 2692 (old site 0x4105EB84)"
       },
       {
@@ -5309,7 +5736,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41054854",
-        "new": "97c62c6f",
+        "new": "97c62ca3",
         "purpose": "leaf 0x4105EB40 call: 4K reduced rows 2288 -> 2692 (old site 0x4105EB84)"
       },
       {
@@ -5326,7 +5753,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41055290",
-        "new": "97c629e0",
+        "new": "97c62a14",
         "purpose": "leaf 0x4105EB40 call: 4K reduced rows 2288 -> 2692 (old site 0x4105EB84)"
       },
       {
@@ -5343,7 +5770,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41055520",
-        "new": "97c6293c",
+        "new": "97c62970",
         "purpose": "leaf 0x4105EB40 call: 4K reduced rows 2288 -> 2692 (old site 0x4105EB84)"
       },
       {
@@ -5360,7 +5787,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x410566f4",
-        "new": "97c624c7",
+        "new": "97c624fb",
         "purpose": "leaf 0x4105EB40 call: 4K reduced rows 2288 -> 2692 (old site 0x4105EB84)"
       },
       {
@@ -5377,7 +5804,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41055304",
-        "new": "97c62a4d",
+        "new": "97c62a81",
         "purpose": "leaf 0x4105EBC0 call: coded rows 2276 -> 2692 (4K) / 3410 -> 4040 (6K)"
       },
       {
@@ -5394,7 +5821,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41055530",
-        "new": "97c629c2",
+        "new": "97c629f6",
         "purpose": "leaf 0x4105EBC0 call: coded rows 2276 -> 2692 (4K) / 3410 -> 4040 (6K)"
       },
       {
@@ -5411,7 +5838,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41054ab4",
-        "new": "97c62cc5",
+        "new": "97c62cf9",
         "purpose": "leaf 0x4105EC38 call: 4K active rows 2268 -> 2688 (old site 0x4105ECEC)"
       },
       {
@@ -5428,7 +5855,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41054adc",
-        "new": "97c62cbb",
+        "new": "97c62cef",
         "purpose": "leaf 0x4105EC38 call: 4K active rows 2268 -> 2688 (old site 0x4105ECEC)"
       },
       {
@@ -5445,7 +5872,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105f00c",
-        "new": "97c6036f",
+        "new": "97c603a3",
         "purpose": "leaf 0x4105EC38 call: 4K active rows 2268 -> 2688 (old site 0x4105ECEC)"
       },
       {
@@ -5462,7 +5889,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x410557e4",
-        "new": "97c629d2",
+        "new": "97c62a06",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5479,7 +5906,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41056f84",
-        "new": "97c623ea",
+        "new": "97c6241e",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5496,7 +5923,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41057234",
-        "new": "97c6233e",
+        "new": "97c62372",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5513,7 +5940,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41057324",
-        "new": "97c62302",
+        "new": "97c62336",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5530,7 +5957,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x410574a0",
-        "new": "97c622a3",
+        "new": "97c622d7",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5547,7 +5974,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105761c",
-        "new": "97c62244",
+        "new": "97c62278",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5564,7 +5991,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x410577b4",
-        "new": "97c621de",
+        "new": "97c62212",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5581,7 +6008,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105794c",
-        "new": "97c62178",
+        "new": "97c621ac",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5598,7 +6025,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105a4ac",
-        "new": "97c616a0",
+        "new": "97c616d4",
         "purpose": "function 0x4105EE00 call: size class 7 active rows 3402 -> 4032 (old site 0x4105EF20)"
       },
       {
@@ -5615,7 +6042,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105f288",
-        "new": "17c60329",
+        "new": "17c6035d",
         "purpose": "function 0x4105EE00 tail: call-and-return, same post-fix"
       },
       {
@@ -5632,7 +6059,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105f344",
-        "new": "17c602fa",
+        "new": "17c6032e",
         "purpose": "function 0x4105EE00 tail: call-and-return, same post-fix"
       },
       {
@@ -5649,7 +6076,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4105f3b8",
-        "new": "17c602dd",
+        "new": "17c60311",
         "purpose": "function 0x4105EE00 tail: call-and-return, same post-fix"
       },
       {
@@ -5666,7 +6093,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41160364",
-        "new": "97c1ff52",
+        "new": "97c1ff86",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5683,7 +6110,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41160738",
-        "new": "97c1fe5d",
+        "new": "97c1fe91",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5700,7 +6127,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x411670f0",
-        "new": "97c1e3ef",
+        "new": "97c1e423",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5717,7 +6144,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4116bca4",
-        "new": "97c1d102",
+        "new": "97c1d136",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5734,7 +6161,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4116bd90",
-        "new": "97c1d0c7",
+        "new": "97c1d0fb",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5751,7 +6178,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4116bea0",
-        "new": "97c1d083",
+        "new": "97c1d0b7",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5768,7 +6195,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4116c31c",
-        "new": "97c1cf64",
+        "new": "97c1cf98",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5785,7 +6212,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41175d68",
-        "new": "97c1a8d1",
+        "new": "97c1a905",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5802,7 +6229,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x411760d8",
-        "new": "97c1a7f5",
+        "new": "97c1a829",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5819,7 +6246,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41176344",
-        "new": "97c1a75a",
+        "new": "97c1a78e",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5836,7 +6263,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41178418",
-        "new": "97c19f25",
+        "new": "97c19f59",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5853,7 +6280,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4117896c",
-        "new": "97c19dd0",
+        "new": "97c19e04",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5870,7 +6297,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41178b48",
-        "new": "97c19d59",
+        "new": "97c19d8d",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5887,7 +6314,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41178d24",
-        "new": "97c19ce2",
+        "new": "97c19d16",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5904,7 +6331,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41179140",
-        "new": "97c19bdb",
+        "new": "97c19c0f",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5921,7 +6348,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41179368",
-        "new": "97c19b51",
+        "new": "97c19b85",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5938,7 +6365,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x41179718",
-        "new": "97c19a65",
+        "new": "97c19a99",
         "purpose": "classifier 0x41175E5C call: type 5 movie result 10 -> 8 (old site 0x41175F48)"
       },
       {
@@ -5955,7 +6382,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40f681fc",
-        "new": "97c9d17d",
+        "new": "97c9d177",
         "purpose": "live-view applier call: bl 0x40F6F014 -> bl g10_replan (stored choice -> og_sync tables and plan latch, LIVE, G2 LIVE, not recording, no ACT/TX; then the stock applier with x0-x7)"
       },
       {
@@ -5972,7 +6399,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x405938f0",
-        "new": "97f1354b",
+        "new": "97f13560",
         "purpose": "frame-size selection: bl 0x403FEFE0 -> bl g10_ent_lookup (LIVE N-RAW: [FX 3:2] row saves bit 20 = 1, other rows bit 20 = 0, through z63s_commit; refused [FX 3:2] save -> -1, nothing written)"
       },
       {
@@ -5989,7 +6416,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f824",
-        "new": "97f14490",
+        "new": "97f144af",
         "purpose": "frame-size page cursor: bl 0x403C0F8C -> bl g10_ent_cursor (stored bit 20: twin id -> [FX 3:2] row id)"
       },
       {
@@ -6006,7 +6433,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f834",
-        "new": "97f14503",
+        "new": "97f1451d",
         "purpose": "frame-size page mark: bl 0x403C0FFC -> bl g10_ent_mark (stored bit 20: twin id -> [FX 3:2] row id)"
       },
       {
@@ -6040,7 +6467,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f930",
-        "new": "97f1421f",
+        "new": "97f14253",
         "purpose": "frame-size page forced hide of row 0x3192 (index 70): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3203's icon 0x1824, row widget = text slot 286, state 0)"
       },
       {
@@ -6057,7 +6484,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f94c",
-        "new": "97f14218",
+        "new": "97f1424c",
         "purpose": "frame-size page forced hide of row 0x3193 (index 71): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3204's icon 0x1826, row widget = text slot 287, state 0)"
       },
       {
@@ -6074,7 +6501,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f968",
-        "new": "97f14211",
+        "new": "97f14245",
         "purpose": "frame-size page forced hide of row 0x3194 (index 72): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3205's icon 0x1828, row widget = text slot 288, state 0)"
       },
       {
@@ -6091,7 +6518,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058f9f4",
-        "new": "97f141ee",
+        "new": "97f14222",
         "purpose": "frame-size page forced hide of row 0x3199 (index 82): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3208's icon 0x183a, row widget = text slot 289, state 0)"
       },
       {
@@ -6108,7 +6535,7 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058fa10",
-        "new": "97f141e7",
+        "new": "97f1421b",
         "purpose": "frame-size page forced hide of row 0x319a (index 83): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3209's icon 0x183c, row widget = text slot 290, state 0)"
       },
       {
@@ -6125,11 +6552,79 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4058fa2c",
-        "new": "97f141e0",
+        "new": "97f14214",
         "purpose": "frame-size page forced hide of row 0x319b (index 84): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x320a's icon 0x183e, row widget = text slot 291, state 0)"
       },
       {
         "order": 179,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 15,
+        "set_name": "open_gate.ent",
+        "rank": 11,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x4058f8f8",
+        "new": "97f14261",
+        "purpose": "frame-size page forced hide of row 0x3190 (index 68): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3201's icon, row widget = text slot 246, state 0)"
+      },
+      {
+        "order": 180,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 15,
+        "set_name": "open_gate.ent",
+        "rank": 12,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x4058f914",
+        "new": "97f1425a",
+        "purpose": "frame-size page forced hide of row 0x3191 (index 69): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3202's icon, row widget = text slot 247, state 0)"
+      },
+      {
+        "order": 181,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 15,
+        "set_name": "open_gate.ent",
+        "rank": 13,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x4058f9bc",
+        "new": "97f14230",
+        "purpose": "frame-size page forced hide of row 0x3197 (index 80): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3206's icon, row widget = text slot 248, state 0)"
+      },
+      {
+        "order": 182,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 15,
+        "set_name": "open_gate.ent",
+        "rank": 14,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x4058f9d8",
+        "new": "97f14229",
+        "purpose": "frame-size page forced hide of row 0x3198 (index 81): bl 0x403C2F78 -> bl g10_ent_show (LIVE N-RAW: child 0x4DC0 = twin 0x3207's icon, row widget = text slot 249, state 0)"
+      },
+      {
+        "order": 183,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6143,10 +6638,10 @@
         "owner": "open_gate",
         "address": "0x40508b8c",
         "new": "17f34da1",
-        "purpose": "i-menu availability tail b 0x403AF5C8 -> b g10_im_avail (N-RAW conditions, index 17..22 -> the twin's condition; every phase; the strip's per-cell callback reaches it)"
+        "purpose": "i-menu availability tail b 0x403AF5C8 -> b g10_im_avail (N-RAW conditions, index 17..26 -> the twin's condition; every phase; the strip's per-cell callback reaches it)"
       },
       {
-        "order": 180,
+        "order": 184,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6159,11 +6654,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x404fb2c4",
-        "new": "97f383e0",
-        "purpose": "i-menu code search bl 0x403FEF58 -> bl g10_im_codes (N-RAW code tables, index 17..22 -> the twin's index; every phase)"
+        "new": "97f383dd",
+        "purpose": "i-menu code search bl 0x403FEF58 -> bl g10_im_codes (N-RAW code tables, index 17..26 -> the twin's index; every phase)"
       },
       {
-        "order": 181,
+        "order": 185,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6176,11 +6671,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40480570",
-        "new": "97f56f47",
-        "purpose": "i-menu strip labels bl 0x404793E4 -> bl g10_im_slabels (N-RAW labels -> the 23-entry list while the strip record is this part's; every phase)"
+        "new": "97f56f41",
+        "purpose": "i-menu strip labels bl 0x404793E4 -> bl g10_im_slabels (N-RAW labels -> the 27-entry list while the strip record is this part's; every phase)"
       },
       {
-        "order": 182,
+        "order": 186,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6193,11 +6688,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40486a04",
-        "new": "97f56da0",
-        "purpose": "i-menu strip title bl 0x404054FC -> bl g10_im_title (widget 0x900: a type-3 title of ours back to the label first; LIVE, cursor 17 + k: the [FX 3:2] text slot 286 + k after the bind; refusal: the twin's label; every phase)"
+        "new": "97f56da9",
+        "purpose": "i-menu strip title bl 0x404054FC -> bl g10_im_title (widget 0x900: a type-3 title of ours back to the label first; LIVE, cursor 17 + k: the [FX 3:2] text slot of row k after the bind; refusal: the twin's label; every phase)"
       },
       {
-        "order": 183,
+        "order": 187,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6210,11 +6705,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40486a98",
-        "new": "97f56dff",
+        "new": "97f56e0c",
         "purpose": "i-menu strip title (mode 2) bl 0x404054FC -> bl g10_im_title2 (widget 0x901, as g10_im_title)"
       },
       {
-        "order": 184,
+        "order": 188,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6227,11 +6722,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40505eb0",
-        "new": "97f36d70",
-        "purpose": "i-menu dial previous index bl 0x40504C14 -> bl g10_im_dprev (extended dial: search over 23, a 3:2 result -> its twin index and recorded; otherwise the regular entries; every phase)"
+        "new": "97f36d82",
+        "purpose": "i-menu dial previous index bl 0x40504C14 -> bl g10_im_dprev (extended dial: search over 27, a 3:2 result -> its twin index and recorded; otherwise the regular entries; every phase)"
       },
       {
-        "order": 185,
+        "order": 189,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6244,11 +6739,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40505ec4",
-        "new": "97f36e23",
+        "new": "97f36e31",
         "purpose": "i-menu dial next index bl 0x40504C88 -> bl g10_im_dnext (as the previous index)"
       },
       {
-        "order": 186,
+        "order": 190,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6262,10 +6757,10 @@
         "owner": "open_gate",
         "address": "0x404fb4c8",
         "new": "97f3834b",
-        "purpose": "i-menu list apply bl 0x403FFE38 -> bl g10_im_lapply (position 17..22 -> the twin row's values in every phase; LIVE: the choice saved through z63s_commit before stock's write; a pick whose save did not happen writes nothing; session start recorded)"
+        "purpose": "i-menu list apply bl 0x403FFE38 -> bl g10_im_lapply (position 17..26 -> the twin row's values in every phase; LIVE: the choice saved through z63s_commit before stock's write; a pick whose save did not happen writes nothing; session start recorded)"
       },
       {
-        "order": 187,
+        "order": 191,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6278,11 +6773,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40505f68",
-        "new": "97f36f67",
+        "new": "97f36f70",
         "purpose": "i-menu dial apply bl 0x403FFCEC -> bl g10_im_dapply (LIVE N-RAW: a recorded 3:2 move saves the choice bound to the twin's size and rate, any other pick saves open gate off, before stock's write; no save, no write)"
       },
       {
-        "order": 188,
+        "order": 192,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6295,11 +6790,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x403ffef8",
-        "new": "97f78905",
+        "new": "97f78912",
         "purpose": "i-menu session rollback bl 0x410E14C0 -> bl g10_im_rollback (LIVE: the session-start choice saved back before stock re-applies the start size and rate)"
       },
       {
-        "order": 189,
+        "order": 193,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6312,11 +6807,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40505f70",
-        "new": "97f36e1a",
-        "purpose": "i-menu dial new index bl 0x40506010 -> bl g10_im_dnew (extended dial: the new position reported so stock's step equals the step over 23 positions; dial state cleared)"
+        "new": "97f36e28",
+        "purpose": "i-menu dial new index bl 0x40506010 -> bl g10_im_dnew (extended dial: the new position reported so stock's step equals the step over 27 positions; dial state cleared)"
       },
       {
-        "order": 190,
+        "order": 194,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6333,7 +6828,7 @@
         "purpose": "i-menu dial current index bl 0x40506010 -> bl g10_im_dcur (file type 6 and the strip record this part's: the current position 17 + k when chosen; dial state)"
       },
       {
-        "order": 191,
+        "order": 195,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6346,11 +6841,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40480568",
-        "new": "97f582bd",
-        "purpose": "i-menu strip bl 0x404C5E28 -> bl g10_im_strip (producer may act: strip record count 23, the asset icon list, the current position)"
+        "new": "97f582d2",
+        "purpose": "i-menu strip bl 0x404C5E28 -> bl g10_im_strip (producer may act: strip record count 27, the asset icon list, the current position)"
       },
       {
-        "order": 192,
+        "order": 196,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6363,11 +6858,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40e7a10c",
-        "new": "97cda1fe",
+        "new": "97cda20b",
         "purpose": "NRAW header builder call: bl 0x4109E61C -> bl g10_nraw_header (stock builder, then for w0 = 4 the open-gate rows of NRMT 0x01100101 / 0x0190000B / IFD 0x45, old sites 0x4109EF34, F700, F718, A040C-A043C)"
       },
       {
-        "order": 193,
+        "order": 197,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6380,11 +6875,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40e7a174",
-        "new": "97cda1e4",
+        "new": "97cda1f1",
         "purpose": "NRAW header builder call: bl 0x4109E61C -> bl g10_nraw_header (stock builder, then for w0 = 4 the open-gate rows of NRMT 0x01100101 / 0x0190000B / IFD 0x45, old sites 0x4109EF34, F700, F718, A040C-A043C)"
       },
       {
-        "order": 194,
+        "order": 198,
         "kind": "data64",
         "cls": "D",
         "groups": 1024,
@@ -6397,11 +6892,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0xa029934f0",
-        "new": "0x401e2de4",
+        "new": "0x401e2e18",
         "purpose": "NCTG height getter word (descriptor +0x30): 0x40706FA8, then record +0xA6 3402 -> 4032 / 2268 -> 2688 (old sites 0x40707028 / 0x40707018)"
       },
       {
-        "order": 195,
+        "order": 199,
         "kind": "data64",
         "cls": "D",
         "groups": 1024,
@@ -6414,11 +6909,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0xa02993870",
-        "new": "0x401e2f5c",
+        "new": "0x401e2f90",
         "purpose": "NCTG proxy main-size writer word: 0x40707404, then record +0x104 3402 -> 4032 / 2268 -> 2688 (old sites 0x40707500 / 0x407074E8)"
       },
       {
-        "order": 196,
+        "order": 200,
         "kind": "data64",
         "cls": "D",
         "groups": 1024,
@@ -6431,11 +6926,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0xa02993e70",
-        "new": "0x401e3124",
+        "new": "0x401e3158",
         "purpose": "NCTG crop tag 0x0200001B getter word: 0x40707D28, then record +0x336 = (11, 6064, 4040, 6064, 4040, 0, 0) for the main file (old entry hook z63_og_crop_entry)"
       },
       {
-        "order": 197,
+        "order": 201,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6448,11 +6943,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x403526c4",
-        "new": "97fa42e3",
+        "new": "97fa42f0",
         "purpose": "avcC sample-entry writer call: bl 0x40CEF168 -> bl g10_proxy_sps (a known stock 1920x1080 proxy SPS replaced by the 27:32 SAR SPS; old entry hook z63_og_sar_entry)"
       },
       {
-        "order": 198,
+        "order": 202,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6465,11 +6960,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40353ecc",
-        "new": "97fa3ce1",
+        "new": "97fa3cee",
         "purpose": "avcC sample-entry writer call: bl 0x40CEF168 -> bl g10_proxy_sps (a known stock 1920x1080 proxy SPS replaced by the 27:32 SAR SPS; old entry hook z63_og_sar_entry)"
       },
       {
-        "order": 199,
+        "order": 203,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6482,11 +6977,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104e528",
-        "new": "97c637ce",
+        "new": "97c637c8",
         "purpose": "F3 consumer: size-function call inside the AF transform; an aliased plan (sentinel area, producer provenance) gets a spec copy with area 4, then the 1920 x 1280 AF planes"
       },
       {
-        "order": 200,
+        "order": 204,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6499,11 +6994,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f1a8",
-        "new": "97c634cf",
+        "new": "97c634c9",
         "purpose": "F3 consumer: size-function call inside the AF transform; an aliased plan (sentinel area, producer provenance) gets a spec copy with area 4, then the 1920 x 1280 AF planes"
       },
       {
-        "order": 201,
+        "order": 205,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6516,11 +7011,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104e67c",
-        "new": "97c637bb",
+        "new": "97c637b5",
         "purpose": "F3 consumer: family call inside the AF transform; pure map on producer provenance (sentinel -> family 0 / area 4), else a tail branch to stock"
       },
       {
-        "order": 202,
+        "order": 206,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6533,11 +7028,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f220",
-        "new": "97c634dd",
+        "new": "97c634d7",
         "purpose": "F3 consumer: family call inside the AF transform; pure map on producer provenance (sentinel -> family 0 / area 4), else a tail branch to stock"
       },
       {
-        "order": 203,
+        "order": 207,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6550,11 +7045,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104e6b4",
-        "new": "97c637c3",
+        "new": "97c637bd",
         "purpose": "F3 consumer: 0x4105D2E0 call inside the AF transform; pure map on producer provenance (sentinel -> family 0 / area 4), else a tail branch to stock"
       },
       {
-        "order": 204,
+        "order": 208,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6567,11 +7062,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f258",
-        "new": "97c634e4",
+        "new": "97c634de",
         "purpose": "F3 consumer: 0x4105D2E0 call inside the AF transform; pure map on producer provenance (sentinel -> family 0 / area 4), else a tail branch to stock"
       },
       {
-        "order": 205,
+        "order": 209,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6584,11 +7079,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40eb4de0",
-        "new": "97cc9d40",
+        "new": "97cc9d3a",
         "purpose": "F3 producer: forward AF transform call; open gate, area 4, plan 10/12 (6K) or 11/13 (4K): the plan copy with the sentinel area (16:9 crop skipped), in an ACT hold"
       },
       {
-        "order": 206,
+        "order": 210,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6601,11 +7096,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f06c",
-        "new": "97c6349d",
+        "new": "97c63497",
         "purpose": "F3 producer: forward AF transform call; open gate, area 4, plan 10/12 (6K) or 11/13 (4K): the plan copy with the sentinel area (16:9 crop skipped), in an ACT hold"
       },
       {
-        "order": 207,
+        "order": 211,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6618,11 +7113,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f084",
-        "new": "97c63497",
+        "new": "97c63491",
         "purpose": "F3 producer: forward AF transform call; open gate, area 4, plan 10/12 (6K) or 11/13 (4K): the plan copy with the sentinel area (16:9 crop skipped), in an ACT hold"
       },
       {
-        "order": 208,
+        "order": 212,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6635,11 +7130,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f09c",
-        "new": "97c63491",
+        "new": "97c6348b",
         "purpose": "F3 producer: forward AF transform call; open gate, area 4, plan 10/12 (6K) or 11/13 (4K): the plan copy with the sentinel area (16:9 crop skipped), in an ACT hold"
       },
       {
-        "order": 209,
+        "order": 213,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6652,11 +7147,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f0b4",
-        "new": "97c6348b",
+        "new": "97c63485",
         "purpose": "F3 producer: forward AF transform call; open gate, area 4, plan 10/12 (6K) or 11/13 (4K): the plan copy with the sentinel area (16:9 crop skipped), in an ACT hold"
       },
       {
-        "order": 210,
+        "order": 214,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6669,11 +7164,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40eb4e84",
-        "new": "97cc9d47",
+        "new": "97cc9d41",
         "purpose": "F3 producer: inverse AF transform call (as the forward one)"
       },
       {
-        "order": 211,
+        "order": 215,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6686,11 +7181,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f47c",
-        "new": "97c633c9",
+        "new": "97c633c3",
         "purpose": "F3 producer: inverse AF transform call (as the forward one)"
       },
       {
-        "order": 212,
+        "order": 216,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6703,11 +7198,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f490",
-        "new": "97c633c4",
+        "new": "97c633be",
         "purpose": "F3 producer: inverse AF transform call (as the forward one)"
       },
       {
-        "order": 213,
+        "order": 217,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6720,11 +7215,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f4a4",
-        "new": "97c633bf",
+        "new": "97c633b9",
         "purpose": "F3 producer: inverse AF transform call (as the forward one)"
       },
       {
-        "order": 214,
+        "order": 218,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -6737,76 +7232,8 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4104f4b8",
-        "new": "97c633ba",
+        "new": "97c633b4",
         "purpose": "F3 producer: inverse AF transform call (as the forward one)"
-      },
-      {
-        "order": 215,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x4104f610",
-        "new": "97c650d9",
-        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
-      },
-      {
-        "order": 216,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x41050544",
-        "new": "97c64d0c",
-        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
-      },
-      {
-        "order": 217,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x410506dc",
-        "new": "97c64ca6",
-        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
-      },
-      {
-        "order": 218,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x410508b8",
-        "new": "97c64c2f",
-        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
         "order": 219,
@@ -6821,8 +7248,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x41050c70",
-        "new": "97c64b41",
+        "address": "0x4104f610",
+        "new": "97c650e6",
         "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
@@ -6838,8 +7265,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x41050cc4",
-        "new": "97c64b2c",
+        "address": "0x41050544",
+        "new": "97c64d19",
         "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
@@ -6855,8 +7282,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x41050dbc",
-        "new": "97c64aee",
+        "address": "0x410506dc",
+        "new": "97c64cb3",
         "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
@@ -6872,9 +7299,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f18d14",
-        "new": "97cb2b9f",
-        "purpose": "AF local area: property 0x2024 read for 0x40F18D38; area 4 -> 0 in open gate"
+        "address": "0x410508b8",
+        "new": "97c64c3c",
+        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
         "order": 223,
@@ -6889,9 +7316,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f18cf8",
-        "new": "17cb0e46",
-        "purpose": "AF local area, override path (b 0x40F18D2C): w8 4 -> 0 in open gate, then the same join"
+        "address": "0x41050c70",
+        "new": "97c64b4e",
+        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
         "order": 224,
@@ -6906,9 +7333,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f0ffe0",
-        "new": "97cb4f28",
-        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
+        "address": "0x41050cc4",
+        "new": "97c64b39",
+        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
         "order": 225,
@@ -6923,9 +7350,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f19690",
-        "new": "97cb297c",
-        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
+        "address": "0x41050dbc",
+        "new": "97c64afb",
+        "purpose": "coordinate family call: family 0 for open gate, area 4, plan 10/12 or 11/13 (old entry hook 0x4105D31C)"
       },
       {
         "order": 226,
@@ -6940,9 +7367,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1a324",
-        "new": "97cb2657",
-        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
+        "address": "0x40f18d14",
+        "new": "97cb2bac",
+        "purpose": "AF local area: property 0x2024 read for 0x40F18D38; area 4 -> 0 in open gate"
       },
       {
         "order": 227,
@@ -6957,9 +7384,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1aa7c",
-        "new": "97cb2481",
-        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
+        "address": "0x40f18cf8",
+        "new": "17cb0e40",
+        "purpose": "AF local area, override path (b 0x40F18D2C): w8 4 -> 0 in open gate, then the same join"
       },
       {
         "order": 228,
@@ -6974,8 +7401,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1ac60",
-        "new": "97cb2408",
+        "address": "0x40f0ffe0",
+        "new": "97cb4f35",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -6991,8 +7418,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1ad44",
-        "new": "97cb23cf",
+        "address": "0x40f19690",
+        "new": "97cb2989",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7008,8 +7435,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1be68",
-        "new": "97cb1f86",
+        "address": "0x40f1a324",
+        "new": "97cb2664",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7025,8 +7452,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1c73c",
-        "new": "97cb1d51",
+        "address": "0x40f1aa7c",
+        "new": "97cb248e",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7042,8 +7469,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1c8a0",
-        "new": "97cb1cf8",
+        "address": "0x40f1ac60",
+        "new": "97cb2415",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7059,8 +7486,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1d6b4",
-        "new": "97cb1973",
+        "address": "0x40f1ad44",
+        "new": "97cb23dc",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7076,8 +7503,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1e9b0",
-        "new": "97cb14b4",
+        "address": "0x40f1be68",
+        "new": "97cb1f93",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7093,8 +7520,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1fa28",
-        "new": "97cb1096",
+        "address": "0x40f1c73c",
+        "new": "97cb1d5e",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7110,8 +7537,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1fb44",
-        "new": "97cb104f",
+        "address": "0x40f1c8a0",
+        "new": "97cb1d05",
         "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
@@ -7127,9 +7554,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f10d24",
-        "new": "97cb2e58",
-        "purpose": "AF class: first call after the class store 0x40f10d04 (only path); class 0 for info area 4 in open gate"
+        "address": "0x40f1d6b4",
+        "new": "97cb1980",
+        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
         "order": 238,
@@ -7144,9 +7571,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f1e0ec",
-        "new": "97caf978",
-        "purpose": "AF class: first call after the class store 0x40f1e0d8 (only path); class 0 for info area 4 in open gate"
+        "address": "0x40f1e9b0",
+        "new": "97cb14c1",
+        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
         "order": 239,
@@ -7161,9 +7588,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x4048eec0",
-        "new": "97f55428",
-        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
+        "address": "0x40f1fa28",
+        "new": "97cb10a3",
+        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
         "order": 240,
@@ -7178,9 +7605,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x4048f0dc",
-        "new": "97f553a1",
-        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
+        "address": "0x40f1fb44",
+        "new": "97cb105c",
+        "purpose": "AF grid record 0x40F286AC: area 4 -> the area-0 record where it exists (kind <= 8) in open gate"
       },
       {
         "order": 241,
@@ -7195,9 +7622,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x4048fa8c",
-        "new": "97f55135",
-        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
+        "address": "0x40f10d24",
+        "new": "97cb2e52",
+        "purpose": "AF class: first call after the class store 0x40f10d04 (only path); class 0 for info area 4 in open gate"
       },
       {
         "order": 242,
@@ -7212,9 +7639,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x404905d8",
-        "new": "97f54e62",
-        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
+        "address": "0x40f1e0ec",
+        "new": "97caf972",
+        "purpose": "AF class: first call after the class store 0x40f1e0d8 (only path); class 0 for info area 4 in open gate"
       },
       {
         "order": 243,
@@ -7229,8 +7656,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40429bec",
-        "new": "97f6e8dd",
+        "address": "0x4048eec0",
+        "new": "97f55435",
         "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
       },
       {
@@ -7246,9 +7673,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x403970ec",
-        "new": "97f933d9",
-        "purpose": "zoom display bounds 0x403973A4: 16:9 source rows -> full height in open gate (old 0x403974F8)"
+        "address": "0x4048f0dc",
+        "new": "97f553ae",
+        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
       },
       {
         "order": 245,
@@ -7263,9 +7690,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x4042500c",
-        "new": "97f6fc11",
-        "purpose": "zoom display bounds 0x403973A4: 16:9 source rows -> full height in open gate (old 0x403974F8)"
+        "address": "0x4048fa8c",
+        "new": "97f55142",
+        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
       },
       {
         "order": 246,
@@ -7280,9 +7707,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x41058894",
-        "new": "97c62e61",
-        "purpose": "fallback display size: (area 4, row 2) -> the area-0 entry in open gate"
+        "address": "0x404905d8",
+        "new": "97f54e6f",
+        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
       },
       {
         "order": 247,
@@ -7297,12 +7724,80 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x40f14e98",
-        "new": "97cb3d37",
-        "purpose": "lit AF points: mode 4 -> 0 (photo layout) for area 4, w1 != 6, in open gate"
+        "address": "0x40429bec",
+        "new": "97f6e8ea",
+        "purpose": "zoom area: property 0x2024 4 -> 0 in open gate"
       },
       {
         "order": 248,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x403970ec",
+        "new": "97f933e6",
+        "purpose": "zoom display bounds 0x403973A4: 16:9 source rows -> full height in open gate (old 0x403974F8)"
+      },
+      {
+        "order": 249,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x4042500c",
+        "new": "97f6fc1e",
+        "purpose": "zoom display bounds 0x403973A4: 16:9 source rows -> full height in open gate (old 0x403974F8)"
+      },
+      {
+        "order": 250,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x41058894",
+        "new": "97c62e6e",
+        "purpose": "fallback display size: (area 4, row 2) -> the area-0 entry in open gate"
+      },
+      {
+        "order": 251,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x40f14e98",
+        "new": "97cb3d44",
+        "purpose": "lit AF points: mode 4 -> 0 (photo layout) for area 4, w1 != 6, in open gate"
+      },
+      {
+        "order": 252,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -7315,11 +7810,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40747278",
-        "new": "97ea747f",
+        "new": "97ea748c",
         "purpose": "playback setup call: bl 0x40747DBC -> bl g10_pb_setup (open-gate play latch cleared for the main playback object, then the stock setup; old site 0x40747DD0)"
       },
       {
-        "order": 249,
+        "order": 253,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -7332,11 +7827,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40749cb0",
-        "new": "97ea69f1",
+        "new": "97ea69fe",
         "purpose": "playback setup call: bl 0x40747DBC -> bl g10_pb_setup (open-gate play latch cleared for the main playback object, then the stock setup; old site 0x40747DD0)"
       },
       {
-        "order": 250,
+        "order": 254,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -7349,11 +7844,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40749d24",
-        "new": "97ea69d4",
+        "new": "97ea69e1",
         "purpose": "playback setup call: bl 0x40747DBC -> bl g10_pb_setup (open-gate play latch cleared for the main playback object, then the stock setup; old site 0x40747DD0)"
       },
       {
-        "order": 251,
+        "order": 255,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -7366,11 +7861,11 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x40749da4",
-        "new": "97ea69b4",
+        "new": "97ea69c1",
         "purpose": "playback setup call: bl 0x40747DBC -> bl g10_pb_setup (open-gate play latch cleared for the main playback object, then the stock setup; old site 0x40747DD0)"
       },
       {
-        "order": 252,
+        "order": 256,
         "kind": "code32",
         "cls": "A",
         "groups": 1024,
@@ -7383,76 +7878,8 @@
         "tx_pins": 0,
         "owner": "open_gate",
         "address": "0x4074800c",
-        "new": "97ea51c2",
+        "new": "97ea51bc",
         "purpose": "attribute getter call in the playback setup: bl 0x406F065C -> bl g10_pb_attr (stock getter, then the clip latched from its attribute record; old site 0x40748010)"
-      },
-      {
-        "order": 253,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x407e3474",
-        "new": "97e8051a",
-        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
-      },
-      {
-        "order": 254,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x407e435c",
-        "new": "97e80160",
-        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
-      },
-      {
-        "order": 255,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x407e50d4",
-        "new": "97e7fe02",
-        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
-      },
-      {
-        "order": 256,
-        "kind": "code32",
-        "cls": "A",
-        "groups": 1024,
-        "set": 0,
-        "set_name": "",
-        "rank": 0,
-        "wrapper_class": "C",
-        "restore_needs_q": false,
-        "all_or_none": false,
-        "tx_pins": 0,
-        "owner": "open_gate",
-        "address": "0x407e7d28",
-        "new": "97e7f2ed",
-        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
         "order": 257,
@@ -7467,8 +7894,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407e847c",
-        "new": "97e7f118",
+        "address": "0x407e3474",
+        "new": "97e80527",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7484,8 +7911,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407e8d4c",
-        "new": "97e7eee4",
+        "address": "0x407e435c",
+        "new": "97e8016d",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7501,8 +7928,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407e8db0",
-        "new": "97e7eecb",
+        "address": "0x407e50d4",
+        "new": "97e7fe0f",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7518,8 +7945,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f1974",
-        "new": "97e7cbda",
+        "address": "0x407e7d28",
+        "new": "97e7f2fa",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7535,8 +7962,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f19bc",
-        "new": "97e7cbc8",
+        "address": "0x407e847c",
+        "new": "97e7f125",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7552,8 +7979,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f1a34",
-        "new": "97e7cbaa",
+        "address": "0x407e8d4c",
+        "new": "97e7eef1",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7569,8 +7996,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f1a64",
-        "new": "97e7cb9e",
+        "address": "0x407e8db0",
+        "new": "97e7eed8",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7586,8 +8013,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f3a44",
-        "new": "97e7c3a6",
+        "address": "0x407f1974",
+        "new": "97e7cbe7",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7603,8 +8030,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f3ae4",
-        "new": "97e7c37e",
+        "address": "0x407f19bc",
+        "new": "97e7cbd5",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7620,8 +8047,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f6158",
-        "new": "97e7b9e1",
+        "address": "0x407f1a34",
+        "new": "97e7cbb7",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7637,8 +8064,8 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407faad8",
-        "new": "97e7a781",
+        "address": "0x407f1a64",
+        "new": "97e7cbab",
         "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
@@ -7654,9 +8081,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407f4678",
-        "new": "97e7c0e1",
-        "purpose": "composer aspect class call (thumbnail rule): bl 0x407E05E4 -> bl g10_pb_class_t (old site 0x407E05E4)"
+        "address": "0x407f3a44",
+        "new": "97e7c3b3",
+        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
         "order": 269,
@@ -7671,9 +8098,9 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407fb5c0",
-        "new": "97e7a50f",
-        "purpose": "composer aspect class call (thumbnail rule): bl 0x407E05E4 -> bl g10_pb_class_t (old site 0x407E05E4)"
+        "address": "0x407f3ae4",
+        "new": "97e7c38b",
+        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
         "order": 270,
@@ -7688,12 +8115,318 @@
         "all_or_none": false,
         "tx_pins": 0,
         "owner": "open_gate",
-        "address": "0x407e9a4c",
-        "new": "97e7cb4d",
-        "purpose": "film classifier table call: bl 0x408088AC -> bl g10_pb_film (an open-gate N-RAW record gets class 3 / 4 through the stock dims compares: x0 0, w19 low half the stock twin height; old site 0x407E9A44)"
+        "address": "0x407f6158",
+        "new": "97e7b9ee",
+        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
       },
       {
         "order": 271,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x407faad8",
+        "new": "97e7a78e",
+        "purpose": "composer aspect class call: bl 0x407E0558 -> bl g10_pb_class (stock class; 1 -> 0 for an open-gate N-RAW file; old site 0x407E0558)"
+      },
+      {
+        "order": 272,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x407f4678",
+        "new": "97e7c0ee",
+        "purpose": "composer aspect class call (thumbnail rule): bl 0x407E05E4 -> bl g10_pb_class_t (old site 0x407E05E4)"
+      },
+      {
+        "order": 273,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x407fb5c0",
+        "new": "97e7a51c",
+        "purpose": "composer aspect class call (thumbnail rule): bl 0x407E05E4 -> bl g10_pb_class_t (old site 0x407E05E4)"
+      },
+      {
+        "order": 274,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 1024,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": false,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "open_gate",
+        "address": "0x407e9a4c",
+        "new": "97e7cb47",
+        "purpose": "film classifier table call: bl 0x408088AC -> bl g10_pb_film (an open-gate N-RAW record gets class 3 / 4 through the stock dims compares: x0 0, w19 low half the stock twin height; old site 0x407E9A44)"
+      },
+      {
+        "order": 275,
+        "kind": "code32",
+        "cls": "C",
+        "groups": 2048,
+        "set": 20,
+        "set_name": "precapture_raw.pc",
+        "rank": 1,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 4,
+        "owner": "precapture_raw",
+        "address": "0x40e89884",
+        "new": "97cd89e2",
+        "purpose": "TDEC time read after the slot clear: bl 0x40C7A5F0 -> stock call; a kept E back into R+0x6C0"
+      },
+      {
+        "order": 276,
+        "kind": "code32",
+        "cls": "C",
+        "groups": 2048,
+        "set": 20,
+        "set_name": "precapture_raw.pc",
+        "rank": 2,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 4,
+        "owner": "precapture_raw",
+        "address": "0x40e89878",
+        "new": "97cd89e2",
+        "purpose": "TDEC HE-strip free: bl 0x41045C14 -> skipped for a marked frame (E handed on in [sp]), else the stock free"
+      },
+      {
+        "order": 277,
+        "kind": "code32",
+        "cls": "C",
+        "groups": 2048,
+        "set": 20,
+        "set_name": "precapture_raw.pc",
+        "rank": 3,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 4,
+        "owner": "precapture_raw",
+        "address": "0x40e84c1c",
+        "new": "97cd9cfe",
+        "purpose": "job teardown HE-strip free: bl 0x41045C14 -> a marked frame closed (count left), then the stock free"
+      },
+      {
+        "order": 278,
+        "kind": "code32",
+        "cls": "C",
+        "groups": 2048,
+        "set": 20,
+        "set_name": "precapture_raw.pc",
+        "rank": 4,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 4,
+        "owner": "precapture_raw",
+        "address": "0x40e91de0",
+        "new": "97cd6aa6",
+        "purpose": "primary entry builder: bl 0x40E91E44 -> stock, then a marked RAW entry: Y+0x58 from E, previews from the JPEG streams"
+      },
+      {
+        "order": 279,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 2048,
+        "set": 20,
+        "set_name": "precapture_raw.pc",
+        "rank": 5,
+        "wrapper_class": "A",
+        "restore_needs_q": true,
+        "all_or_none": true,
+        "tx_pins": 4,
+        "owner": "precapture_raw",
+        "address": "0x40f7f3e4",
+        "new": "97c9b3a8",
+        "purpose": "submission member table and IDs: bl 0x40F703D4 -> frame mode 3 -> 0 or 1 around the stock call"
+      },
+      {
+        "order": 280,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x403b0394",
+        "new": "97f8473e",
+        "purpose": "reason 115: the N-Log tone (2) reads as 0 for the H.265 and ProRes 422 tone keys"
+      },
+      {
+        "order": 281,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x40f10f10",
+        "new": "97cac43c",
+        "purpose": "movie frame builder: for tone 2 while LIVE, frame +0x5C0/+0x5BC get the NR level as for tone < 2 (the record is the BL, not the compare)"
+      },
+      {
+        "order": 282,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x41135248",
+        "new": "17c23502",
+        "purpose": "TDNR selector tail: N-Log (P+0x118 == 0) runs the interpolator clone with the log tables"
+      },
+      {
+        "order": 283,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x4112a8b0",
+        "new": "97c2621f",
+        "purpose": "main NR generator (qword 25): Log tone, fixed header: the NR-off table at every level, as ZR C2.00"
+      },
+      {
+        "order": 284,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x4112a880",
+        "new": "97c26001",
+        "purpose": "movie NR generator of header qword 4: Log tone, extended header: its two rows from the ZR C2.00 row pool"
+      },
+      {
+        "order": 285,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x4112a8a0",
+        "new": "97c26109",
+        "purpose": "movie NR generator of header qword 17: Log tone, extended header: its two rows from the ZR C2.00 row pool"
+      },
+      {
+        "order": 286,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x4112a8a8",
+        "new": "97c26165",
+        "purpose": "movie NR generator of header qword 21: Log tone, extended header: its two rows from the ZR C2.00 row pool"
+      },
+      {
+        "order": 287,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 4096,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "nlognr",
+        "address": "0x4112a8b8",
+        "new": "97c261bf",
+        "purpose": "movie NR generator of header qword 29: Log tone, extended header: its two rows from the ZR C2.00 row pool"
+      },
+      {
+        "order": 288,
+        "kind": "code32",
+        "cls": "A",
+        "groups": 8192,
+        "set": 0,
+        "set_name": "",
+        "rank": 0,
+        "wrapper_class": "C",
+        "restore_needs_q": true,
+        "all_or_none": false,
+        "tx_pins": 0,
+        "owner": "blacklevel",
+        "address": "0x4116d4a4",
+        "new": "97c14ed7",
+        "purpose": "sensor dispatcher tail: after the stock type 9 rows of modes 8-16, one more packet 81 28 30 01 while LIVE"
+      },
+      {
+        "order": 289,
         "kind": "code32",
         "cls": "X",
         "groups": 1,
@@ -7711,7 +8444,7 @@
         "pinned": true
       },
       {
-        "order": 272,
+        "order": 290,
         "kind": "code32",
         "cls": "X",
         "groups": 1,
@@ -7742,30 +8475,33 @@
   "armed_hook": {
     "address": "0x4032768c",
     "flashed": "97f9b61d",
-    "armed": "97f9e694"
+    "armed": "97f9e702"
   },
   "free_bytes": {
-    "core_to_limit": 1664,
+    "core_to_limit": 1216,
     "card_to_limit": 584,
-    "table_to_end": 29016,
+    "table_to_end": 28296,
     "slots": {
       "marker": 3981,
-      "menu": 9908,
-      "indicators": 4424,
-      "prores": 480,
-      "h265": 3963,
-      "nraw": 7637,
-      "desqueeze": 9152,
-      "log": 15248,
-      "viewassist": 5180,
-      "open_gate": 22608
+      "menu": 9676,
+      "indicators": 4148,
+      "prores": 432,
+      "h265": 3739,
+      "nraw": 7397,
+      "desqueeze": 9312,
+      "log": 15168,
+      "viewassist": 3968,
+      "open_gate": 22416,
+      "precapture_raw": 4012,
+      "nlognr": 1448,
+      "blacklevel": 3420
     }
   },
   "guard": {
     "address": "0x40194f00",
     "bytes": 112,
     "version": 2,
-    "sha256": "6bb1442e82be25082b9ea1d4797ca9d98921f9c423bdbb9b61f46e0b957fbd97"
+    "sha256": "5dfdf5ec9dbaedf5dc0b5489b529cdcf042577ec835b15fa30887e1c024a426c"
   },
   "entry_hook": {
     "address": "0x4032768c",
@@ -7774,11 +8510,11 @@
   "header": {
     "address": "0x401fff00",
     "magic": "Z63GATE1",
-    "build_id": "c47581af6496ec66",
+    "build_id": "31b08f6c85e9874c",
     "version": 1,
-    "crc32": "3435f2da",
+    "crc32": "ea1c4956",
     "entry": "0x401a0000",
     "table": "0x401f6000",
-    "records": 273
+    "records": 291
   }
 }

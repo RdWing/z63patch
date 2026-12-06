@@ -29,8 +29,15 @@ verifier or the stock image requires it (see native/arm_time/groups/viewassist.c
    0xA02FA4FA0 whose low byte stock zeroes at init 0x402D397C and never writes otherwise).
 
 stores=True on the two selects: their only stores outside the adapter frame are the ACT count
-(taken and released) and the settings decoder's output struct in the helper's own stack, which
-the verifier cannot tell from a pointer store."""
+(taken and released), the group's own state byte +1 (the type the select chose, read by the
+cache wrappers) and the settings decoder's output struct in the helper's own stack, which the
+verifier cannot tell from a pointer store.
+
+The cache wrappers act only on calls that can involve the mode-1 (N-Log assist) tables: a
+mode-1 request, cached mode words of a mode-1 upload, or a patch marker in CB. Every other call
+(photo live view, stills playback) is a plain call of the stock function: no ACT count, no
+store. The wrappers also keep an inside count in the group's state word +4, so that only the
+last of two concurrent wrappers (A and B run on different cores) sets the CB marker."""
 from . import Group, Code, Shared, Sanitise, Asset, bl_word, b_word, PLAN_ASSETS
 
 STAGES = {'s7-viewassist': ('marker', 'menu', 'indicators', 'log', 'viewassist')}

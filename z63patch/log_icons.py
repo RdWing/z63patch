@@ -46,6 +46,21 @@ def icon_dir():
     return Path(value) if value else ICON_DIR
 
 
+def icons_present():
+    """True when all four PNG files exist where lv_icons() reads them (contents not checked)."""
+    folder = icon_dir()
+    return all((folder / (name + '.png')).is_file() for name, _, _ in LV_ICON_FILES)
+
+
+def missing_message(name):
+    """The refusal for a missing icon. It names the setting, and the folder only when the user set
+    it, never the tree's own default location."""
+    files = ', '.join(n + '.png' for n, _, _ in LV_ICON_FILES)
+    where = f' in {os.environ[ICON_DIR_ENV]} ({ICON_DIR_ENV})' if os.environ.get(ICON_DIR_ENV) else ''
+    return (f'missing Log icon {name}.png{where}: set {ICON_DIR_ENV} to a folder holding the four '
+            f'Log live-view icon files ({files})')
+
+
 def lv_icons():
     """The Z8 patch's four Log icon PNGs (8-bit grayscale, the stock N-LOG
     icon sizes), pinned by hash, in private-id order."""
@@ -55,7 +70,7 @@ def lv_icons():
         try:
             raw = (folder / (name + '.png')).read_bytes()
         except FileNotFoundError:
-            raise ValueError(f'missing Log icon {name}.png in {folder} (set {ICON_DIR_ENV})') from None
+            raise ValueError(missing_message(name)) from None
         if hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError('upstream Log icon differs: ' + name)
         if raw[:8] != b'\x89PNG\r\n\x1a\n' or raw[12:16] != b'IHDR' or \

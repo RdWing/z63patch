@@ -30,6 +30,8 @@
  *    mode 1): B->B adapters that save x0-x17 and x30, make the acquire load of P their first
  *    access, ask z63_g9_table() for the type's pointer table and, when it gives one, replace the
  *    saved x10 (matrix) and x12 (curve B = x10 + 0x40); then restore and take the stock branch.
+ *    z63_g9_table() also records the type it chose (0 = the stock records) in state byte +1 (H),
+ *    which the cache wrappers read.
  *    x11 (curve A) stays stock. The stock code indexes the table by the current index [IX] and
  *    the display variant word 0xA028104D0 (0 rear monitor, 1 viewfinder); the patch tables hold
  *    the patch records for index 0 and the stock records for index 1, as in the old layout.
@@ -38,17 +40,42 @@
  *    msr nzcv); it is dead at both targets (the next flag reader follows a flag writer or a
  *    call on every path, G9 test).
  *  - cache calls 0x402D4D38, 0x402DF580 (bl 0x402D4E24, A) and 0x402DA7A4, 0x402DB6FC
- *    (bl 0x402DDB30, B): C wrappers. A and B skip their upload only when the cached byte
- *    CB 0xA02FA4FA1 equals the current index IX 0xA02FA4F9E (and the mode words and the pair
- *    bytes match). While a patch type T (1 or 2) is in effect the wrapper keeps CB = 0x80 | T
- *    between calls ("patch tables of type T in the hardware"), which can never equal IX while
- *    IX <= 1; before the stock call it turns 0x80 | T back into IX (stock may skip) or IX into
- *    0xFF (stock must upload), after a successful upload (CB == IX) it marks 0x80 | T again.
- *    With T == 0 it changes nothing, so a 0x80 | T left behind makes stock re-upload its own
- *    tables. Guard: IX above 1 (in particular IX >= 0x80, where 0x80 | T could equal IX) makes
- *    the wrapper pass through without counting anything. Every CB change is a bounded CAS of the
- *    aligned word 0xA02FA4FA0 from the value just read, so a concurrent store is never lost and
- *    a lost race leaves the decision to stock (no mark).
+ *    (bl 0x402DDB30, B): C wrappers. A request carries two mode words (A: [x0+0xC], [x0+0xB0];
+ *    B: [x0+4], [x0+0xA8], or the cached words when x0 is 0) and a pair byte P0 (A: [x0+0xFD];
+ *    B: [x0+0xF5], or the cached P0 when x0 is 0) that stock stores to 0xA02FA515C on entry.
+ *    A and B skip their upload only when the cached mode words 0xA02FA5154 / 0xA02FA5158 equal
+ *    the request's, the cached byte CB 0xA02FA4FA1 equals the current index IX 0xA02FA4F9E and
+ *    the pair bytes 0xA02FA515D / 0xA02FA515C are equal; an upload stores the request's mode
+ *    words and CB = IX. The upload takes the mode-1 selects (the only ones the adapters
+ *    replace) exactly when the second mode word is 1, the first is not 2 or 3 and P0 is 0
+ *    ("mode 1": the N-Log view assist). A also returns before any upload test when
+ *    [0xA02FA5137] != 1 or [0xA02FA4E40] is not 3, 5, 6 or 7, and only queues the request
+ *    when [0xA02FA5AA8] != 3 and bit 0 of w1 is clear.
+ *    The wrapper does nothing but call stock (no ACT count, no store) unless the call can
+ *    concern the patch tables: the request is mode 1 and reaches the upload test, the cached
+ *    mode words with P0 say mode 1 (the tables in the hardware come from a mode-1 select), or
+ *    CB holds a patch marker 0x81 / 0x82. So a request that does not use the N-Log assist
+ *    (photo live view, stills playback) runs exactly as stock. Otherwise, with ACT held for
+ *    the whole call, T is the type in effect (0 for stock) and H the type the select adapters
+ *    put in the hardware at the last mode-1 select (state byte +1, 0 for the stock records):
+ *      CB == 0x80 | T, T != 0: patch T in the hardware; CB becomes IX so stock may skip (its
+ *        mode words decide whether the request still matches that upload);
+ *      CB == IX, cached mode 1, H != T: the hardware holds the wrong mode-1 tables while stock
+ *        believes them valid; CB becomes 0xFF so stock uploads;
+ *      anything else: unchanged (a marker of another type, or 0xFF, already makes stock upload).
+ *    After the stock call, when T != 0, CB == IX, the cached words say mode 1 and H == T, CB
+ *    becomes 0x80 | T ("patch tables of type T in the hardware"), which never equals IX while
+ *    IX <= 1. A marker is therefore only ever set over tables an adapter substituted, and a
+ *    mode-0 upload is never marked. A and B run on different cores at the same time and share
+ *    CB, so the wrappers count themselves in state word +4 (bounded CAS loops): only the last
+ *    one out marks, after re-reading the count as 0, so one wrapper's marker does not land
+ *    between another's CB step and its stock compare. The remaining window (an entrant whose
+ *    compare follows the last leaver's re-read) costs one upload of the same patch tables. If
+ *    the count cannot be taken the call is stock with no CB work. Guard: IX above 1 (in particular IX >= 0x80, where
+ *    0x80 | T could equal IX) makes the wrapper pass through without counting anything. Every
+ *    CB change is a bounded CAS of the aligned word 0xA02FA4FA0 from the value just read, so a
+ *    concurrent store is never lost; a lost race leaves the decision to stock and the next call
+ *    repairs the marker from H.
  *  - playback info copy 0x406B41A0 (bl 0x404106E8): the stock copy, then the GUI playback info
  *    0xA03439CA0 is classified into state byte +0 (0x80 | clip type for tone 2, else 0).
  *  - playback info builder calls 0x407FA000 and 0x407FB7FC (bl 0x407FA12C; re-site of the old
@@ -82,6 +109,13 @@ typedef uint8_t u8;typedef uint32_t u32;typedef uint64_t u64;
 #define VA_IX       0xa02fa4f9eull   /* current index (byte) */
 #define VA_CB_WORD  0xa02fa4fa0ull   /* aligned word holding the cached index CB as byte 1 */
 #define VA_VARIANT  0xa028104d0ull   /* display variant: 0 rear monitor, 1 viewfinder */
+#define VA_MODES    0xa02fa5154ull   /* u32 x2: the mode words of the last upload */
+#define VA_PAIR     0xa02fa515cull   /* P0 (the request's pair byte, stored by A / B on entry), P1 at +1 */
+#define VA_A_ON     0xa02fa5137ull   /* byte: A works only when 1 */
+#define VA_A_STATE  0xa02fa4e40ull   /* u32: A works only in states 3, 5, 6, 7 */
+#define VA_A_READY  0xa02fa5aa8ull   /* u32: A queues the request unless 3 (or bit 0 of w1) */
+#define VA_HW       1u               /* state byte: type of the last mode-1 select (0 stock) */
+#define VA_IN       4u               /* state word: wrappers between their CB step and their mark */
 #define PB_INFO     0xa03439ca0ull   /* GUI playback info (0x40410704 returns it) */
 #define PB_TONE     0x1cd0u          /* u32; 2 = N-Log (0x4067CA7C) */
 #define PB_NAME     0x5d4u           /* picture-control name, first 8 bytes compared */
@@ -198,8 +232,29 @@ u64 z63_g9_table(void) {
     u64 p=z63g_page();
     if(!p||!z63g_act_enter(p,G9))return 0;
     u32 t=va_effective(p);
+    volatile u8 *h=z63g_state(p,Z63_STATE_G9)+VA_HW;
+    if(*h!=t)*h=(u8)t;
     z63g_act_leave(p,G9);
     return t?(u64)(uintptr_t)&z63_g9_va_tables.pointers[4u*(t-1u)]:0;
+}
+
+/* Mode 1 (the selects the adapters replace): second mode word 1, first not 2 or 3, P0 0. */
+static inline u32 mode1(u32 m0,u32 m1,u32 p0){return m1==1u&&(m0&~1u)!=2u&&!p0;}
+/* The cached mode words with the cached P0: the last upload took the mode-1 selects. */
+static inline u32 cached_mode1(void) {
+    return mode1(z63g_ld32(VA_MODES),z63g_ld32(VA_MODES+4),ld8(VA_PAIR));
+}
+/* The request x0 of cache A (b = 0) or B (b = 1) with w1: 0 when stock returns, or queues it,
+ * before its upload test (A), 1 when it reaches the test, 2 when it reaches it in mode 1. */
+static u32 request(u32 b,u64 x0,u64 w1) {
+    if(!b) {
+        u32 s=z63g_ld32(VA_A_STATE);
+        if(ld8(VA_A_ON)!=1u||s>7u||!((0xe8u>>s)&1u)||!x0)return 0;
+        if(z63g_ld32(VA_A_READY)!=3u&&!(w1&1u))return 0;
+        return 1u+mode1(z63g_ld32(x0+0xc),z63g_ld32(x0+0xb0),ld8(x0+0xfd));
+    }
+    if(!x0)return 1u+cached_mode1();
+    return 1u+mode1(z63g_ld32(x0+4),z63g_ld32(x0+0xa8),ld8(x0+0xf5));
 }
 
 /* Move CB (byte 1 of the word at VA_CB_WORD) from `from` to `to` by one bounded CAS of the
@@ -210,20 +265,33 @@ static u32 cb_move(u32 from,u32 to) {
     return z63g_cas32(VA_CB_WORD,v,(v&~0xff00u)|(to<<8));
 }
 
+/* The inside count (state word +4), changed only by the gate's bounded exclusive helpers. */
+static inline volatile u32 *inside(u64 p){return (volatile u32 *)(uintptr_t)(p+Z63_STATE_G9+VA_IN);}
+
 static inline __attribute__((always_inline)) u64 cache(u32 b,u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7) {
     u64 p=z63g_page();
-    if(!p||!z63g_phase(p,G9)||ld8(VA_IX)>1u||!z63g_act_enter(p,G9))
+    u32 rq=0,cb=0;
+    if(p&&z63g_phase(p,G9)&&ld8(VA_IX)<=1u&&(rq=request(b,a0,a1))!=0u) {
+        cb=(z63g_ld32(VA_CB_WORD)>>8)&0xffu;
+        if(rq<2u&&!cached_mode1()&&cb!=0x81u&&cb!=0x82u)rq=0;   /* no mode-1 tables involved */
+    }
+    if(!rq||!z63g_act_enter(p,G9))
         return b?stock_cache_b(a0,a1,a2,a3,a4,a5,a6,a7):stock_cache_a(a0,a1,a2,a3,a4,a5,a6,a7);
-    u32 t=va_effective(p),ok=0,ix=0;
-    if(t) {
-        ix=ld8(VA_IX);
-        u32 cb=(z63g_ld32(VA_CB_WORD)>>8)&0xffu;
-        if(cb==(0x80u|t))ok=cb_move(cb,ix);           /* patch T in the hardware: stock may skip */
-        else if(cb==ix)ok=cb_move(ix,0xffu);           /* stock tables in the hardware: force */
-        else ok=1;                                     /* already a mismatch for stock */
+    if(z63g_inc8(inside(p))) {                                     /* not counted: no CB work; H repairs later */
+        u64 r=b?stock_cache_b(a0,a1,a2,a3,a4,a5,a6,a7):stock_cache_a(a0,a1,a2,a3,a4,a5,a6,a7);
+        z63g_act_leave(p,G9);
+        return r;
+    }
+    u32 t=va_effective(p),ix=ld8(VA_IX);
+    volatile u8 *h=z63g_state(p,Z63_STATE_G9)+VA_HW;
+    if(ix<=1u) {
+        if(t&&cb==(0x80u|t))cb_move(cb,ix);                       /* patch T in the hardware: stock may skip */
+        else if(cb==ix&&cached_mode1()&&*h!=t)cb_move(ix,0xffu);  /* wrong mode-1 tables: force */
     }
     u64 r=b?stock_cache_b(a0,a1,a2,a3,a4,a5,a6,a7):stock_cache_a(a0,a1,a2,a3,a4,a5,a6,a7);
-    if(ok&&ld8(VA_IX)==ix)cb_move(ix,0x80u|t);        /* uploaded (or a valid skip): mark patch T */
+    u32 d=z63g_dec64(inside(p));
+    if(!d&&t&&ix<=1u&&ld8(VA_IX)==ix&&cached_mode1()&&*h==t&&!*inside(p))
+        cb_move(ix,0x80u|t);                                       /* the last one out marks patch T */
     z63g_act_leave(p,G9);
     return r;
 }

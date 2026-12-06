@@ -168,7 +168,7 @@ typedef uint8_t u8;typedef uint16_t u16;typedef uint32_t u32;typedef uint64_t u6
 #define STILLS_WRITER     0xa03d47ac8ull
 /* Movie-recording READINESS (0 cannot record, 1 can; the result word of 0x4075969C): 0 in photo
  * view, and also in movie view with no card, a full or failed card, or N-RAW / ProRes RAW on a card
- * that is not exFAT (analysis z63-movie-word-20261112). Not a movie-view signal: only quiet() reads
+ * that is not exFAT (observed in the emulator). Not a movie-view signal: only quiet() reads
  * it, where it is redundant (photo view always reads 0). */
 #define MOVIE_VIEW        0xa048bb160ull
 /* QM (movie-view arming): z63patch/gate_groups

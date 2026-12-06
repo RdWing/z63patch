@@ -11,15 +11,15 @@
  *   Copyright (C) 2026 RdWing
  *
  */
-/* G10 part IM: the six [FX 3:2] options in the i-menu frame-size control for N-RAW.
+/* G10 part IM: the ten [FX 3:2] options in the i-menu frame-size control for N-RAW.
  * Included by open_gate.c after open_gate_entries.c (same translation unit: it
  * uses ENT's save helpers ent_next / ent_commit / ent_save and ent_stored_on). Declared by
  * z63patch/gate_groups/open_gate_imenu.py, which has the stock analysis this design rests on.
  *
  * The on-screen control of the i-menu tile 0xB3 is the horizontal strip, stepped by the
- * sub-command dial (dial 0x40505CC4, strip 0x404802F8). The six options are appended after the
- * 17 regular ones as strip positions 17..22 (6K 30/25/24p, 4K 30/25/24p); position 17 + k
- * is its twin row k -> stock index 2, 3, 4, 7, 8, 9 (the same native size and rate), shown with
+ * sub-command dial (dial 0x40505CC4, strip 0x404802F8). The ten options are appended after the
+ * 17 regular ones as strip positions 17..26 (6K 59.94/50/30/25/24p, then 4K); position 17 + k
+ * is its twin row k -> stock index k, 0..9 (the same native size and rate), shown with
  * the twin's strip icon and label. Stock never reads a row past 16: every row the dial applies is
  * a stock row (the twin's), and the [FX 3:2] meaning is carried by the saved choice.
  * The first build's 23-cell LIST (layout, option map, current cell, 12 group slots and the title
@@ -28,11 +28,11 @@
  *
  *  strip (built when "extended": G10 and G2 LIVE, file type N-RAW, the strip record as stock
  *  stored it for N-RAW; else the stock call):
- *   g10_im_strip    0x40480568 bl 0x404C5E28(strip object): the record 0xA03482D18 gets count 23,
- *                   the 23-entry icon list of its quality (asset) and the current position (17 + k
+ *   g10_im_strip    0x40480568 bl 0x404C5E28(strip object): the record 0xA03482D18 gets count 27,
+ *                   the 27-entry icon list of its quality (asset) and the current position (17 + k
  *                   when the stored choice is on for the current pair); count last.
  *   g10_im_slabels  0x40480570 bl 0x404793E4(labels) (S, every phase): the N-RAW label list ->
- *                   the 23-entry list while the record is this part's (count 23 and an asset list).
+ *                   the 27-entry list while the record is this part's (count 27 and an asset list).
  *  dial (one call of 0x40505CC4; state OG_DIAL / OG_DIAL_NEW):
  *   g10_im_dcur     0x40505D08 bl 0x40506010(&cur): G10 LIVE or DRAINING, file type 6 (the
  *                   caller's w22 and the slot) and the strip record this part's: the current
@@ -40,9 +40,9 @@
  *                   OG_DIAL / OG_DIAL_NEW when G10 is not PASS. 3:2 targets need LIVE (im_live).
  *   g10_im_dprev    0x40505EB0 bl 0x40504C14 (S, every phase) previous / next index (start, 17,
  *   g10_im_dnext    0x40505EC4 bl 0x40504C88  N-RAW conditions, cur, wrap): with OG_DIAL for this
- *                   cur and extended, stock's search over 23 entries (asset conditions: 17..22 the
+ *                   cur and extended, stock's search over 27 entries (asset conditions: 17..26 the
  *                   twins'); a 3:2 result returns its twin index and is recorded in OG_DIAL_NEW;
- *                   not extended (or a cur 17..22 without the state): the regular entries only,
+ *                   not extended (or a cur 17..26 without the state): the regular entries only,
  *                   from the position next to the 3:2 block. Stock's "no move" (the cur) and a
  *                   3:2 result whose twin is the cur return the cur (nothing applied).
  *   g10_im_dapply   0x40505F68 bl 0x403FFCEC (A): LIVE N-RAW: a recorded 3:2 move saves the choice
@@ -54,13 +54,13 @@
  *  title (Task A):
  *   g10_im_title    0x40486A04 bl 0x404054FC (S, every phase) title widget 0x900 / 0x901 bind:
  *   g10_im_title2   0x40486A98                our type-3 title put back to the label first; LIVE
- *                   and the cursor on 17 + k: the [FX 3:2] text slot 286 + k after the bind.
+ *                   and the cursor on 17 + k: the [FX 3:2] text slot of row k (ENT: 246..249, 286..291) after the bind.
  *   g10_im_dnew     0x40505F70 bl 0x40506010(&new): with OG_DIAL, the new position is reported so
- *                   that stock's step (mod 17) equals the step over 23 positions; state cleared.
- *  list (17 regular entries; consumers kept, they map 17..22 should such a position reach them):
- *   g10_im_avail    0x40508B8C b 0x403AF5C8 (S): N-RAW condition array, index 17..22 -> the twin's
+ *                   that stock's step (mod 17) equals the step over 27 positions; state cleared.
+ *  list (17 regular entries; consumers kept, they map 17..26 should such a position reach them):
+ *   g10_im_avail    0x40508B8C b 0x403AF5C8 (S): N-RAW condition array, index 17..26 -> the twin's
  *                   (the strip's per-cell availability callback 0x404805AC reaches it).
- *   g10_im_codes    0x404FB2C4 bl 0x403FEF58 (S): N-RAW code tables, index 17..22 -> the twin's.
+ *   g10_im_codes    0x404FB2C4 bl 0x403FEF58 (S): N-RAW code tables, index 17..26 -> the twin's.
  *   g10_im_lapply   0x404FB4C8 bl 0x403FFE38: the list's regular pick saves open gate off before
  *                   stock's write; the session start is recorded.
  *   g10_im_rollback 0x403FFEF8 bl 0x410E14C0(0): the session-start choice saved back.
@@ -80,7 +80,10 @@
 #define IM_KEY_RATE    0x05000f50u
 #define IM_KEY_QUALITY 0x05000f55u
 #define IM_STOCK       17u
-#define IM_ROWS        23u
+/* The strip's [FX 3:2] options are positions 17 + t, t < IM_NR, t the row of ENT's numbering
+ * (6K 59.94..24p, then 4K); row t's stock strip index is t. */
+#define IM_NR          10u
+#define IM_ROWS        (IM_STOCK+IM_NR)
 #define IM_STRIP_OBJ   0xa034826f8ull          /* strip object: +0x20 = the record */
 #define IM_STRIP_REC   0xa03482d18ull          /* {count, 1, position, byte; 0, icons; 0} */
 #define IM_ICONS_HIGH  0xa028c00acull          /* u16[17] N-RAW strip icons, quality 1 */
@@ -102,15 +105,19 @@ u64 stock_im_bind(u64,u64);                              /* 0x404054FC (widget, 
 extern const unsigned char z63_derived_401f4000[];
 #define IM_D(off) ((u64)(uintptr_t)(z63_derived_401f4000+(off)))
 
-/* ---- the C asset: the 23 strip labels (stock 2238 + i, then the twins': the [FX 3:2] text
+/* ---- the C asset: the 27 strip labels (stock 2238 + i, then the twins': the [FX 3:2] text
  * is not shown; a label is a resource number, not a text slot) ---- */
 #define IM_ASSET __attribute__((section(".z63asset.401f1100"),used,aligned(16)))
-IM_ASSET const u32 g10_im_labels[23]={
+IM_ASSET const u32 g10_im_labels[27]={
     2238,2239,2240,2241,2242,2243,2244,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,
-    2240,2241,2242,2245,2246,2247};
-
-static inline u32 im_twin(u32 k) {return k<3u?2u+k:4u+k;}            /* option 17 + k -> stock index */
-static inline u32 im_k(u32 index) {return index>=2u&&index<=4u?index-2u:index>=7u&&index<=9u?index-4u:6u;}
+    2238,2239,2240,2241,2242,2243,2244,2245,2246,2247};
+/* option 17 + t -> stock row t (the row's stock strip index; t < IM_NR); stock row index -> t,
+ * IM_NR for none. Written per size block (5 rates each). */
+static inline u32 im_twin(u32 t) {return (t>=5u?5u:0u)+t%5u;}
+static inline u32 im_k(u32 index) {
+    return index<IM_NR?(index>=5u?5u:0u)+index%5u:IM_NR;
+}
+#define IM_NONE IM_NR
 static inline u32 im_ld8(u64 a) {return *(volatile const u8 *)(uintptr_t)a;}
 
 /* G10 and G2 LIVE (a choice can be saved) and the file type N-RAW. */
@@ -128,15 +135,16 @@ static inline u32 im_write_ok(u32 s,u32 want) {
 /* The position of stock index r: 17 + k when r is twin k, the size and rate slots hold its pair
  * and the stored choice is on for it (og_chosen: bound to the current pair). */
 static inline __attribute__((always_inline)) u32 im_pair(u32 k) {
-    return z63g_ld32(Z63_SLOT_KEY_0F4E)==(k<3u?6u:4u)&&z63g_ld32(Z63_SLOT_KEY_0F50)==6u+k%3u;
+    u32 j=im_twin(k);
+    return z63g_ld32(Z63_SLOT_KEY_0F4E)==ent_size_of(j)&&z63g_ld32(Z63_SLOT_KEY_0F50)==ent_rate_of(j);
 }
 __attribute__((noinline)) static u32 im_position(u64 p,u32 r) {
     u32 k=im_k(r);
-    if(k<6u&&im_pair(k)&&ent_stored_on(p))
+    if(k<IM_NONE&&im_pair(k)&&ent_stored_on(p))
         return IM_STOCK+k;
     return r;
 }
-/* The strip record is this part's: count 23 and one of the asset's icon lists. */
+/* The strip record is this part's: count 27 and one of the asset's icon lists. */
 static inline __attribute__((always_inline)) u32 im_strip_ours(void) {
     u64 ic=z63g_ld64(IM_STRIP_REC+0x18u);
     return z63g_ld32(IM_STRIP_REC)==IM_ROWS&&(ic==IM_D(IM_OFF_ICONS_HIGH)||ic==IM_D(IM_OFF_ICONS_NORM));
@@ -209,7 +217,7 @@ __attribute__((noinline)) static u64 im_step(u64 p,u32 dec,u64 a0,u64 a1,u64 a2,
         og_put8(p,OG_DIAL,st|(dec?OG_DIAL_DEC:0u));og_put8(p,OG_DIAL_NEW,OG_DIAL_ON|v);
         return r;
     }
-    /* the regular entries only; a cur 17..22 starts next to the 3:2 block (16 back, 17 = wrap on) */
+    /* the regular entries only; a cur 17..26 starts next to the 3:2 block (16 back, 17 = wrap on) */
     if(cur>=IM_STOCK&&cur<IM_ROWS)a0=dec?IM_STOCK-1u:IM_STOCK;
     r=(u32)im_search(dec,a0,a1,a2,a3,a4);
     if(r>=IM_STOCK&&r!=cur)r=cur;                       /* stock's search never returns past 16 */
@@ -218,7 +226,7 @@ __attribute__((noinline)) static u64 im_step(u64 p,u32 dec,u64 a0,u64 a1,u64 a2,
 }
 u64 g10_im_dprev(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4) {u64 p=z63g_page();return im_step(p,1u,a0,a1,a2,a3,a4);}
 u64 g10_im_dnext(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4) {u64 p=z63g_page();return im_step(p,0u,a0,a1,a2,a3,a4);}
-/* The new position after the apply; with OG_DIAL, reported as cur -/+ d (d = the step over 23
+/* The new position after the apply; with OG_DIAL, reported as cur -/+ d (d = the step over 27
  * positions in the dial's direction) so that stock's step (computed mod 17) is d. */
 u64 g10_im_dnew(OG_ARGS) {
     u64 p=z63g_page();
@@ -247,13 +255,13 @@ static inline __attribute__((always_inline)) void im_start(u64 p) {
     og_put8(p,OG_IM_START,2u|on);
 }
 /* Reached from g10_im_lapply by a tail b (x30 = the stock caller's return), so its frame is the
- * only one above the save (verifier bound 256 B with ENT's commit frame). A position 17..22 has
+ * only one above the save (verifier bound 256 B with ENT's commit frame). A position 17..26 has
  * the twin row's size, rate and quality written over the caller's values (its frame at the BL;
  * the caller only returns afterwards), in every phase, before anything else. */
 __attribute__((used,noinline)) u64 g10_im_lapply_c(u64 keys,u64 values,u64 n,u64 position,u64 rows) {
     u64 p=z63g_page();
     u32 i=(u32)(int32_t)(int16_t)position-IM_STOCK;      /* sxth, as stock indexes the row */
-    u32 ext=i<6u&&(rows==IM_ROWS_HIGH||rows==IM_ROWS_NORMAL)&&values!=0u;
+    u32 ext=i<IM_NONE&&(rows==IM_ROWS_HIGH||rows==IM_ROWS_NORMAL)&&values!=0u;
     if(ext) {
         u64 row=rows+24u*im_twin(i);
         volatile u32 *v=(volatile u32 *)(uintptr_t)values;
@@ -296,7 +304,8 @@ u64 g10_im_dapply(u64 a0,u64 a1,u64 a2) {
     u32 ext=(nw&OG_DIAL_ON)&&v>=IM_STOCK&&v<IM_ROWS;
     if(ext) {
         u32 k=v-IM_STOCK;
-        if(!im_live(p)||!im_keys(a0,a2)||z63g_ld32(a1)!=(k<3u?6u:4u)||z63g_ld32(a1+4u)!=6u+k%3u) {
+        u32 j=im_twin(k);
+        if(!im_live(p)||!im_keys(a0,a2)||z63g_ld32(a1)!=ent_size_of(j)||z63g_ld32(a1+4u)!=ent_rate_of(j)) {
             og_put8(p,OG_DIAL_NEW,0);
             return 0;                                    /* a 3:2 move that cannot be saved writes nothing */
         }
@@ -338,19 +347,44 @@ __attribute__((noinline)) static void im_title_stock(u64 w,u32 label) {
     stock_ent_set_value((void *)(uintptr_t)w,2u,label);
 }
 __attribute__((noinline)) static u32 im_title_text(u64 w,u32 k) {
-    if(k==0u)ENT_STORE(286u,ent_l0);
-    else if(k==1u)ENT_STORE(287u,ent_l1);
-    else if(k==2u)ENT_STORE(288u,ent_l2);
-    else if(k==3u)ENT_STORE(289u,ent_l3);
-    else if(k==4u)ENT_STORE(290u,ent_l4);
-    else ENT_STORE(291u,ent_l5);
+    u32 j=im_twin(k);
+    ent_store(j);
     stock_ent_clear((void *)(uintptr_t)w);
-    return stock_ent_set_value((void *)(uintptr_t)w,3u,286u+k)&1u;
+    return stock_ent_set_value((void *)(uintptr_t)w,3u,ent_slot_of(j))&1u;
 }
+#ifdef Z63_OG_HEVC
+/* H.265 (display only): G10 and G2 LIVE, the current file type H.265 (8-bit, or 10-bit with that
+ * part), the stock strip (count 21, label list 0xA028BFF90, the same for both forms) with the cursor
+ * on UHD 30/25/24p (labels 1460..1462, positions 9..11), the title just bound to that label, and the
+ * STORED word's H.265 term naming the same pair: the H.265 3:2 label (slot 240 + j, the page's
+ * text) in place of the UHD one. Keyed on the cursor's own row and the stored word, not on the
+ * current slots (the strip's dial writes them after the title binds). 1 when the text was set; a
+ * refusing setter puts the stock label back. */
+#define IM_HV_SLOT(s)   ((u32)(s)-240u<3u)
+#define IM_HV_COUNT     21u
+#define IM_HV_LABELS    0xa028bff90ull
+#define IM_HV_LABEL0    1460u
+__attribute__((noinline)) static u32 hv_title(u64 p,u64 w,u32 label) {
+    u32 j=label-IM_HV_LABEL0,c=z63g_ld32(IM_STRIP_REC+8u);
+    if(j>=3u||!p||z63g_phase(p,G10)!=Z63_LIVE||z63g_phase(p,Z63S_G2)!=Z63_LIVE||
+       !hv_ft_ok(z63g_ld32(OG_SLOT_FILE_TYPE))||z63g_ld32(IM_STRIP_REC)!=IM_HV_COUNT||
+       z63g_ld64(IM_LIST_PTR)!=IM_HV_LABELS||c>=IM_HV_COUNT||z63g_ld32(IM_HV_LABELS+4u*c)!=label||
+       z63g_ld32(w+0xcu)!=2u||z63g_ld32(w+8u)!=label||hv_word_term(z63g_acq32(Z63S_WORD))!=j)return 0;
+    hv_store(j);
+    stock_ent_clear((void *)(uintptr_t)w);
+    if(!(stock_ent_set_value((void *)(uintptr_t)w,3u,240u+j)&1u))im_title_stock(w,label);
+    return 1;
+}
+#else
+#define IM_HV_SLOT(s)   0
+#endif
 __attribute__((noinline)) static u64 im_title(u64 p,u64 w,u64 label) {
     u32 t=im_title_widget(w);
-    if(t&&z63g_ld32(w+0xcu)==3u&&z63g_ld32(w+8u)-286u<6u)im_title_stock(w,(u32)label);
+    if(t&&z63g_ld32(w+0xcu)==3u&&(ENT_OUR_SLOT(z63g_ld32(w+8u))||IM_HV_SLOT(z63g_ld32(w+8u))))im_title_stock(w,(u32)label);
     u64 r=stock_im_bind(w,label);
+#ifdef Z63_OG_HEVC
+    if(t&&hv_title(p,w,(u32)label))return r;
+#endif
     if(t&&im_live(p)&&im_strip_ours()&&
        z63g_ld64(IM_LIST_PTR)==(u64)(uintptr_t)g10_im_labels) {
         u32 c=z63g_ld32(IM_STRIP_REC+8u);
@@ -391,11 +425,17 @@ u64 g10_im_rollback(u64 a0) {
 }
 
 /* ---- consumers, S class (no page: pure maps of indices stock never produces) ---- */
+#define IM_S2(x) #x
+#define IM_S(x) IM_S2(x)
+/* option t = index - 17 (t < IM_NR) -> stock row t */
+#define IM_ASM_AVAIL "  cmp x11,#9\n  b.hi 1f\n  mov x12,x11\n"
+#define IM_ASM_CODES "  cmp w9,#9\n  b.hi 2f\n  mov w2,w9\n"
+#define IM_ASM_ROWS "  cmp w10,#27\n"
 __asm__(
 ".text\n"
 ".p2align 2\n"
 /* availability: x8 = condition array, x9 = sxth index, w0 = the id read (past the array for
- * 17..22); N-RAW 0x43AC81B8 and 17..22 -> w0 = the twin's id. Then the stock tail. */
+ * 17..26); N-RAW 0x43AC81B8 and 17..26 -> w0 = the twin's id. Then the stock tail. */
 ".global g10_im_avail\n"
 ".type g10_im_avail,%function\n"
 "g10_im_avail:\n"
@@ -404,16 +444,11 @@ __asm__(
 "  cmp x8,x10\n"
 "  b.ne 1f\n"
 "  sub x11,x9,#17\n"
-"  cmp x11,#5\n"
-"  b.hi 1f\n"
-"  add x12,x11,#2\n"
-"  add x13,x11,#4\n"
-"  cmp x11,#3\n"
-"  csel x12,x12,x13,lo\n"
+IM_ASM_AVAIL
 "  ldr w0,[x8,x12,lsl #2]\n"
 "1: b stock_im_avail\n"
 ".size g10_im_avail,.-g10_im_avail\n"
-/* code search (x0 table, w1 count, w2 index, x3 out): N-RAW tables, count 17, index 17..22 ->
+/* code search (x0 table, w1 count, w2 index, x3 out): N-RAW tables, count 17, index 17..26 ->
  * the twin's index (the stock search then finds the twin's code). */
 ".p2align 2\n"
 ".global g10_im_codes\n"
@@ -430,16 +465,11 @@ __asm__(
 "1: cmp w1,#17\n"
 "  b.ne 2f\n"
 "  sub w9,w2,#17\n"
-"  cmp w9,#5\n"
-"  b.hi 2f\n"
-"  add w10,w9,#2\n"
-"  add w11,w9,#4\n"
-"  cmp w9,#3\n"
-"  csel w2,w10,w11,lo\n"
+IM_ASM_CODES
 "2: b stock_im_codes\n"
 ".size g10_im_codes,.-g10_im_codes\n"
-/* strip labels (x0): the N-RAW list -> the 23-entry list while the strip record is this part's
- * (count 23 and an asset icon list), in every phase, so the labels always match the record. */
+/* strip labels (x0): the N-RAW list -> the 27-entry list while the strip record is this part's
+ * (count 27 and an asset icon list), in every phase, so the labels always match the record. */
 ".p2align 2\n"
 ".global g10_im_slabels\n"
 ".type g10_im_slabels,%function\n"
@@ -453,7 +483,7 @@ __asm__(
 "  movk x9,#0x0348,lsl #16\n"
 "  movk x9,#0xa,lsl #32\n"
 "  ldr w10,[x9]\n"
-"  cmp w10,#23\n"
+IM_ASM_ROWS
 "  b.ne 2f\n"
 "  ldr x10,[x9,#0x18]\n"
 "  adrp x11,z63_derived_401f4000\n"

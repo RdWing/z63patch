@@ -106,7 +106,8 @@ LDAR_X = 0xC8DFFC00
 STATE_REGISTRY = {2: (0x840, 112), 4: (0x8B0, 8), 6: (0x9A0, 8), 7: (0x8B8, 16), 8: (0x9A8, 8), 9: (0x8C8, 8), 10: (0x8D0, 64),
                   11: (0x920, 128)}
 CLONES = {(0x4111CD60, 0x4111D480): 'e1cda0f085445bd4d1a66b8f0ea6afe1ebe459103d7d6f0599a846e5e7a56142',
-          (0x4111D618, 0x4111DF4C): '380ad0ac564ad841d4aa1e7a7c0f88a328734a978d10669491023433180ced51'}
+          (0x4111D618, 0x4111DF4C): '380ad0ac564ad841d4aa1e7a7c0f88a328734a978d10669491023433180ced51',
+          (0x4113524C, 0x411359CC): '1c784644087de643404c0554b61944525c5aa8a076f9d8d6926ebbf4cae71c6b'}
 TEXT_CALLS = {0x404066C8: 'TEXT_STORE(text, slot, style)', 0x4040A1AC: 'TEXT_BIND(widget, slot)'}
 # The two pinned deny words (stock B word -> its target), held here independently of the
 # builder; the deny routine's status and code.
@@ -793,7 +794,7 @@ def verify(stock, candidate, stage, *, recipe_data=None, pinned=True, extra=()):
                 want = sum(1 << gid for gid, _, _ in contributors[site.name])
                 need(gm == want, f'{where}: contributor mask {gm:#x}, not {want:#x}')
                 need(kind == KIND[site.kind] and cls == site.cls and wclass == WC[site.wrapper] and old == site_old and not tx
-                     and flags == (1 if site.needs_q else 0) and rank == site.rank, f'{where}: site {site.name} fields')
+                     and flags == (1 if site.needs_q else 0) and rank == site.rank_of(address), f'{where}: site {site.name} fields')
                 adapter = core_sym.get(site.adapter)
                 need(adapter is not None and LO <= adapter < LO + n, f'{where}: adapter {site.adapter} not in the core')
                 op = 0x94000000 if site.link else 0x14000000

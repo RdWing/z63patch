@@ -17,16 +17,20 @@
  * group's fixed range, so its bytes do not depend on the composition. The arithmetic is that of
  * native/desqueeze_view.c (old layout, desqueeze-view units) without the corner marks
  * (deferred). Composition with G10 (open gate), all without calling
- * G10 code and without core cost except the shared preview site:
+ * G10 code and without core cost except the shared sites:
  *  - window: with open gate on (G10 +0) the movie window becomes the 3:2 rows 0..682 before the
- *    ratio (old z63_og_view_window, (0,170)-(1024,510) at 2.00x; R-PLAY-2);
+ *    ratio (old z63_og_view_window, (0,170)-(1024,510) at 2.00x; R-PLAY-2); the window and mask
+ *    words are the shared sites lv_window and lv_mask, G7's hooks first (z63h_lv_window_g7,
+ *    z63h_lv_mask_g7: the bodies of G7's own former records on those words);
  *  - playback fit: an open-gate clip latched by G10 (+0x38) is fitted as 3:2 (old og fit; R-PLAY-1);
  *  - navigator: the 16:9 inset becomes the 3:2 one in place before the squeeze (R-AF-3);
  *  - paused preview: the shared site pb_preview, G10's hook first (R-PLAY-1);
  *  - the two open-gate references that only an emulator or the camera can decide are compile-time
  *    switches named in z63patch/gate_groups/desqueeze.py (G7_OG_AF_REFERENCE, G7_OG_LIT_BASIS).
  *
- * Every record replaces a BL with a BL to an adapter here (no non-branch word). Each adapter
+ * Every record replaces a BL with a BL to an adapter here (no non-branch word); the view hooks
+ * are called by the core's site adapters, which make the acquire load of P and call the stock
+ * leaf or memcmp once whatever the phase. Each adapter
  * makes the acquire load of P first and, in PASS (no page, phase not LIVE/DRAINING, G7 broken or
  * not selected, ACT refused, publication busy through the bounded wait), calls the stock callee
  * with x0-x7 unchanged, returns its x0, and stores nothing outside its frame.
@@ -47,7 +51,7 @@
  * follows the live-view mode only (it has no card input), so a card pull, a full card or N-RAW on a
  * FAT32 card changes nothing in running movie live view. Earlier this was the
  * word 0xA048BB160, which is movie-RECORDING readiness: it dropped to 0 on a card pull in running
- * movie live view and turned the desqueeze off (analysis z63-movie-word-20261112).
+ * movie live view and turned the desqueeze off (observed in the emulator).
  *
  * Photo live view: the window rule acts only in a movie view decision, so in photo LV the
  * recorded native and shown rows are equal and every map refuses (it needs shown rows strictly
@@ -68,6 +72,8 @@
 #include "../settings_record.c"
 #include "../../nv_quality.c"
 #include "../sites/pb_preview.h"
+#include "../sites/lv_window.h"
+#include "../sites/lv_mask.h"
 #include "open_gate.h"                       /* G10's wanted-kind rule (og_rule_chosen, og_rule_slots): shared, not copied */
 typedef uint8_t u8;typedef uint16_t u16;typedef uint32_t u32;typedef uint64_t u64;typedef int16_t s16;typedef int32_t s32;
 
@@ -84,8 +90,6 @@ typedef uint8_t u8;typedef uint16_t u16;typedef uint32_t u32;typedef uint64_t u6
 #define ST32(p,o) (*(volatile u32 *)(uintptr_t)((p)+Z63_STATE_G7+(o)))
 
 typedef u64 (*g7_fn)(u64,u64,u64,u64,u64,u64,u64,u64);
-u64 stock_window(u64,u64,u64,u64,u64,u64,u64,u64);    /* 0x411894D8 LV window leaf */
-u64 stock_memcmp(u64,u64,u64,u64,u64,u64,u64,u64);    /* 0x4163B3C0 */
 u64 stock_af_rect(u64,u64,u64,u64,u64,u64,u64,u64);   /* 0x40394E88 AF frame builder */
 u64 stock_touch(u64,u64,u64,u64,u64,u64,u64,u64);     /* 0x4045C1FC touch consumer */
 u64 stock_gui_refresh(void);                          /* 0x403A4BF0 GUI LV refresh (no arguments) */
@@ -201,7 +205,7 @@ static u32 g7_setting(u64 e){
 }
 static u32 g7_wanted(u32 movie,u64 e){return movie?g7_setting(e):0;}
 
-/* ---- window (records 0x40F1BAD4, 0x40F1E160) ---- */
+/* ---- window (shared site lv_window: 0x40F1BAD4, 0x40F1E160; G7 first) ---- */
 struct g7_rect{u16 x0,y0,x1,y1;};
 /* Z8 rounding: nearest even height with ties to even, centred on an even origin. */
 static void g7_window_rule(volatile struct g7_rect *w,u32 output,u32 window_class,u32 setting){
@@ -214,10 +218,13 @@ static void g7_window_rule(volatile struct g7_rect *w,u32 output,u32 window_clas
     u16 y0=(u16)(w->y0+2u*((h-next)/4u));
     w->y0=y0;w->y1=(u16)(y0+next);
 }
-u64 g7_view_window(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
-    u64 p;u32 ph=g7_live(&p);
-    u64 r=stock_window(a0,a1,a2,a3,a4,a5,a6,a7);
-    if(!ph||!(u32)r||!a3||!z63g_act_enter(p,G7))return r;
+/* The core adapter has called the stock leaf once (x0..x7 as the caller set them) and calls this
+ * hook only in LIVE or DRAINING with the phase unchanged across the call: a0 = output, a1 = window
+ * class, a3 = rect, r = the leaf's x0. */
+void z63h_lv_window_g7(u64 p,u32 ph,u32 a0,u32 a1,void *rect,u64 r){
+    u64 a3=(u64)(uintptr_t)rect;
+    (void)ph;
+    if(!(u32)r||!a3||!z63g_act_enter(p,G7))return;
     u64 e=z63g_effective(p);
     if(e) {
         volatile struct g7_rect *w=(volatile struct g7_rect *)(uintptr_t)a3;
@@ -255,24 +262,23 @@ u64 g7_view_window(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
         }
     }
     z63g_act_leave(p,G7);
-    return r;
 }
 
-/* ---- mask (records 0x40F1B7F0, 0x40F1B880: bl memcmp) ----
- * g7_mask_cmp: the acquire load of P first (x16), then z63_g7_mask_c with x3 = x22; returns the
- * stock memcmp's x0 and puts the mask into x22 (unchanged in PASS). w22 holds the change mask
+/* ---- mask (shared site lv_mask: the memcmp calls 0x40F1B7F0, 0x40F1B880; G7 first) ----
+ * The core adapter makes the acquire load of P first, calls the stock memcmp once and passes the
+ * change mask (w22 at the call) to this hook in LIVE or DRAINING with the phase unchanged across
+ * the call; the mask returned goes back into x22 (unchanged when equal). w22 holds the change mask
  * from 0x40F1B75C until 0x40F1B9EC (mov w25,w22), read nowhere else (static check in the tests),
  * so this equals the old record at 0x40F1B9EC. */
-struct g7_pair{u64 r,mask;};
-struct g7_pair z63_g7_mask_c(u64 a0,u64 a1,u64 a2,u64 x22){
-    u64 p;u32 ph=g7_live(&p);
-    struct g7_pair out={stock_memcmp(a0,a1,a2,0,0,0,0,0),x22};
-    if(!ph||!z63g_act_enter(p,G7))return out;
+u32 z63h_lv_mask_g7(u64 p,u32 ph,u32 x22){
+    (void)ph;
+    if(!z63g_act_enter(p,G7))return x22;
+    u32 mask=x22;
     u64 e=z63g_effective(p);
     if(e) {
         u32 menu=g7_menu_pass(p);
         if(menu)e=z63g_acq32(G7_STORED);
-        u32 mask=(u32)x22,wanted=g7_wanted(g7_view(p,1),e)|(g7_og_pass(p,menu)?8u:0u),recorded=ST32(p,8);
+        u32 wanted=g7_wanted(g7_view(p,1),e)|(g7_og_pass(p,menu)?8u:0u),recorded=ST32(p,8);
         if(recorded!=wanted+1) {
             ST32(p,8)=wanted+1;
             /* Movie-view arming (design 3.5): "never recorded" counts as stock, so the first pass
@@ -280,30 +286,10 @@ struct g7_pair z63_g7_mask_c(u64 a0,u64 a1,u64 a2,u64 x22){
              * 0 and a photo arming is unchanged. */
             if(recorded||wanted)mask|=5u;
         }
-        if(mask!=(u32)x22)out.mask=mask;
     }
     z63g_act_leave(p,G7);
-    return out;
+    return mask;
 }
-__asm__(
-".text\n"
-".p2align 2\n"
-".global g7_mask_cmp\n"
-".type g7_mask_cmp,%function\n"
-"g7_mask_cmp:\n"
-"  stp x29,x30,[sp,#-16]!\n"
-"  mov x29,sp\n"
-"  movz x16,#0xae20\n"
-"  movk x16,#0x028c,lsl #16\n"
-"  movk x16,#0xa,lsl #32\n"
-"  ldar x16,[x16]\n"
-"  mov x3,x22\n"
-"  bl z63_g7_mask_c\n"
-"  mov x22,x1\n"
-"  ldp x29,x30,[sp],#16\n"
-"  ret\n"
-".size g7_mask_cmp,.-g7_mask_cmp\n"
-);
 
 /* ---- maps from the recorded rows ---- */
 struct g7_map{u32 y0n,hn,y0s,hs;};

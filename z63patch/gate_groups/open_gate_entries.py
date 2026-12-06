@@ -22,17 +22,19 @@ Stock facts (C2.01 MAIN, read with capstone; guarded by tests/test_arm_time_s7_o
    0x403C0FFC mark, whose second loop at 0x403C1080 is unbounded: the id must be a row).
  - The mode table is built in code only, at the list 0x4058F72C, the selection 0x405938CC and the
    summary 0x40596430; no data word points to it.
- - The six rows ENT needs are already on the page: 0x3192/0x3193/0x3194 (rows 70-72, records
-   (6, rate 6/7/8, size 6)) and 0x3199/0x319A/0x319B (rows 82-84, (6, 6/7/8, 4)). Their records
-   equal those of the visible 6K and 4K 30/25/24p rows 0x3203-0x3205 (75-77) and 0x3208-0x320A
-   (87-89), their event tables are equal in content (selection 0x4059377C), and they sit directly
-   above those rows (the old layout's insert positions). The page initializer 0x4058F68C hides
-   them at the end of every pass with six explicit bl 0x403C2F78(ctx, index, 1).
+ - The ten rows ENT needs are already on the page: 0x3190..0x3194 (rows 68-72, records
+   (6, rate 4/5/6/7/8, size 6)) and 0x3197..0x319B (rows 80-84, (6, 4..8, 4)). Their records
+   equal those of the visible 6K and 4K 59.94/50/30/25/24p rows 0x3201-0x3205 (73-77) and
+   0x3206-0x320A (85-89), their event tables are equal in content (selection 0x4059377C), and they
+   sit directly above those rows (the old layout's insert positions for 30/25/24p). The page
+   initializer 0x4058F68C hides them at the end of every pass with ten explicit
+   bl 0x403C2F78(ctx, index, 1).
 
 So the design's 2.9 design (private 133-record table, page record swap, Data records, count
 values) is not needed: no table, count or pointer changes, nothing derived, nothing sanitised.
-Ten BL->BL Code records, one all-or-none set 'ent' (needs_q). Install order (rank ascending):
-selection, cursor, mark, then the six show sites; restore in reverse. So whenever an [FX 3:2] row
+Fourteen BL->BL Code records, one all-or-none set 'ent' (needs_q). Install order (rank ascending):
+selection, cursor, mark, icons, then the six 30/25/24p show sites and the four 60p / 50p show sites;
+restore in reverse. So whenever an [FX 3:2] row
 can be visible, its selection save and the current-row mapping are installed; with a partial set
 the rows stay hidden (stock) and the installed adapters only map ids of hidden rows.
 
@@ -69,7 +71,7 @@ Row icons (part ICONS; guarded by the same test module):
 
 Row label (switch ROW_LABEL below: the value the default build GROUP uses; the other value is
 the variant open_gate_<label> with stage s7-opengate-<label>, open_gate.py; both adapters are in
-every build and the switch names the one the six show records call):
+every build and the switch names the one the ten show records call):
  - 'slot' (default; option 2): g10_ent_show stores the [FX 3:2] text in slot 286-291 in stock's
    format ("[FX] 6048x3402;  30p" style, English table ids 0x8BE..0x8C7) with the open-gate frame,
    sets the image child to the twin's icon, releases the row widget's static string with the
@@ -97,11 +99,18 @@ MARK_SITE = 0x4058F834          # initializer: mark(ctx, matched id, 1)
 # (call site, [FX 3:2] row id, row index, visible twin id) - the forced hides in 0x4058F68C.
 SHOW_SITES = ((0x4058F930, 0x3192, 70, 0x3203), (0x4058F94C, 0x3193, 71, 0x3204), (0x4058F968, 0x3194, 72, 0x3205),
               (0x4058F9F4, 0x3199, 82, 0x3208), (0x4058FA10, 0x319A, 83, 0x3209), (0x4058FA2C, 0x319B, 84, 0x320A))
+# The 60p and 50p rows, hidden by the same initializer pass (call site, row id, row index, visible
+# twin id, rate enum). Their records equal their twins' (N-RAW, rate 4 / 5, size 6 / 4) and they sit
+# above them. Their show records follow the six above in set 'ent'; their labels use slots 246..249.
+SHOW_SITES_RATES = ((0x4058F8F8, 0x3190, 68, 0x3201, 4), (0x4058F914, 0x3191, 69, 0x3202, 5),
+                    (0x4058F9BC, 0x3197, 80, 0x3206, 4), (0x4058F9D8, 0x3198, 81, 0x3207, 5))
+TEXT_SLOTS_RATES = (246, 247, 248, 249)
 PAGE_RECORD, ROWS, EVENTS, COUNT, TABLE = 0xA028CB270, 0x43CB628C, 0x43CB7860, 127, 0x42BD02DC
 ASSET = (0x401F1000, 0x401F1100)
 LABELS = ('[FX 3:2] 6048x4032;  30p', '[FX 3:2] 6048x4032;  25p', '[FX 3:2] 6048x4032;  24p',
           '[FX 3:2] 4032x2688;  30p', '[FX 3:2] 4032x2688;  25p', '[FX 3:2] 4032x2688;  24p')
-TEXT_SLOTS = (286, 287, 288, 289, 290, 291)
+LABEL_SLOTS = (286, 287, 288, 289, 290, 291)           # the six LABELS
+TEXT_SLOTS = TEXT_SLOTS_RATES + LABEL_SLOTS
 # Row icons: the six hidden rows' stock row+0x14 (never shown) and the visible twins' row+0x14.
 FOREIGN_ICONS = (0x1641, 0x1640, 0x163F, 0x162F, 0x162D, 0x162B)
 TWIN_ICONS = (0x1824, 0x1826, 0x1828, 0x183A, 0x183C, 0x183E)
@@ -162,6 +171,11 @@ def _records(label):
                 f'child 0x4DC0 = {MARK_IDS[k]:#x} (G3 LIVE) or {TWIN_ICONS[k]:#x}, row widget = string {FX_LABEL:#x} "FX"')
         add(at, ROW_STATE, sym, 'A', 'C',
             f'frame-size page forced hide of row {rid:#x} (index {idx}): bl 0x403C2F78 -> bl {sym} (LIVE N-RAW: {what}, state 0)')
+    for k, (at, rid, idx, twin, rate) in enumerate(SHOW_SITES_RATES):
+        what = (f'child 0x4DC0 = twin {twin:#x}\'s icon, row widget = text slot {TEXT_SLOTS_RATES[k]}' if label == 'slot' else
+                f'child 0x4DC0 = twin {twin:#x}\'s icon, row widget = string {FX_LABEL:#x} "FX"')
+        add(at, ROW_STATE, sym, 'A', 'C',
+            f'frame-size page forced hide of row {rid:#x} (index {idx}): bl 0x403C2F78 -> bl {sym} (LIVE N-RAW: {what}, state 0)')
     return tuple(out)
 
 
@@ -178,4 +192,5 @@ if ROW_LABEL not in VARIANTS_ROW_LABEL:
 VARIANT_LABEL = [x for x in VARIANTS_ROW_LABEL if x != ROW_LABEL][0]
 RECORDS, DERIVED = _records(ROW_LABEL), _derived(ROW_LABEL)
 VARIANT_RECORDS, VARIANT_DERIVED = _records(VARIANT_LABEL), _derived(VARIANT_LABEL)
-ASSETS = (Asset(ASSET[0], ASSET[1], 'ENT: the six [FX 3:2] row labels'),)
+ASSETS = (Asset(ASSET[0], ASSET[1], 'ENT: the six 30/25/24p [FX 3:2] row labels'),)
+

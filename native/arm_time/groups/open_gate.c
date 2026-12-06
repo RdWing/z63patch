@@ -132,7 +132,7 @@ static inline __attribute__((always_inline)) void og_pick_marks(u64 p) {
     if(og_st(p)[OG_SEEN])og_put8(p,OG_SEEN,0);
 }
 /* Old-layout predicate (native/open_gate.c og_size) on a record: open gate chosen (og_chosen),
- * file type N-RAW (6), native N-RAW size 6 or 4 and rate 6..8 (30/25/24p); og_size_word adds
+ * file type N-RAW (6), native N-RAW size 6 or 4 and rate 4..8 (59.94/50/30/25/24p); og_size_word adds
  * movie view (0xA048BB160 == 1). The wanted-kind rule without the movie-view term is shared by
  * og_size_word (movie view) and the photo-view pre-set z63p_g10 (settled photo view). */
 static u32 og_want_rule(u64 p,u32 word) {
@@ -436,6 +436,9 @@ u32 z63n_g10(u64 page) {
 }
 
 /* ---- parts ---- */
+#ifdef Z63_OG_HEVC
+#include "open_gate_hevc.h"
+#endif
 #include "open_gate_geom.c"
 #if __has_include("open_gate_entries.c")
 #include "open_gate_entries.c"
@@ -451,6 +454,10 @@ u32 z63n_g10(u64 page) {
 #endif
 #if __has_include("open_gate_play.c")
 #include "open_gate_play.c"
+#endif
+#ifdef Z63_OG_HEVC
+#include "open_gate_hevc.c"
+#include "open_gate_view.c"           /* the 3:2 view while recording (shared sites lv_window, lv_mask) */
 #endif
 
 /* ---- re-plan (an open-gate choice applies when the menu closes in movie view) ----
@@ -468,7 +475,7 @@ u32 z63n_g10(u64 page) {
  * TX of any class counted (no aliased AF call deciding, no save in progress); then the step holds
  * ACT[G10 & 3] itself (og_replan_step) so a break callback cannot interleave. Under the guard:
  * want = og_stored_kind() (stored bit 20 valid only in a v2/v3 record with a good CRC; file type 6,
- * size slot 6 or 4, rate slot 6..8, movie word 1); og_sync to want (bounded CAS from the latch rows
+ * size slot 6 or 4, rate slot 4..8, movie word 1); og_sync to want (bounded CAS from the latch rows
  * to the wanted rows); a word left neither known value (FOREIGN) puts the tables back to stock and
  * want to 0; then the latch to want and the plan mode on (this is movie view: the guard's movie
  * word; the plan post-fix that follows confirms or lowers it). In every other case nothing is read
@@ -637,3 +644,20 @@ u32 z63p_g10(u64 page,u32 word) {
     if(!want&&og_st(page)[OG_SYNC_STATE])og_sync(page,0);   /* lowered: tables with it (the post-fix never lowers them) */
     return 1u;
 }
+
+/* ---- af_view_kind (part 10c, declared in open_gate_af.c): the kind the view pass decides on ----
+ * og_plan_kind(p), except at a menu-close view pass in a composition without group 7 in phase:
+ * then the kind g10_replan latches next (og_rule_replan_kind on the STORED word, pure). See the
+ * comment above its declaration. Placed last so the entry points the core calls keep their place.
+ * Built only with Z63_OG_VIEW_PASS (the stages without group 7). */
+#ifdef Z63_OG_VIEW_PASS
+#define AF_PASS_CLASSES 0x1fe0u            /* bits 5..12: photo live view, the movie path, still capture */
+__attribute__((noinline,section(".text.og_late"))) u32 af_view_kind(u64 p) {
+    u32 k=og_plan_kind(p);
+    if(!p||z63g_phase(p,7u)||z63g_phase(p,G10)!=Z63_LIVE||z63g_phase(p,2u)!=Z63_LIVE)return k;
+    if(z63g_ld32(OG_MOVIE_WORD)!=1u||z63g_ld32(OG_MOVIE_WORK)||z63g_ld32(OG_MOVIE_OUT))return k;
+    u32 c=z63g_ld32(OG_PIPE_CLASS);
+    if(z63g_ld32(OG_PIPE_STATE)==2u&&c<32u&&((AF_PASS_CLASSES>>c)&1u))return k;
+    return og_rule_replan_kind(og_st(p),z63g_acq32(OG_STORED_WORD));
+}
+#endif

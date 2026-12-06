@@ -33,6 +33,7 @@
 
 - Every feature in the table below works in an emulator of the Z6III that runs the camera's own firmware.
 - Nothing has been installed on a real camera yet. The first install hasn't happened.
+- The sensor setting behind the [black level flicker fix](docs/features/black-level.md) was measured on my own Z6III as a temporary setting that the camera forgets at power off. Nothing was flashed for that test.
 - If an installed firmware fails to start, there is no known way to recover the camera without Nikon service.
 
 ## What this is
@@ -47,13 +48,15 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 
 | | Feature | What you get | Status in the emulator |
 | :---: | --- | --- | --- |
-| 🟢 | **[Open gate RAW](docs/features/open-gate.md)** | Full-sensor 3:2 N-RAW at 6048×4032 (6K) and 4032×2688 (4K), each at 30p, 25p and 24p, chosen as a frame size in the menu or the i-menu, with a 3:2 view and AF area | Selection, live view and AF work; a short 3:2 test clip has the correct size information |
+| 🟢 | **[Open gate RAW](docs/features/open-gate.md)** | Full-sensor 3:2 N-RAW at 6048×4032 (6K) and 4032×2688 (4K), each at 60p, 50p, 30p, 25p and 24p, chosen as a frame size in the menu or the i-menu, with a 3:2 view and AF area | Selection, live view and AF work; short 3:2 test clips have the correct size and rate information. Whether the sensor can read the full height at 60p and 50p can only be shown on a camera |
 | 🟡 | **[ProRes 422 grades](docs/features/prores-grades.md)** | HQ, Standard, LT and Proxy instead of HQ only | Menus and indicators work; the emulator can't record ProRes, so this needs a real camera |
 | 🟢 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 60%, 45%, 30% and 20% of the stock bitrate | Test recordings set Nikon's encoder to the chosen bitrate (checked at 100% and 60%) |
 | 🟢 | **[N-RAW quality tiers](docs/features/nraw-quality.md)** | High (3.0 bits per pixel), Fine (2.0), Normal (1.5) and Basic (1.0). Fine and Basic are new. In 6K open gate, High uses 2.5 | Test recordings at all four tiers |
 | 🟢 | **[Anamorphic desqueeze](docs/features/desqueeze.md)** | 1.25× to 2.00× live-view desqueeze, also combined with open gate | Works on the rear screen; viewfinder needs testing on a camera |
 | 🟢 | **[Log curves and colour spaces](docs/features/log.md)** | Two more Log types, each a log curve together with its own colour space: S-Log3 with S-Gamut3.Cine, and Log3G10 with REDWideGamutRGB, next to the stock N-Log with BT.2020. Choosing a Log type changes both the curve and the colour space of the recording. View assist for each | Test recordings in all three Log types decode with the right metadata. Colour and view assist should still be checked on a real camera |
-| 🔧 | **[RAW pre-capture](docs/features/precapture.md)** | C15 and C30 pre-release bursts saved as RAW, RAW+JPEG or JPEG (stock saves JPEG only) | In progress. Worked in the emulator in an earlier build; not yet in the current build |
+| 🟢 | **[RAW pre-capture](docs/features/precapture.md)** | C15 and C30 pre-release bursts saved as RAW, RAW+JPEG or JPEG (stock saves JPEG only), following the ordinary Image quality setting | C15 and C30 bursts write one RAW file per frame, each with its previews, next to the JPEG when both are chosen |
+| 🟢 | **[High ISO NR in N-Log](docs/features/nlog-nr.md)** | The High ISO NR setting works in N-Log for H.265 and ProRes 422 HQ (stock greys it out), with the noise reduction tables Nikon made for N-Log in the ZR's firmware 2.00 | The menu row is available, the chosen level reaches the noise reduction, and the tables in use match the ZR's. How it looks can only be judged on a camera |
+| 🟡 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00 | The build sends the setting each time the camera sets up the sensor's readout for live view. The emulator has no image sensor, so the effect comes from a temporary test on a real camera |
 
 🟢 works in the emulator · 🟡 partly working · 🔧 in progress, not in the current build
 
@@ -61,7 +64,7 @@ Click a feature for how it works and what's still unknown.
 
 **Not in the current build:**
 
-- **Open gate for H.265 and ProRes, and at 50p/60p** isn't built yet. Sensor timing and data rate for 50p/60p look sufficient on paper.
+- **Open gate for H.265 and ProRes** isn't in the build. An H.265 3:2 recording at 3840×2560 exists as an experiment in the emulator only.
 - **Pixel shift** merging exists as desktop tools only.
 
 ### Under investigation
@@ -77,7 +80,6 @@ These are in no particular order. Items marked *feasibility* first need research
 - The ZR's R3D NE interface on the Z6III
 - Optimized N-Log curve (+1 to 2 EV)
 - Sensor gain adjustment like the ZR's R3D NE mode (+1 EV)
-- Fix black level flickering
 - Non-HQ ProRes RAW for lower bitrates (*feasibility*)
 - Lens distortion metadata in ProRes RAW (*feasibility*)
 - Dual-card video recording (*feasibility*)
@@ -153,7 +155,7 @@ All screenshots come from the emulator. The colour bars are its stand-in for the
     <td width="50%"><img src="docs/images/log-type-menu.png" alt="Video recording menu with the Log type row set to S-Log3, next to the H.265 quality and Desqueeze rows"><br><sub><b>Where it is</b>: the Log type row in the video recording menu</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/open-gate-imenu-strip.png" alt="i-menu frame size strip with the title [FX 3:2] 6048x4032; 30p"><br><sub><b>Open gate in the i-menu</b>: the six 3:2 options follow the regular frame sizes on the strip, and the title line reads [FX 3:2].</sub></td>
+    <td colspan="2"><img src="docs/images/open-gate-imenu-strip.png" alt="i-menu frame size strip with the title [FX 3:2] 6048x4032; 30p"><br><sub><b>Open gate in the i-menu</b>: the 3:2 options follow the regular frame sizes on the strip, and the title line reads [FX 3:2].</sub></td>
   </tr>
 </table>
 

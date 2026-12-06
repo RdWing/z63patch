@@ -16,7 +16,7 @@ points in open gate. Adapters in native/arm_time/groups/open_gate_af.c (included
 Rules: lit AF points use the camera's photo layout; no install-time risk at
 half-press, touch or magnify sites: every record here replaces a B or BL word, so installing it is
 one atomic word swap, and every adapter is the identity unless open gate is on, i.e. og_size(p)
-is non-zero (movie view, published bit 20, N-RAW 6K/4K, 30/25/24p) and G10 is LIVE/DRAINING; in
+is non-zero (movie view, published bit 20, N-RAW 6K/4K, 59.94/50/30/25/24p) and G10 is LIVE/DRAINING; in
 photo live view og_size(p) is 0), F3 (no clone).
 
 Every decision is the old layout's (native/open_gate.c Z63_OPEN_GATE_AF / _AF_AREA / _ZOOM /

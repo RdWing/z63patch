@@ -45,17 +45,19 @@ INFRASTRUCTURE, MARKER = 0, 1
 # Migration-plan numbering: ids 2-10.
 PLAN_IDS = {2: 'shared settings and menu', 3: 'indicators', 4: 'ProRes', 5: 'H.265', 6: 'N-RAW',
             7: 'desqueeze', 8: 'log recording', 9: 'view assist and playback', 10: 'open gate',
-            11: 'RAW pre-capture'}
+            11: 'RAW pre-capture', 12: 'N-Log High ISO NR', 13: 'black level flicker fix'}
 # Reserved per group, so that groups written in parallel never collide (core-owned; a
 # group author never edits these tables). A group's slot lies inside its reserved range and its
-# feature state inside its reserved bytes. Ids 12-15 are for test-only groups (TEST_SLOT, any
+# feature state inside its reserved bytes. Ids 14-15 are for test-only groups (TEST_SLOT, any
 # free state bytes). Id 11 (RAW pre-capture) takes its code slot from the top of the open-gate
 # reservation (G10's code ends near 0x401E6790) and its state from the top of the core reserve.
 # Changing a reservation is a core change, never part of a group.
 PLAN_SLOTS = {MARKER: (0x401B6000, 0x401B7000), 2: (0x401B7000, 0x401BC000), 3: (0x401BC000, 0x401BF000),
-              4: (0x401BF000, 0x401C5000), 5: (0x401C5000, 0x401C7000), 6: (0x401C7000, 0x401CB000),
+              4: (0x401BF000, 0x401C1000), 5: (0x401C5000, 0x401C7000), 6: (0x401C7000, 0x401CB000),
               7: (0x401CB000, 0x401D0000), 8: (0x401D0000, 0x401D8000), 9: (0x401D8000, 0x401DC000),
-              10: (0x401DC000, 0x401EC000), 11: (0x401EC000, 0x401EE000)}
+              10: (0x401DC000, 0x401EC000), 11: (0x401EC000, 0x401EE000),
+              12: (0x401C2000, 0x401C4000),   # G12 code from the unused top of G4's former reservation
+              13: (0x401C1000, 0x401C2000)}   # G13 code from the last unused page of G4's reservation (G4's slot ends at 0x401C1000)
 # Feature-state registry: fixed offsets inside the 368 bytes at +0x840.
 # G2 holds its save block (save_api.h, Z63_STATE_G2 + 0x30..0x44) and its menu state; the
 # video-menu rows stay inside 0x000..0x840 (48 rows). G3 and G5 hold none; G6 and G8 hold
@@ -70,15 +72,41 @@ STATE_RESERVE = (0x910, 0x920)
 # G8's range holds its log tables (0x401B4000) and, from 0x401B5500, the four Log live-view PNGs that
 # G3's extension table rows 0x7015..0x7018 point at (GATE_LOG_ICONS). G9's is
 # the last 4 KiB of its reserved code slot (its curve tables decode as branches in a code slot).
-PLAN_ASSETS = {2: ((0x401A6000, 0x401AA000), (0x401B0000, 0x401B4000)), 3: ((0x401AC000, 0x401B0000),),
+PLAN_ASSETS = {2: ((0x401A6000, 0x401AA000),), 3: ((0x401AC000, 0x401B0000),),
                8: ((0x401B4000, 0x401B6000),), 9: ((0x401DB000, 0x401DC000),),
-               10: ((0x401F0000, 0x401F6000),)}   # 0x401AA000..0x401AC000 reserve
+               10: ((0x401F0000, 0x401F6000),),
+               12: ((0x401C4000, 0x401C5000), (0x401AB000, 0x401AC000), (0x401B0000, 0x401B4000))}
+# G12: asset above its slot; upper half of the former reserve; G2's unused second range
 GATE_LOG_ICONS = 0x401B5500                         # G8 derived asset: S-Log3 and Log3G10 fill/outline PNGs
 # Text-slot registry (the stock TEXT_STORE pool has 300 slots, 0..299). A scan of the resolved
 # slot constants of the 451 resolved TEXT_STORE 0x404066C8 callers found 189 as the highest and
 # none at 240 or above (585 callers unresolved, so stock use above 239 is not established).
-# Ranges inclusive. G2 draws the quality, desqueeze, log and reset rows for G4, G5, G7 and G8.
-TEXT_SLOTS = {MARKER: (285, 285), 2: (252, 284), 10: (286, 291), 8: (292, 295)}   # 240..251, 296..299 reserve
+# Ranges inclusive, one or more per group. G2 draws the quality, desqueeze, log and reset rows for
+# G4, G5, G7 and G8. G10 has the six 30/25/24p [FX 3:2] labels at 286..291 and the four 60p / 50p
+# labels at 246..249.
+TEXT_SLOTS = {MARKER: ((285, 285),), 2: ((252, 284),), 10: ((246, 249), (286, 291)), 8: ((292, 295),)}
+# reserve: 240..245 (the H.265 3:2 stages only, below), 250..251, 296..299
+# The experimental H.265 3:2 stage (OG_HEVC_STAGE, not in s7-all, in no package) only: G10's three
+# H.265 [3:2] row labels and its three short labels (summary and i-menu tile), from the reserve.
+# Allowed only for a group built with OG_HEVC_DEFINE.
+TEXT_SLOTS_OG_HEVC = {10: ((240, 245),)}
+OG_HEVC_STAGE = 's7-oghevc'
+OG_HEVC_DEFINE = '-DZ63_OG_HEVC'
+# Its 10-bit form (a separate stage; the 8-bit stage does not change): also H.265 10-bit 3840 x 2560
+# from the hidden 10-bit rows 0x311A..0x311C, built with both defines.
+OG_HEVC10_STAGE = 's7-oghevc10'
+OG_HEVC10_DEFINE = '-DZ63_OG_HEVC10'
+
+
+def og_hevc_variant(group, ten=False, **changes):
+    """The group as built for the H.265 3:2 stage: same id, slot and source, name `<name>_oghevc`
+    (`<name>_oghevc10` with the 10-bit part), plus the define(s) (and `changes`, plain field values)."""
+    import dataclasses
+    return dataclasses.replace(group, name=f'{group.name}_oghevc{"10" if ten else ""}',
+                               title=f'{group.title} (H.265 {"8/10-bit " if ten else ""}3:2 stage)',
+                               defines=tuple(group.defines) + (OG_HEVC_DEFINE,) + ((OG_HEVC10_DEFINE,) if ten else ()),
+                               **changes)
+
 # Ranks inside the video-menu set (set id 1). Rank 1 is P (core), 4 the video_refresh site; the
 # others belong to G2 (events 2, count 3, entry 5, sub-page 6). 7 and above: core.
 VIDEO_MENU_RANKS = {1: 0, 2: 2, 3: 2, 4: 'site video_refresh', 5: 2, 6: 2}
@@ -86,7 +114,8 @@ VIDEO_MENU_ROWS_MAX = 48              # 45 stock rows plus 3, all inside page 0x
 # Approved clone ranges (the two log producers only), with
 # the SHA-256 of the stock bytes. Any other range is refused.
 CLONE_APPROVED = {(0x4111CD60, 0x4111D480): 'e1cda0f085445bd4d1a66b8f0ea6afe1ebe459103d7d6f0599a846e5e7a56142',
-                  (0x4111D618, 0x4111DF4C): '380ad0ac564ad841d4aa1e7a7c0f88a328734a978d10669491023433180ced51'}
+                  (0x4111D618, 0x4111DF4C): '380ad0ac564ad841d4aa1e7a7c0f88a328734a978d10669491023433180ced51',
+                  (0x4113524C, 0x411359CC): '1c784644087de643404c0554b61944525c5aa8a076f9d8d6926ebbf4cae71c6b'}   # TDNR interpolator (G12)
 WRAPPER_CLASSES = {'A': 1, 'C': 2, 'F': 3, 'S': 4, 'X': 5}
 VIDEO_MENU_SET = 'video_menu'
 # The patch never programs or erases flash and never touches anything outside MAIN. Stock
@@ -347,16 +376,16 @@ SAVE_TERM = Term(address=SAVE_BUSY, width=1, mask=0xFF, value=0, equal=True,
 # any other class fails closed (arming waits for settled photo live view). Add a class only with
 # its observation. The movie-recording readiness word 0xA048BB160 is NOT a term: it is 0 in idle
 # movie view with no card, a full or failed card, or N-RAW / ProRes RAW on a card that is not exFAT
-# (analysis z63-movie-word-20261112).
+# (observed in the emulator).
 QM_CLASSES = {7: 'H.265 (file type 2), idle movie view: 2/1/7; 3/1/7 with the main menu open, 0/1/0 on a sub-page '
                  'and in playback (emulator, two repetitions); 2/1/7 also with no card '
                  '(readiness 0)',
               0x0A: 'N-RAW (file type 6), idle movie view: 2/1/10 (emulator; '
                     'readiness 0 on the FAT32 card); 0x410538FC returns 0x0A for file '
                     'types 5 and 6 on the movie path (0x410539C4..D4)'}
-# The GUI terms (analysis z63-movie-word-20261112; static trace in SIGNALS-PROGRESS). The app
+# The GUI terms (static trace of the stock code). The app
 # controller object GUI_OBJECT: current app id at +0x6C8 (9 shooting screen, 0xD i-menu, 5 main
-# menu, 6 playback; [E] stock-menusig-c, one boot), the i-menu hold bit 2 at +0x680, the self
+# menu, 6 playback; [E] one emulator boot), the i-menu hold bit 2 at +0x680, the self
 # pointer at +0x660 (sanity: GUI_OBJECT once stock has initialised the object).
 #  IMENU_CLOSED: the i-menu is closed: app id != 0xD and hold bit 2 clear. Every arming view (photo
 #   and QM; cold, warm and stage 2: an open i-menu counts as a menu open, for G10 part IM's i-menu
@@ -532,7 +561,15 @@ class Site:
     each old word the BL to callee, checked against stock); otherwise the one ``address``/``old``.
     ``order``: (role, group id) pairs in call order, defined once here; the builder generates
     Z63_SITE_<NAME>_<ROLE>(X) with the composed contributors of each role in that order, and the
-    hook signatures are fixed in native/arm_time/sites/<name>.h. Works with any subset."""
+    hook signatures are fixed in native/arm_time/sites/<name>.h. Works with any subset.
+    ``ranks``: one rank per address (rising), for a site whose words keep an install order inside
+    its set (install ascending, restore descending; the set may span several sites); otherwise
+    every word has ``rank``. ``region``: (lo, hi) when the addresses are every stock BL call of
+    ``callee`` inside [lo, hi) only (a callee with callers elsewhere, such as memcmp); otherwise
+    they are every stock BL call of ``callee``. ``declare_unused``: the builder writes the site's
+    empty contributor macros into every composition's build header, also with no contributor
+    (the sites of the first layout; recorded headers carry those lines). A later site sets False,
+    so the recorded build header of a composition without it stays byte-identical."""
     name: str
     kind: str                           # 'data64' or 'code32'
     address: int
@@ -550,12 +587,21 @@ class Site:
     callee: int = 0
     link: bool = True                   # code32: the new word is a BL (False: B, for a tail-branch site)
     order: tuple = ()                   # ((role, group id), ...)
+    ranks: tuple = ()                   # one rank per address (rising), or () for `rank` on every word
+    region: tuple = ()                  # (lo, hi): the addresses are the callee's stock BL calls inside it only
+    declare_unused: bool = True         # empty macros in the build header without a contributor
 
     def words(self):
         """((address, old), ...) of every record of the site."""
         if self.addresses:
             return tuple((a, bl_word(a, self.callee)) for a in self.addresses)
         return ((self.address, self.old),)
+
+    def rank_of(self, address):
+        """The rank of the site's record at `address`."""
+        if self.ranks:
+            return self.ranks[self.addresses.index(address)]
+        return self.rank
 
     def roles(self):
         out = []
@@ -649,8 +695,8 @@ def _need(ok, why):
 
 
 DATA_RANGE = (0xA02808000, 0xA05000000)
-TEST_ASSETS = (0x401AA000, 0x401AC000)    # assets of test-only groups (the reserve between G2 and G3 assets)
-TEST_TEXT_SLOTS = (296, 299)
+TEST_ASSETS = (0x401AA000, 0x401AB000)    # assets of test-only groups (lower half of the former reserve; G12 has the upper)
+TEST_TEXT_SLOTS = ((296, 299),)
 _PCREL = ((0x9F000000, 0x10000000), (0x9F000000, 0x90000000), (0x3B000000, 0x18000000),   # adr, adrp, ldr literal
           (0x7C000000, 0x14000000), (0xFF000010, 0x54000000), (0x7E000000, 0x34000000), (0x7E000000, 0x36000000))
 
@@ -683,6 +729,14 @@ def check(groups, site_map):
         _need(not s.addresses or (s.kind == 'code32' and s.callee and s.link and len(set(s.addresses)) == len(s.addresses)),
               f'site {s.name}: several addresses need a code32 BL site of one callee')
         _need(s.set != VIDEO_MENU_SET or VIDEO_MENU_RANKS.get(s.rank) == f'site {s.name}', f'site {s.name}: video-menu rank {s.rank} is not reserved for it')
+        _need(not s.ranks or (s.addresses and len(s.ranks) == len(s.addresses) and s.set and s.set != VIDEO_MENU_SET
+                              and s.ranks[0] == s.rank and all(isinstance(k, int) and 1 <= k < 256 for k in s.ranks)
+                              and all(a < b for a, b in zip(s.ranks, s.ranks[1:]))),
+              f'site {s.name}: ranks need one rising rank per address, the first equal to rank, in a set')
+        _need(not s.region or (s.addresses and len(s.region) == 2 and s.region[0] < s.region[1]
+                               and all(s.region[0] <= a < s.region[1] for a in s.addresses)),
+              f'site {s.name}: region needs call sites inside it')
+        _need(isinstance(s.declare_unused, bool), f'site {s.name}: declare_unused')
         _need(len(set(s.order)) == len(s.order) and all(isinstance(r, str) and r.isidentifier() and 1 <= gid < GROUP_BITS for r, gid in s.order),
               f'site {s.name}: order')
         for at, old in s.words():
@@ -701,7 +755,7 @@ def check(groups, site_map):
         _need(lo % 0x1000 == 0 and hi % 0x1000 == 0 and POOL[0] <= lo < hi <= POOL[1], f'{g.name}: slot {lo:#x}..{hi:#x}')
         _need(g.test_only == (TEST_SLOT[0] <= lo < TEST_SLOT[1]), f'{g.name}: only test-only groups use the test slot')
         if g.test_only:
-            _need(hi <= TEST_SLOT[1] and g.id not in PLAN_SLOTS, f'{g.name}: a test-only group uses ids 12-15 and the test slot')
+            _need(hi <= TEST_SLOT[1] and g.id not in PLAN_SLOTS, f'{g.name}: a test-only group uses ids 14-15 and the test slot')
             asset_ranges = (TEST_ASSETS,)
             text_range = TEST_TEXT_SLOTS
         else:
@@ -765,7 +819,8 @@ def check(groups, site_map):
             rows.append(g.name)
         # Text slots.
         for slot in g.text_slots:
-            _need(text_range is not None and text_range[0] <= slot <= text_range[1], f'{g.name}: text slot {slot} is not reserved for group {g.id}')
+            extra = TEXT_SLOTS_OG_HEVC.get(g.id, ()) if OG_HEVC_DEFINE in g.defines and not g.test_only else ()
+            _need(any(a <= slot <= b for a, b in tuple(text_range or ()) + extra), f'{g.name}: text slot {slot} is not reserved for group {g.id}')
         # Clones.
         names = set()
         for c in g.clones:

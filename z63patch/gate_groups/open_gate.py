@@ -11,7 +11,7 @@
 #   Copyright (C) 2026 RdWing
 #
 """G10, open gate: full-height FX N-RAW at 6K
-(6060 x 4040 coded) and 4K (4040 x 2692 coded), 30/25/24p. One group (id 10), one translation
+(6060 x 4040 coded) and 4K (4040 x 2692 coded), 59.94/50/30/25/24p. One group (id 10), one translation
 unit (native/arm_time/groups/open_gate.c), one state block (64 B at 0x8D0), one phase, one
 integrity bit, one restore callback, one sanitise list. Built in parts that add files only.
 
@@ -46,7 +46,7 @@ Switches (change here only):
     leaving open gate on the frame-size page takes effect when the user exits the menu in movie view".
     One rule: every G10 reader decides from the PLAN LATCH (og_plan_kind: state +1, written with
     +0/+4/+6, read only while the movie word is 1), never from the choice. The latch follows the
-    stored choice (bit 20 in a v2/v3 record with a good CRC, file type 6, size 6 or 4, rate 6..8):
+    stored choice (bit 20 in a v2/v3 record with a good CRC, file type 6, size 6 or 4, rate 4..8):
       raised/switched/lowered in settled photo view by the publication callback z63p_g10 (card-
         detect poll, every count 0, Q checked by the callback), and in movie view by g10_replan at
         stock's applier call 0x40F681FC (LIVE, G2 LIVE, not recording, no ACT[2] or TX);
@@ -56,6 +56,11 @@ Switches (change here only):
     Tables follow the latch at the first movie plan or g10_replan (tables first), and go back to
     stock at a photo plan. The movie-entry word (R-G10-0) no longer decides anything in G10
     geometry. movie_publish stays False.
+  VIEW_PASS_DEFINE: the menu-close view pass decides on the kind the next re-plan latches
+    (af_view_kind, part 10c). Built only in the compositions without G7 (desqueeze), whose own
+    menu-close prediction drives the window there: variant open_gate_viewpass (stage s7-opengate) and the
+    twin, mark and H.265 3:2 variants. GROUP (s7-all, s7-opengate-dq) is built
+    without it and decides on the latch.
   TWIN_COMPARE: option C (the trace's fallback), False by default. True would add g10_twin_cmp
     (second compare call 0x40F67FC4) to GROUP; with False it is built only in the variant
     open_gate_twin (stages s7-opengate-twin), for the camera emulator to decide.
@@ -89,18 +94,21 @@ PASS_BUDGET_CAP = True             # The core calls og_budget_cap in every phase
 IMMEDIATE_REPLAN = False           # historical: the old design; see REPLAN
 REPLAN = True                      # g10_replan at 0x40F681FC (always built)
 TWIN_COMPARE = False               # option C: only in the variant open_gate_twin
+VIEW_PASS_DEFINE = '-DZ63_OG_VIEW_PASS'   # af_view_kind: only in the variants of the stages without G7
 
 PARTS = ('open_gate_geom', 'open_gate_entries', 'open_gate_imenu', 'open_gate_rec', 'open_gate_af', 'open_gate_play')
 # One stage for the group with every part present (each part's tests filter on its own sets), and
 # the same with G7 (desqueeze) for the composition replays.
-STAGES = {'s7-opengate': ('marker', 'menu', 'open_gate'),
+STAGES = {'s7-opengate': ('marker', 'menu', 'open_gate_viewpass'),
           's7-opengate-dq': ('marker', 'menu', 'desqueeze', 'open_gate')}
 if not TWIN_COMPARE:
     STAGES['s7-opengate-twin'] = ('marker', 'menu', 'open_gate_twin')
-# The single deliverable recipe: the all-groups image, marker + G2..G10,
-# default open-gate variant (not twin, not mark), composed as the
-# all-groups integration composition. docs/using-the-patcher.md says how it is packaged.
-STAGES['s7-all'] = ('marker', 'menu', 'indicators', 'prores', 'h265', 'nraw', 'desqueeze', 'log', 'viewassist', 'open_gate')
+# The single deliverable recipe: the all-groups image, marker + G2..G10 (default open-gate
+# variant, not twin, not mark), G11 RAW pre-capture in its full form (precapture_raw: mark, keep,
+# re-store, fill, release), G12 N-Log High ISO NR and G13 black level flicker fix.
+# docs/using-the-patcher.md says how it is packaged.
+STAGES['s7-all'] = ('marker', 'menu', 'indicators', 'prores', 'h265', 'nraw', 'desqueeze', 'log', 'viewassist', 'open_gate',
+                    'precapture_raw', 'nlognr', 'blacklevel')
 
 STOCK_CALLS_10A = {}
 # og_sync tables (old native/open_gate.c og_sync): put back to stock at every restore pass (restoration sanitiser).
@@ -180,13 +188,18 @@ GROUP = Group(
     replay_tests=('tests/test_arm_time_s7_opengate_a.py',),
     movie_publish=False)           # README 6: geometry is read at live-view re-plan
 
-# Option C as its own variant (same id, slot, source and bytes; one record more), for the emulator.
-VARIANTS = (dataclasses.replace(GROUP, name='open_gate_twin', title='Open gate with the twin compare post-fix (option C)',
-                                records=GROUP.records + _G['twin']),) if _G['twin'] else ()
+# GROUP with the view-pass option (VIEW_PASS_DEFINE): same id, slot, source and records. The variants
+# below (twin, mark, H.265 3:2) are built from it; none of their stages has G7.
+_VIEW = dataclasses.replace(GROUP, name='open_gate_viewpass', title=f'{GROUP.title}, view pass on the coming plan',
+                            defines=tuple(GROUP.defines) + (VIEW_PASS_DEFINE,))
+VARIANTS = (_VIEW,)
+# Option C as its own variant (same id, slot, source and bytes as open_gate_viewpass; one record more), for the emulator.
+VARIANTS += (dataclasses.replace(_VIEW, name='open_gate_twin', title='Open gate with the twin compare post-fix (option C)',
+                                 records=GROUP.records + _G['twin']),) if _G['twin'] else ()
 
 # Part ENT's row label (open_gate_entries.ROW_LABEL; R-ICONS-2): GROUP uses ROW_LABEL ('slot'),
 # the other value is its own variant and stage, for the camera emulator. Same id, slot, source and
-# code bytes; only the six show records' adapter and ENT's derived asset differ. The 'mark' variant's
+# code bytes; only the ten show records' adapter and ENT's derived asset differ. The 'mark' variant's
 # marked icons need G3's 31-id readers, so its stage names G3's variant indicators_mark.
 def _ent_variant():
     from . import open_gate_entries as ENT
@@ -195,7 +208,7 @@ def _ent_variant():
     swap = {r.address: r for r in ENT.VARIANT_RECORDS}
     records = tuple(swap[r.address] if r.set == 'ent' and r.address in swap else r for r in GROUP.records)
     derived = tuple(d for d in GROUP.derived if d not in ENT.DERIVED) + ENT.VARIANT_DERIVED
-    return (dataclasses.replace(GROUP, name=f'open_gate_{ENT.VARIANT_LABEL}', title=f'Open gate, ENT row label {ENT.VARIANT_LABEL!r}',
+    return (dataclasses.replace(_VIEW, name=f'open_gate_{ENT.VARIANT_LABEL}', title=f'Open gate, ENT row label {ENT.VARIANT_LABEL!r}',
                                 records=records, derived=derived),)
 
 
@@ -203,3 +216,39 @@ _ENT_VARIANT = _ent_variant()
 VARIANTS += _ENT_VARIANT
 for _v in _ENT_VARIANT:
     STAGES[f"s7-opengate-{_v.name[len('open_gate_'):]}"] = ('marker', 'menu', 'indicators_mark' if _v.name == 'open_gate_mark' else 'indicators', _v.name)
+
+
+
+# ---- experimental H.265 3:2 stage (not in s7-all, in no package) ----
+# H.265 8-bit 3840 x 2560 from the 6064 x 4040 readout at 29.97/25/23.976p, chosen on the frame-size
+# page by the hidden 8-bit rows 0x3109..0x310B (stored as their UHD twins plus a binding term). G10
+# and G2 are built with -DZ63_OG_HEVC (the record format with the H.265 terms, settings_bind.h; the
+# H.265 parts in the G10 sources). Nothing changes for any other stage: the switch is compile-time
+# and absent there.
+def _hevc_variant(ten=False):
+    from . import og_hevc_variant
+    from . import open_gate_hevc as HV
+    calls = dict(GROUP.stock_calls)
+    for k, v in HV.STOCK_CALLS.items():
+        if calls.get(k, v) != v:
+            raise ValueError(f'G10 H.265 3:2: stock call {k} redeclared')
+        calls[k] = v
+    from . import open_gate_view as OV          # the 3:2 view while recording: only these variants contribute to the view sites
+    for k, v in OV.STOCK_CALLS.items():
+        if calls.get(k, v) != v:
+            raise ValueError(f'G10 H.265 3:2 view: stock call {k} redeclared')
+        calls[k] = v
+    return og_hevc_variant(dataclasses.replace(_VIEW, name=GROUP.name, title=GROUP.title), ten=ten, records=GROUP.records + (HV.RECORDS10 if ten else HV.RECORDS) + OV.RECORDS, stock_calls=calls,
+                           shared=tuple(GROUP.shared) + OV.SHARED,
+                           assets=GROUP.assets + HV.ASSETS, text_slots=tuple(sorted(set(GROUP.text_slots) | set(HV.TEXT_SLOTS))))
+
+
+_HEVC = _hevc_variant()
+VARIANTS += (_HEVC,)
+from . import OG_HEVC_STAGE as _OG_HEVC_STAGE   # noqa: E402
+STAGES[_OG_HEVC_STAGE] = ('marker', 'menu_oghevc', _HEVC.name)
+# The 10-bit form: a separate stage, so the 8-bit stage stands alone.
+_HEVC10 = _hevc_variant(ten=True)
+VARIANTS += (_HEVC10,)
+from . import OG_HEVC10_STAGE as _OG_HEVC10_STAGE   # noqa: E402
+STAGES[_OG_HEVC10_STAGE] = ('marker', 'menu_oghevc10', _HEVC10.name)

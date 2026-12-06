@@ -323,6 +323,8 @@ def build_header(groups, contributors, site_map, records, batch=None, group_symb
         lines.append(f'#define Z63_BATCH {batch}u')
     roles = site_roles(groups, site_map)
     for name in site_map:
+        if not site_map[name].declare_unused and name not in contributors:
+            continue
         items = ' '.join(f'X({gid},{h})' for gid, h in contributors.get(name, ()))
         lines.append(f'#define Z63_SITE_{name.upper()}_CONTRIBUTORS(X) {items}')
         for role, members in roles[name].items():
@@ -404,7 +406,11 @@ def compile_core(groups, contributors, site_map, records, hooks, compiler='clang
         (p / 'gate_sites.inc').write_text(inc)
         raw = _compile(compiler, ROOT / 'native/arm_time/gate.c', CORE_DEFINES, [p, ROOT / 'native/arm_time'], p / 'gate.o')
     slots = {GG.CARD_SECTION: list(GG.CARD)}
-    code, sections, symbols, relocations = link(raw, base=GG.CORE_LO, end=GG.CORE_END, externals=hooks, slots=slots)
+    # A site adapter may call its declared stock functions directly (bl, in range from the core)
+    # instead of through a Z63_STOCK veneer: those names are externals; a veneer's name is defined
+    # in the object and so never resolved here.
+    stock = {k: v for n in contributors for k, v in site_map[n].stock_calls.items()}
+    code, sections, symbols, relocations = link(raw, base=GG.CORE_LO, end=GG.CORE_END, externals={**stock, **hooks}, slots=slots)
     require(int(symbols['z63_entry']['va'], 16) == GG.CORE_LO, 'z63_entry is not first')
     require(GG.CORE_LO + len(code) <= GG.CORE_END, 'gate core ends above 0x401A5000')
     card = bytes(slots[GG.CARD_SECTION][2]) if len(slots[GG.CARD_SECTION]) == 3 else b''
@@ -441,7 +447,7 @@ def records(image, groups, site_map, contributors, core_symbols, group_symbols):
                 require(stock == old, f'site {name}: stock word at {at:#x} changed')
                 new = adapter if s.kind == 'data64' else A.branch(at, adapter, s.link)
                 rows.append(dict(kind=s.kind, cls=s.cls, address=at, old=old, new=new, tx=0,
-                                 groups=sum(1 << gid for gid, _ in members), set=s.set, rank=s.rank, wrapper=s.wrapper,
+                                 groups=sum(1 << gid for gid, _ in members), set=s.set, rank=s.rank_of(at), wrapper=s.wrapper,
                                  needs_q=s.needs_q, all_or_none=False, owner=f'site {name}', purpose=s.purpose))
         for r in g.records:
             if r.kind == 'data16':

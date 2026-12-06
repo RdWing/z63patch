@@ -36,20 +36,20 @@ NEEDS_MAIN = STOCK and Path(STOCK).is_file() and shutil.which('clang')
 REAL = (os.environ.get('Z63_STOCK_PACKAGE') and os.environ.get('Z63_PACKAGE_KEY') and
         importlib.util.find_spec('cryptography') and shutil.which('clang'))
 OLD_LAYOUT = importlib.util.find_spec('z63patch.verify') and importlib.util.find_spec('z63patch.log_record')
-S7_ALL = '34f6e79ff23f198c03086dbed752fbb472a0f1fb7a1c5038e52bca90284927a4'
+S7_ALL = '54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b'
 
 # Old-layout modules with literal stock bytes (and edit_digest, which only verify uses).
 FORBIDDEN = {'z63patch.verify', 'z63patch.edit_digest', 'z63patch.log_record'}
 GATE_MODULES = {'z63patch'} | {'z63patch.' + name for name in (
     'arm_time', 'deflate', 'gate', 'gate_icons', 'gate_linker', 'image', 'linker', 'log_icons',
     'package', 'package_contract', 'package_gate', 'package_keys', 'package_verify', 'publish',
-    'verify_arm_time', 'verify_gate', 'video_icons', 'video_lv_icons', 'gate_groups',
-    'gate_groups.desqueeze', 'gate_groups.h265', 'gate_groups.indicators', 'gate_groups.log',
-    'gate_groups.marker', 'gate_groups.menu', 'gate_groups.nraw', 'gate_groups.open_gate',
+    'nlog_nr_tables', 'nlog_tdnr', 'verify_arm_time', 'verify_gate', 'video_icons', 'video_lv_icons', 'gate_groups',
+    'gate_groups.blacklevel', 'gate_groups.desqueeze', 'gate_groups.h265', 'gate_groups.indicators', 'gate_groups.log',
+    'gate_groups.marker', 'gate_groups.menu', 'gate_groups.nlognr', 'gate_groups.nraw', 'gate_groups.open_gate',
     'gate_groups.open_gate_af', 'gate_groups.open_gate_entries', 'gate_groups.open_gate_geom',
-    'gate_groups.open_gate_imenu', 'gate_groups.open_gate_play', 'gate_groups.open_gate_rec',
-    'gate_groups.prores', 'gate_groups.viewassist', 'gate_groups.sites', 'gate_groups.sites.lv_display',
-    'gate_groups.sites.nctg_class', 'gate_groups.sites.nraw_budget', 'gate_groups.sites.nraw_copy',
+    'gate_groups.open_gate_hevc', 'gate_groups.open_gate_imenu', 'gate_groups.open_gate_play', 'gate_groups.open_gate_rec', 'gate_groups.open_gate_view',
+    'gate_groups.precapture', 'gate_groups.prores', 'gate_groups.viewassist', 'gate_groups.sites', 'gate_groups.sites.lv_display',
+    'gate_groups.sites.lv_mask', 'gate_groups.sites.lv_window', 'gate_groups.sites.nctg_class', 'gate_groups.sites.nraw_budget', 'gate_groups.sites.nraw_copy',
     'gate_groups.sites.pb_preview', 'gate_groups.sites.prores_copy', 'gate_groups.sites.video_refresh')}
 
 RUNNER = textwrap.dedent('''

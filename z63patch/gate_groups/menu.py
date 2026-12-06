@@ -222,3 +222,8 @@ GROUP = Group(
     stock_header='z63patch.gate_groups.menu:stock_header',   # -include from the build's temporary directory (gate.link_group)
     replay_tests=('tests/test_arm_time_s7_menu.py',),
     movie_publish=True)   # G2 never reads the published word (menus show the stored word)
+
+# The experimental H.265 3:2 stage (gate_groups.OG_HEVC_STAGE): this group with -DZ63_OG_HEVC (the
+# record format with the three H.265 3:2 terms, settings_bind.h). Not in s7-all, in no package.
+from . import og_hevc_variant as _og_hevc_variant   # noqa: E402
+VARIANTS = (_og_hevc_variant(GROUP), _og_hevc_variant(GROUP, ten=True))

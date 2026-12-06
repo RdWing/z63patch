@@ -65,8 +65,8 @@
  *    stored word, plan mode clear); (d) the restore and break callbacks (both to 0). Earlier
  *    the rule read 0xA048BB160 == 1 alone; that word is movie-RECORDING READINESS, which
  *    drops to 0 in running movie live view on a card pull (or a full or failed card) with no stock
- *    re-plan, so readers went stock against a live open-gate plan (analysis
- *    z63-movie-word-20261112). The plan mode now holds them on the plan in force through that drop
+ *    re-plan, so readers went stock against a live open-gate plan (observed in
+ *    the emulator). The plan mode now holds them on the plan in force through that drop
  *    while the pipeline keeps running, also in the DRAINING phase a card pull starts, and the plan
  *    post-fix applies under the same hold. Once the pipeline stops (menu, playback, lever to photo),
  *    the readers follow the readiness word as before, so a photo plan (made with the pipeline
@@ -111,7 +111,7 @@
 #define OG_DIAL        0x19u  /* u8  i-menu dial: 0x80 | position while one dial call is extended (| 0x40 previous), 0 none */
 #define OG_DIAL_NEW    0x1Au  /* u8  i-menu dial: 0x80 | the position the search chose (0 none); cleared by the call's matcher */
 #define OG_REC_BASE    0x20u  /* 0x20..0x2F 10b (16 B) */
-#define OG_AF_BASE     0x30u  /* 0x30..0x37 10c (8 B) */
+#define OG_AF_BASE     0x30u  /* 0x30..0x37 10c (8 B); +0x30 the H.265 3:2 recording view (open_gate_view.c, H.265 3:2 stage only) */
 #define OG_PLAY_BASE   0x38u  /* 0x38..0x3F 10d (8 B) */
 #define OG_SYNC_FOREIGN 0x80u
 
@@ -181,15 +181,19 @@ static inline __attribute__((always_inline)) uint32_t og_rule_chosen(const volat
     if(!(kind==Z63_RECORD_V2||kind==Z63_RECORD_V3))return 0;
     uint32_t d=((word>>24)^settings_crc((word>>8)&65535u))&255u;
     if(!d)return 0;                                     /* bit 20 clear, or an older plain bit 20 (before the binding) */
+#ifdef Z63_OG_HEVC
+    if(z63_og_hevc_find(d)<Z63_OG_HEVC_NONE)return 0;  /* an H.265 3:2 binding is never an N-RAW open-gate choice */
+#endif
     if(!v.open_gate)return d<<8|2u;
     return d<<8|(uint32_t)!og_rule_stale(g,d);
 }
-/* The slots part: file type N-RAW (6), native N-RAW size 6 or 4, rate 6..8 -> the size, else 0. */
+/* The slots part: file type N-RAW (6), native N-RAW size 6 or 4, rate 4..8 (59.94/50/30/25/24p)
+ * -> the size, else 0. */
 static inline __attribute__((always_inline)) uint32_t og_rule_slots(void) {
     if(*(volatile const uint32_t *)(uintptr_t)OG_SLOT_FILE_TYPE!=6u)return 0;
     uint32_t size=*(volatile const uint32_t *)(uintptr_t)Z63_SLOT_KEY_0F4E,rate=*(volatile const uint32_t *)(uintptr_t)Z63_SLOT_KEY_0F50;
     if(size!=6u&&size!=4u)return 0;
-    return rate>=6u&&rate<=8u?size:0u;
+    return rate>=4u&&rate<=8u?size:0u;
 }
 /* The kind g10_replan latches in movie view (LIVE, readiness 1) for this stored word: 0 while a plan
  * post-fix marked a foreign record field (OG_PLAN_MARK), else the rule above. Pure (no marks). */
