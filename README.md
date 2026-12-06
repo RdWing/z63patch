@@ -80,6 +80,7 @@ These are in no particular order. Items marked *feasibility* first need research
 - The ZR's R3D NE interface on the Z6III
 - Optimized N-Log curve (+1 to 2 EV)
 - Sensor gain adjustment like the ZR's R3D NE mode (+1 EV)
+- ~~Fix black level flickering~~ → [Black level flicker fix](docs/features/black-level.md)
 - Non-HQ ProRes RAW for lower bitrates (*feasibility*)
 - Lens distortion metadata in ProRes RAW (*feasibility*)
 - Dual-card video recording (*feasibility*)
@@ -87,6 +88,7 @@ These are in no particular order. Items marked *feasibility* first need research
 - IBIS/VR for video: find and eliminate hitching
 
 **Image quality**
+- ~~Optimized noise reduction for stills and video~~ → [High ISO NR in N-Log](docs/features/nlog-nr.md)
 - DGO mode for stills and video (stretch goal)
 
 **Stills**
