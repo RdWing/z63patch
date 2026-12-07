@@ -31,6 +31,14 @@ When open gate is on:
 - Recorded files carry the full-frame size and crop information, so editing software sees a 3:2 clip.
 - It combines with [anamorphic desqueeze](desqueeze.md).
 
+<img src="../images/open-gate-frame-size-60p.png" width="640" alt="Frame size/frame rate page for N-RAW with [FX 3:2] 6048x4032; 60p highlighted, followed by 50p, 30p, 25p and 24p">
+
+<sub>Emulator screenshot: the five `[FX 3:2]` 6048x4032 entries, 60p to 24p, on the Frame size/frame rate page for N-RAW.</sub>
+
+<img src="../images/open-gate-frame-size-4k-60p.png" width="640" alt="Frame size/frame rate page for N-RAW with [FX 3:2] 4032x2688; 60p highlighted, followed by 50p, 30p, 25p and 24p">
+
+<sub>Emulator screenshot: the five `[FX 3:2]` 4032x2688 entries, 60p to 24p.</sub>
+
 <img src="../images/open-gate-frame-size-rows.png" alt="Six views (from the earlier build, before 60p and 50p were added) of the Frame size/frame rate page with the [FX 3:2] 6048x4032 and 4032x2688 entries at 30p, 25p and 24p">
 
 <sub>Emulator screenshot: the `[FX 3:2]` entries at 30p, 25p and 24p on the Frame size/frame rate page, each highlighted in turn. This is from the earlier build; the current build also lists 60p and 50p.</sub>

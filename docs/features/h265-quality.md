@@ -18,7 +18,15 @@ For example, 4K 30p 10-bit drops from 225 Mbps to 135 Mbps at 60%.
 
 ## How you use it
 
-With H.265 as the file type, a quality row in the video recording menu offers the five tiers. In the current build the options are labelled with their percentage only. An earlier build also showed the bitrate in Mbps (as in the README screenshot), and real figures may come back later. The choice applies to 8-bit and 10-bit H.265, is saved with your settings and survives a restart. Only the full 100% tier keeps the camera's quality star in the recording menu and in playback.
+With H.265 as the file type, a quality row in the video recording menu offers the five tiers. In the current build the options are labelled with their percentage only. An earlier build also showed the bitrate in Mbps, and real figures may come back later. The choice applies to 8-bit and 10-bit H.265, is saved with your settings and survives a restart. Only the full 100% tier keeps the camera's quality star in the recording menu and in playback.
+
+![Video quality (H.265) page with the options 100%, 60%, 45%, 30% and 20% and a Reset patch settings entry](../images/h265-quality.png)
+
+*Emulator screenshot: the five H.265 bitrate tiers, labelled 100%, 60%, 45%, 30% and 20%.*
+
+![Video recording menu with the Video quality (H.265) row highlighted at 60%, above the Desqueeze and Log type rows](../images/video-menu-patch-rows.png)
+
+*Emulator screenshot: the H.265 quality, Desqueeze and Log type rows in the video recording menu.*
 
 ## Design notes
 

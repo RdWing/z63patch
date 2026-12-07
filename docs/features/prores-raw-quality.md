@@ -15,6 +15,10 @@ The Z6III records ProRes RAW in HQ only. z63patch adds the standard ProRes RAW g
 
 With ProRes RAW as the file type, the **Video quality (ProRes RAW)** page in the video recording menu offers HQ and Normal. The choice is saved on its own, separately from the ProRes 422 grade, and survives a restart. While Normal is chosen the camera's labels read "ProRes RAW" without "HQ".
 
+![Video quality (ProRes RAW) page with the options HQ and Normal and a Reset patch settings entry](../images/prores-raw-quality.png)
+
+*Emulator screenshot: the Video quality (ProRes RAW) page with HQ and Normal.*
+
 ## Design notes
 
 The camera's ProRes encoder takes a grade on every recording request, and the stock firmware always asks for HQ. With Normal chosen the patch asks for the standard grade instead and writes the matching format name into the file, so editing software identifies the clip correctly. Nothing else in the recording path changes.

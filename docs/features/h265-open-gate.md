@@ -18,6 +18,14 @@ Both sizes are scaled down from the full sensor height.
 
 With H.265 as the file type, the Frame size/frame rate page of the video recording menu lists the 3:2 entries after the regular ones, marked **[3:2]**. Choose one as you would any frame size. To leave 3:2, choose any regular frame size.
 
+![Frame size/frame rate page for H.265 8-bit with [3:2] 3840x2560; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-8bit.png)
+
+*Emulator screenshot: the [3:2] 3840x2560 entries at 30p, 25p and 24p on the Frame size/frame rate page with H.265 8-bit as file type.*
+
+![Frame size/frame rate page for H.265 10-bit with [3:2] 4800x3200; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-10bit.png)
+
+*Emulator screenshot: the [3:2] 4800x3200 entries at 30p, 25p and 24p, which come last on the page with H.265 10-bit as file type.*
+
 ## Design notes
 
 Each 3:2 size is recorded as a taller version of a regular size the camera already has: 3840×2560 on the 4K UHD path and 4800×3200 on the 5.4K path. The camera's stored frame size stays the regular one, and the patch keeps the 3:2 choice in its own settings, so stock firmware never meets a frame size it doesn't know.

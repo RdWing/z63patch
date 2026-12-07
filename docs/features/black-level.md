@@ -14,6 +14,14 @@ In video and in live view there is nothing to set. While the patch is on, the sl
 
 For single photos there is a switch, off by default: **Stills black level** in the Custom Settings menu, in the shooting/display group next to the burst rows. Off leaves the camera's own capture untouched. On sends the slow value at the start of each single capture as well. High-speed bursts with pre-release take their frames from the live view stream, so they get the slow value either way.
 
+![Custom Settings menu, Shooting/display group, with the row Stills black level: Off highlighted](../images/stills-black-level-row.png)
+
+*Emulator screenshot: the Stills black level row in the Shooting/display group of the Custom Settings menu, set to Off.*
+
+![Stills black level page with the options Off and On](../images/stills-black-level-options.png)
+
+*Emulator screenshot: the Stills black level page with Off and On.*
+
 ## Measured on a camera
 
 I tried the slow value on my own Z6III as a temporary change that the camera forgets at power off. Nothing was flashed. Lens cap on, 6K N-Log H.265, 59 clips at 14 ISOs from 800 to 51,200:

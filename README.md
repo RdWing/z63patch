@@ -147,7 +147,7 @@ All screenshots come from the emulator. The colour bars are its stand-in for the
 <table>
   <tr>
     <td width="50%"><img src="docs/images/prores-quality.png" alt="ProRes quality menu: HQ, Standard, LT, Proxy"><br><sub><b>ProRes 422</b>: four grades instead of one</sub></td>
-    <td width="50%"><img src="docs/images/h265-quality.png" alt="H.265 quality menu with five bitrate tiers"><br><sub><b>H.265</b>: five bitrate tiers, 188 down to 38 Mbps. This is from an earlier build. The current build labels the tiers with percentages only.</sub></td>
+    <td width="50%"><img src="docs/images/h265-quality.png" alt="H.265 quality menu with the tiers 100%, 60%, 45%, 30% and 20%"><br><sub><b>H.265</b>: five bitrate tiers, from 100% down to 20% of the stock bitrate</sub></td>
   </tr>
   <tr>
     <td><img src="docs/images/nraw-quality.png" alt="N-RAW quality menu: High, Fine, Normal, Basic"><br><sub><b>N-RAW</b>: four quality tiers for longer recording per card</sub></td>
@@ -156,6 +156,18 @@ All screenshots come from the emulator. The colour bars are its stand-in for the
   <tr>
     <td width="50%"><img src="docs/images/log-type-options.png" alt="Log type page with the options N-Log, S-Log3 and Log3G10"><br><sub><b>Log type</b>: each option is a log curve with its own colour space: N-Log with BT.2020, S-Log3 with S-Gamut3.Cine, Log3G10 with REDWideGamutRGB</sub></td>
     <td width="50%"><img src="docs/images/log-type-menu.png" alt="Video recording menu with the Log type row set to S-Log3, next to the H.265 quality and Desqueeze rows"><br><sub><b>Where it is</b>: the Log type row in the video recording menu</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/h265-open-gate-frame-size-8bit.png" alt="Frame size/frame rate page for H.265 8-bit with [3:2] 3840x2560 entries at 30p, 25p and 24p"><br><sub><b>Open gate H.265</b>: 3:2 recording at 3840×2560, 8-bit and 10-bit</sub></td>
+    <td><img src="docs/images/h265-open-gate-frame-size-10bit.png" alt="Frame size/frame rate page for H.265 10-bit with [3:2] 4800x3200 entries at 30p, 25p and 24p"><br><sub><b>Open gate H.265</b>: 4800×3200 in 10-bit</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/open-gate-frame-size-60p.png" alt="Frame size/frame rate page for N-RAW with [FX 3:2] 6048x4032 entries from 60p to 24p"><br><sub><b>Open gate RAW</b>: now with 60p and 50p</sub></td>
+    <td><img src="docs/images/prores-raw-quality.png" alt="Video quality (ProRes RAW) page with HQ and Normal"><br><sub><b>ProRes RAW</b>: standard quality next to HQ</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/nlog-nr-row.png" alt="Video recording menu in N-Log with the High ISO NR row available"><br><sub><b>High ISO NR in N-Log</b>: the row is no longer greyed out</sub></td>
+    <td><img src="docs/images/stills-black-level-row.png" alt="Custom Settings menu with the Stills black level row set to Off"><br><sub><b>Black level flicker fix</b>: the optional switch for single photos</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/images/open-gate-imenu-strip.png" alt="i-menu frame size strip with the title [FX 3:2] 6048x4032; 30p"><br><sub><b>Open gate in the i-menu</b>: the 3:2 options follow the regular frame sizes on the strip, and the title line reads [FX 3:2].</sub></td>

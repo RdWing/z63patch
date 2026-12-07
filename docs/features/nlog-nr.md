@@ -18,6 +18,14 @@ With N-Log selected and H.265 or ProRes 422 HQ as the file type, set **High ISO 
 
 It applies to all three [Log types](log.md), since S-Log3 and Log3G10 are chosen under the N-Log tone mode. N-RAW and ProRes RAW are not affected.
 
+![Video recording menu in N-Log with the High ISO NR row highlighted and set to NORM, while Set Picture Control, HLG quality and Active D-Lighting are greyed out](../images/nlog-nr-row.png)
+
+*Emulator screenshot: High ISO NR available in the video recording menu with N-Log and H.265 10-bit, while the rows N-Log doesn't use stay greyed out.*
+
+![High ISO NR page with the options High, Normal, Low and Off](../images/nlog-nr-options.png)
+
+*Emulator screenshot: the High ISO NR options with N-Log selected.*
+
 ## Design notes
 
 The patch lifts the two places where the firmware ignores the setting in N-Log: the menu row, and the point where each video frame's settings are put together. When a Log recording asks for its noise reduction tables, the patch supplies the N-Log ones. SDR, HLG and photos use the camera's own tables, unchanged.
