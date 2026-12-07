@@ -36,6 +36,19 @@ Before going back to an earlier build, choose **Reset patch settings** in this b
 
 In this build, Reset patch settings also clears stored settings the build can't read, so a "CFG error" here can always be reset.
 
+## Viewfinder playback of open gate RAW clips
+
+**Don't play back open gate N-RAW clips in the viewfinder with this build.** This applies to clips recorded at 6048×4032 or 4032×2688 and to the 1920×1080 proxy files recorded with them.
+
+In the viewfinder the patch asks the camera for a 3:2 playback picture that is larger than the memory the camera sets aside for one playback frame, by about 390 KB per frame. The extra data lands in the neighbouring playback frame. This was found by reading the code after release; it has not been seen on a camera, and the emulator can't play clips. The expected result is a corrupted picture during that playback. Whether it is harmless beyond that is not proven.
+
+- Review these clips on the rear screen or on a computer. The rear screen is not affected.
+- Set the monitor mode to monitor only before reviewing them, so the eye sensor can't switch playback to the viewfinder.
+- Setting Desqueeze to Off does not avoid it.
+- Not affected: start-up, live view, photo playback, 16:9 clips, open gate H.265 clips, and desqueeze ratios on any clip.
+
+A fix that limits the viewfinder playback picture to the available memory is planned for the next version.
+
 ## Open gate H.265
 
 - At 4800×3200 the camera froze after recording in 2 of 20 emulator runs. See [Open gate H.265](features/h265-open-gate.md).

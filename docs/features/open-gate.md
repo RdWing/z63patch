@@ -66,6 +66,10 @@ All in the emulator:
 
 The emulator stands in for the image sensor and the RAW encoder, so it can't judge the picture itself.
 
+## Known defect in v0.2.0
+
+Playing an open gate N-RAW clip in the viewfinder writes past the memory for one playback frame. Review these clips on the rear screen or a computer, and see [known limits](../known-limits.md#viewfinder-playback-of-open-gate-raw-clips).
+
 ## Still unknown
 
 - Whether the real sensor and RAW encoder accept full-height readout at video frame rates. This is the biggest open question, and only a camera can answer it.
