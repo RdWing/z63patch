@@ -96,3 +96,7 @@ GROUP = Group(
     # The published word only chooses the monitor's assist tables; nothing of a recording
     # depends on it, and a change in idle movie view takes effect at the next LUT upload.
     movie_publish=True)
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS = (_all2_variant(GROUP),)

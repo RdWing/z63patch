@@ -17,7 +17,7 @@ The Z6III records ProRes 422 in HQ only. z63patch adds the other three standard 
 
 With ProRes 422 as the file type, a quality page in the video recording menu offers HQ, Standard, LT and Proxy. The choice is saved with your other settings and survives a restart. The shooting screen and the recording menu show the grade you picked, and HQ keeps the camera's quality star.
 
-ProRes RAW is unchanged.
+ProRes RAW has its own quality page: see [ProRes RAW quality](prores-raw-quality.md).
 
 ## Design notes
 

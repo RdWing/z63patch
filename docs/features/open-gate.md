@@ -68,4 +68,4 @@ The emulator stands in for the image sensor and the RAW encoder, so it can't jud
 
 See also [known limits](../known-limits.md): after power-on in movie mode a stored 3:2 choice takes effect only at the next recording, lever move, card change or changed setting, and pressing OK on the highlighted regular size in the i-menu list doesn't switch 3:2 off.
 
-Open gate in H.265 and ProRes isn't in the build.
+Open gate in H.265 is a separate, experimental feature: see [Open gate H.265](h265-open-gate.md). Open gate in ProRes isn't in the build.

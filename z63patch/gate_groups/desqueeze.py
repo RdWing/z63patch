@@ -100,3 +100,7 @@ GROUP = Group(
     replay_tests=('tests/test_arm_time_s7_desqueeze.py',),
     movie_publish=True)   # Display only; a ratio change published in idle movie view is taken by the
                           # next view pass (mask) and window call; nothing recorded depends on it
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS = (_all2_variant(GROUP),)

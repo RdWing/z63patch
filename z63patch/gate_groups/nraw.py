@@ -77,3 +77,7 @@ GROUP = Group(
     publish=True,              # z63p_g6: global row and TENC index in line with a newly published tier
     replay_tests=('tests/test_arm_time_s7_nraw.py', 'tests/test_arm_time_s7_movie_publish.py'),
     movie_publish=True)
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS = (_all2_variant(GROUP),)

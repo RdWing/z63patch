@@ -162,7 +162,11 @@ u64 g10_nctg_height(OG_ARGS) {
     u64 result=stock_og_nctg_height(OG_PASS);
 #ifdef Z63_OG_HEVC
     /* H.265 3:2 session: main file, mode 2: the height 0x870 -> 0xA00. */
-    if(ph&&a0&&a1&&!flag&&(u32)result==1u&&mode==2u&&hv_on(p)&&og_ld16(a1+0xa6)==0x870u){*(volatile u16 *)(uintptr_t)(a1+0xa6)=0xa00;return result;}
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage, large class: main file, mode 7: the height 0xBD0 -> 0xC80 */
+    if(ph&&a0&&a1&&!flag&&(u32)result==1u&&mode==7u&&hv_on_cls(p,HV_CLASS_LARGE)&&og_ld16(a1+0xa6)==0xbd0u){*(volatile u16 *)(uintptr_t)(a1+0xa6)=0xc80;return result;}
+#endif
+    if(ph&&a0&&a1&&!flag&&(u32)result==1u&&mode==2u&&HV_ON4(p)&&og_ld16(a1+0xa6)==0x870u){*(volatile u16 *)(uintptr_t)(a1+0xa6)=0xa00;return result;}
 #endif
     if(!ph||!a0||!a1||flag||(u32)result!=1u||(mode!=6u&&mode!=4u))return result;
     u32 k=og_rec_kind(p);

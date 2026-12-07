@@ -29,7 +29,7 @@ import make_arm_file as M
 
 class ArmFile(unittest.TestCase):
     def setUp(self):
-        self.recipe = json.loads((ROOT / 'profiles/z6iii-c201-arm-time-s7-all-recipe.json').read_text())
+        self.recipe = json.loads((ROOT / 'profiles/z6iii-c201-arm-time-s7-all2-recipe.json').read_text())
 
     def test_layout_names_the_build_and_every_group(self):
         data, build_id = M.arm_file()

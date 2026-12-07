@@ -25,6 +25,9 @@ u64 stock_hv_ead0(u64,u64,u64,u64,u64,u64,u64,u64);       /* 0x4105EAD0 readout 
 u64 stock_hv_eb14(u64,u64,u64,u64,u64,u64,u64,u64);       /* 0x4105EB14 readout pair (table 0x7936) */
 u64 stock_hv_rate(u64,u64,u64,u64,u64,u64,u64,u64);       /* 0x402FBE64 rate-row selector (key, dst) */
 u64 stock_hv_nctg_101(u64,u64,u64,u64,u64,u64,u64,u64);   /* 0x40707244 NCTG tag 0x101 getter */
+#ifdef Z63_OG_HEVCL
+u64 stock_hv_nctg_w(u64,u64,u64,u64,u64,u64,u64,u64);     /* 0x40706F18 NCTG width getter */
+#endif
 
 /* ---- the reservation: BL 0x40E705BC -> 0x41046A6C(x0 = cfg, w1 = count), its only caller ----
  * Stock: no-op returning 1 while the flag byte is set; else the mode-2 record 0xA02B5FC78
@@ -57,6 +60,11 @@ static u32 hv_node_ok(u32 h) {
     return z63g_ld64(n+8u)==z63g_ld64(HV_BASE_WORD)&&z63g_ld32(n+0x10u)==HV_SLOT_OPEN*HV_COUNT_OPEN&&
            z63g_ld32(n+0x18u)==HV_SLOT_OPEN&&z63g_ld32(n+0x1cu)==HV_COUNT_OPEN;
 }
+#ifdef Z63_OG_HEVCL
+#define HV_REC49_AT     0x248u                 /* id 0x49 record of the mode-2 table */
+#define HV_REC49        0xa02b5fb38ull
+#define HV_SURFACE_MIN  0x00e10000u
+#endif
 static void hv_clear(u64 p) {
     if(og_st(p)[HV_LATCH])og_put8(p,HV_LATCH,0);
     if(hv_tok(p))og_put32(p,HV_TOKEN,0);
@@ -67,7 +75,22 @@ static u32 hv_wanted(u64 p,u64 cfg,u32 count) {
     if(z63g_ld64(z63g_ld64(HV_TABLE2)+0x280u)!=HV_REC50||z63g_ld32(HV_SLOT_WORD)!=HV_SLOT_STOCK)return 0;
     if(z63g_ld32(cfg+0x3a4u)==5u)return 0;                       /* units 5: not this ring */
     if(hv_slots()>=Z63_OG_HEVC_NONE)return 0;
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage: the class of the slots (hv_slot_class), and for the large class the coming
+     * id 0x49 reservation (encoder input surfaces; BL 0x40E7086C runs after this one in each view
+     * session, so its record is read, not a held node) must be the stock mode-2 record with a slot
+     * that holds a 4800 x 3200 10-bit surface by the stock footprint rule: compressed stride
+     * align512(1.25 x 4800) = 0x1800, luma 0x1800 x 3200 / 2 = 0x960000, chroma half of it,
+     * 0xE10000 in all (stock slot 0xFC0000). Returns the class, 0 for none. */
+    u32 c=hv_slot_class();
+    if(c==HV_CLASS_LARGE) {
+        u64 r=z63g_ld64(z63g_ld64(HV_TABLE2)+HV_REC49_AT);
+        if(r!=HV_REC49||z63g_ld32(r+8u)<HV_SURFACE_MIN)return 0;
+    }
+    return hv_word_chosen(z63g_acq32(Z63S_WORD))?c:0u;
+#else
     return hv_word_chosen(z63g_acq32(Z63S_WORD));
+#endif
 }
 u64 g10_hv_resv(OG_ARGS) {
     u64 p=z63g_page();
@@ -75,7 +98,12 @@ u64 g10_hv_resv(OG_ARGS) {
     if(!ph||hv_ld8(HV_FLAG))return stock_hv_resv(OG_PASS);
     hv_clear(p);
     z63g_dmb();
+#ifdef Z63_OG_HEVCL
+    u32 c=hv_wanted(p,a0,(u32)a1);
+    if(!c||!og_fix_enter(p))return stock_hv_resv(OG_PASS);
+#else
     if(!hv_wanted(p,a0,(u32)a1)||!og_fix_enter(p))return stock_hv_resv(OG_PASS);
+#endif
     *(volatile u32 *)(uintptr_t)HV_SLOT_WORD=HV_SLOT_OPEN;
     z63g_dmb();
     u64 r=stock_hv_resv(a0,HV_COUNT_OPEN,a2,a3,a4,a5,a6,a7);
@@ -85,7 +113,11 @@ u64 g10_hv_resv(OG_ARGS) {
     if((r&1u)&&hv_ld8(HV_FLAG)==1u&&h&&hv_node_ok(h)) {
         og_put32(p,HV_TOKEN,h);
         z63g_dmb();
+#ifdef Z63_OG_HEVCL
+        og_put8(p,HV_LATCH,c);                   /* the class: 1 the 4K class, 2 the large class */
+#else
         og_put8(p,HV_LATCH,1);
+#endif
     }
     og_fix_leave(p);
     return r;
@@ -95,12 +127,25 @@ u64 g10_hv_resv(OG_ARGS) {
  * 0x40412770. Class 2 (3840 x 2160) gives {3840, 2560} from this group's asset in the session. */
 #define HV_ASSET __attribute__((section(".z63asset.401f0000"),used))
 HV_ASSET static const u16 hv_pair[2]={0xf00u,0xa00u};
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: class 2 only in a 4K-class session; class 7 (5376 x 3024, entry 0xA02BC4F10)
+ * gives {4800, 3200} in a large-class session. */
+HV_ASSET static const u16 hv_pair_large[2]={0x12c0u,0xc80u};
+u64 g10_hv_pair(OG_ARGS) {
+    u64 p=z63g_page();
+    u64 r=stock_hv_pair(OG_PASS);
+    if((u32)a0==2u&&HV_ON4(p))return (u64)(uintptr_t)hv_pair;
+    if((u32)a0==7u&&hv_on_cls(p,HV_CLASS_LARGE))return (u64)(uintptr_t)hv_pair_large;
+    return r;
+}
+#else
 u64 g10_hv_pair(OG_ARGS) {
     u64 p=z63g_page();
     u64 r=stock_hv_pair(OG_PASS);
     if((u32)a0!=2u||!hv_on(p))return r;
     return (u64)(uintptr_t)hv_pair;
 }
+#endif
 
 /* ---- encoder table writer 0x40C71E68(x0, x1 = descriptor): two callers. The descriptor is the
  * writer's input; it is changed before the call, only from the stock UHD values:
@@ -108,9 +153,46 @@ u64 g10_hv_pair(OG_ARGS) {
  *    0xA00, size 0x960000, +0x28 0x500000;
  *  builder BL 0x40CC4E60: +0x30 0x870 or 0x880, +0x20 0x440000 or 0x550000, +0x28 one of
  *    0xA8C000, 0xAA0000, 0x7E9000, 0x7F8000 -> 0xA00, 0x500000 / 0x640000, 0xC80000 / 0x960000. */
+#ifdef Z63_OG_HEVCL
+/* The two-class stage, large class (hv_on_cls 2; the 4K-class forms below act only in a 4K-class
+ * session): the stock 5.4K 10-bit (class 0) descriptors, 4800 x 3200 instead of 5376 x 3024. Two
+ * strides, by the stock rules for 10-bit (equal at 5376, so the 5.4K 10-bit values do not tell them
+ * apart; the 8-bit values 0x1600 / 0x1500 do): the compressed stride c = align512(1.25 x width)
+ * (0x1C00 at 5376; 0x2600 for 8K, data 0x42B6B740) and the uncompressed stride u = 4 x width / 3
+ * (0x1C00 at 5376). For 4800: c 0x1800, u 0x1900. Rows 3200 (a multiple of 64), split rows 0x640.
+ *  registration BL 0x40CC56A0 (class 0 block 0x40CC54E0, 10-bit): +0x30 rows 0xBD0, +0x24 u 0x1C00,
+ *    +0x20 u x rows 0x14AC000, +0x28 c x split 0xA80000, +0x2C width << 16 | c 0x15001C00 -> 0xC80,
+ *    0x1900, 0x1388000, 0x960000, 0x12C01800;
+ *  builder BL 0x40CC4E60, record start (the split path 0x40CC4A70, 10-bit): +0x20 c x split
+ *    0xA80000, +0x24 c 0x1C00, +0x28 u x 2 split 0x1500000, +0x2C width << 16 | u 0x15001C00, +0x30
+ *    split 0x600, +0x48 / +0x4C c x 0x21 / 0x11, +0x50 / +0x54 u x 0x41 / 0x21 (tail 0x40CC4C44),
+ *    +0x58 0x40 << 16 | floor32(rows / 2 + 15) 0x4005E0 -> 0x960000, 0x1800, 0x1388000, 0x12C01900,
+ *    0x640, 0x1800 x 0x21 / 0x11, 0x1900 x 0x41 / 0x21, 0x400640;
+ *  builder BL 0x40CC4E60, stop (class-0 block 0x40CC4B3C, data 0x42B6B6F0): +0x20 c x split
+ *    0xA80000, +0x24 c 0x1C00, +0x28 u x rows 0x14AC000, +0x2C width << 16 | u 0x15001C00, +0x30 rows
+ *    0xBD0 -> 0x960000, 0x1800, 0x1388000, 0x12C01900, 0xC80. */
+#define HVL_C           0x1800u
+#define HVL_U           0x1900u
+#define HVL_ROWS        0xc80u
+#define HVL_SPLIT       0x640u
+#define HVL_WU          0x12c01900u
+#define HVL_WC          0x12c01800u
+static void hvl_put32(u64 a,u32 v){*(volatile u32 *)(uintptr_t)a=v;}
+#endif
 u64 g10_hv_reg(OG_ARGS) {
     u64 p=z63g_page();
-    if(a1&&hv_on(p)&&og_ld16(a1+0x30u)==0x870u&&og_ld16(a1+0x24u)==0xf00u&&z63g_ld32(a1+0x20u)==0x7e9000u) {
+#ifdef Z63_OG_HEVCL
+    if(a1&&hv_on_cls(p,HV_CLASS_LARGE)&&og_ld16(a1+0x30u)==0xbd0u&&og_ld16(a1+0x24u)==0x1c00u&&
+       z63g_ld32(a1+0x20u)==0x14ac000u&&z63g_ld32(a1+0x28u)==0xa80000u&&z63g_ld32(a1+0x2cu)==0x15001c00u) {
+        hvl_put32(a1+0x20u,HVL_U*HVL_ROWS);
+        hvl_put32(a1+0x28u,HVL_C*HVL_SPLIT);
+        hvl_put32(a1+0x2cu,HVL_WC);
+        *(volatile u16 *)(uintptr_t)(a1+0x24u)=(u16)HVL_U;
+        *(volatile u16 *)(uintptr_t)(a1+0x30u)=(u16)HVL_ROWS;
+        return stock_hv_writer(OG_PASS);
+    }
+#endif
+    if(a1&&HV_ON4(p)&&og_ld16(a1+0x30u)==0x870u&&og_ld16(a1+0x24u)==0xf00u&&z63g_ld32(a1+0x20u)==0x7e9000u) {
         *(volatile u32 *)(uintptr_t)(a1+0x20u)=0x960000u;
         *(volatile u32 *)(uintptr_t)(a1+0x28u)=0x500000u;
         *(volatile u16 *)(uintptr_t)(a1+0x30u)=0xa00u;
@@ -118,7 +200,7 @@ u64 g10_hv_reg(OG_ARGS) {
 #ifdef Z63_OG_HEVC10
     /* 10-bit (w19 != 0 at 0x40CC5544): stride 0x1400, +0x20 0xA8C000 (0x1400 x 2160) and +0x28
      * 0x546000 (0x1400 x 1080) -> 0x1400 x 2560 and 0x1400 x 1280. */
-    else if(a1&&hv_on(p)&&og_ld16(a1+0x30u)==0x870u&&og_ld16(a1+0x24u)==0x1400u&&z63g_ld32(a1+0x20u)==0xa8c000u) {
+    else if(a1&&HV_ON4(p)&&og_ld16(a1+0x30u)==0x870u&&og_ld16(a1+0x24u)==0x1400u&&z63g_ld32(a1+0x20u)==0xa8c000u) {
         *(volatile u32 *)(uintptr_t)(a1+0x20u)=0xc80000u;
         *(volatile u32 *)(uintptr_t)(a1+0x28u)=0x640000u;
         *(volatile u16 *)(uintptr_t)(a1+0x30u)=0xa00u;
@@ -133,7 +215,28 @@ static u32 hv_bld_size(u32 v) {
 }
 u64 g10_hv_bld(OG_ARGS) {
     u64 p=z63g_page();
-    if(a1&&hv_on(p)) {
+#ifdef Z63_OG_HEVCL
+    if(a1&&hv_on_cls(p,HV_CLASS_LARGE)&&z63g_ld32(a1+0x20u)==0xa80000u&&og_ld16(a1+0x24u)==0x1c00u&&
+       z63g_ld32(a1+0x2cu)==0x15001c00u) {
+        u32 h=z63g_ld32(a1+0x30u),d=z63g_ld32(a1+0x28u);
+        if(h==0x600u&&d==0x1500000u&&z63g_ld32(a1+0x58u)==0x4005e0u&&z63g_ld32(a1+0x48u)==0x1c00u*0x21u&&
+           z63g_ld32(a1+0x4cu)==0x1c00u*0x11u&&z63g_ld32(a1+0x50u)==0x1c00u*0x41u&&z63g_ld32(a1+0x54u)==0x1c00u*0x21u) {
+            hvl_put32(a1+0x48u,HVL_C*0x21u);
+            hvl_put32(a1+0x4cu,HVL_C*0x11u);
+            hvl_put32(a1+0x50u,HVL_U*0x41u);
+            hvl_put32(a1+0x54u,HVL_U*0x21u);
+            hvl_put32(a1+0x58u,0x400000u|HVL_SPLIT);
+            hvl_put32(a1+0x30u,HVL_SPLIT);
+        } else if(!(h==0xbd0u&&d==0x14ac000u))return stock_hv_writer(OG_PASS);
+        else hvl_put32(a1+0x30u,HVL_ROWS);
+        hvl_put32(a1+0x20u,HVL_C*HVL_SPLIT);
+        hvl_put32(a1+0x28u,HVL_U*HVL_ROWS);
+        hvl_put32(a1+0x2cu,HVL_WU);
+        *(volatile u16 *)(uintptr_t)(a1+0x24u)=(u16)HVL_C;
+        return stock_hv_writer(OG_PASS);
+    }
+#endif
+    if(a1&&HV_ON4(p)) {
         u32 h=z63g_ld32(a1+0x30u),s=z63g_ld32(a1+0x20u),d=hv_bld_size(z63g_ld32(a1+0x28u));
         if((h==0x870u||h==0x880u)&&(s==0x440000u||s==0x550000u)&&d) {
             *(volatile u32 *)(uintptr_t)(a1+0x20u)=s==0x440000u?0x500000u:0x640000u;
@@ -153,7 +256,11 @@ u64 g10_hv_bld(OG_ARGS) {
  * reads w0..w3 only. */
 __attribute__((used,noinline)) u64 g10_hv_stop_c(u64 a0,u64 a1,u64 a2,u64 a3,u64 surface) {
     u64 p=z63g_page();
-    if((u32)a1==3u&&surface&&hv_on(p)&&z63g_ld32(surface+4u)==(u32)a0&&og_ld16(surface+0x12u)==0xa00u)a1=2u;
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage: the large class's 3200-row surface -> class 0 (as 0xBD0, the 5.4K class) */
+    if((u32)a1==3u&&surface&&hv_on_cls(p,HV_CLASS_LARGE)&&z63g_ld32(surface+4u)==(u32)a0&&og_ld16(surface+0x12u)==0xc80u)a1=0u;
+#endif
+    if((u32)a1==3u&&surface&&HV_ON4(p)&&z63g_ld32(surface+4u)==(u32)a0&&og_ld16(surface+0x12u)==0xa00u)a1=2u;
     return stock_hv_stop(a0,a1,a2,a3,0,0,0,0);
 }
 __asm__(
@@ -202,11 +309,22 @@ u64 g10_hv_rate(OG_ARGS) {
     u64 p=z63g_page(),key=a0,dst=a1;
     u32 k0=key?z63g_ld32(key):9u,k1=key?z63g_ld32(key+4u):9u,k2=key?z63g_ld32(key+8u):9u,k3=key?z63g_ld32(key+12u):0u;
     u64 r=stock_hv_rate(OG_PASS);
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage, large class: key {1, 1, 0, rate} (k = 0x25 + rate - 4): rows 39..41,
+     * 5.4K 10-bit at 29.97/25/23.976p, +4 0x1500000A (width << 16 | depth), +8 0xBD0 -> 0x12C0000A,
+     * 0xC80. */
+    if(k0==1u&&k1==1u&&k2==0u&&k3-6u<3u&&dst&&hv_on_cls(p,HV_CLASS_LARGE)&&z63g_ld32(dst+4u)==0x1500000au&&
+       z63g_ld32(dst+8u)==0xbd0u) {
+        *(volatile u32 *)(uintptr_t)(dst+4u)=0x12c0000au;
+        *(volatile u32 *)(uintptr_t)(dst+8u)=HVL_ROWS;
+        return r;
+    }
+#endif
 #ifdef Z63_OG_HEVC10
     /* key {1, 1, 2, rate}: the 10-bit UHD rows 49..51 (+4 0x0F00000A) */
-    if(k0==1u&&k1<2u&&k2==2u&&k3-6u<3u&&dst&&hv_on(p)&&z63g_ld32(dst+8u)==0x870u)
+    if(k0==1u&&k1<2u&&k2==2u&&k3-6u<3u&&dst&&HV_ON4(p)&&z63g_ld32(dst+8u)==0x870u)
 #else
-    if(k0==1u&&k1==0u&&k2==2u&&k3-6u<3u&&dst&&hv_on(p)&&z63g_ld32(dst+8u)==0x870u)
+    if(k0==1u&&k1==0u&&k2==2u&&k3-6u<3u&&dst&&HV_ON4(p)&&z63g_ld32(dst+8u)==0x870u)
 #endif
         *(volatile u32 *)(uintptr_t)(dst+8u)=0xa00u;
     return r;
@@ -219,9 +337,24 @@ u64 g10_hv_nctg_101(OG_ARGS) {
     u64 p=z63g_page();
     u32 mode=a0?z63g_ld32(a0+0xcu):0u,proxy=a0?hv_ld8(a0+0xecu):1u;
     u64 r=stock_hv_nctg_101(OG_PASS);
-    if(a1&&!proxy&&mode==2u&&hv_on(p)&&z63g_ld32(a1+0xc4u)==0x08700f00u)*(volatile u32 *)(uintptr_t)(a1+0xc4u)=0x0a000f00u;
+    if(a1&&!proxy&&mode==2u&&HV_ON4(p)&&z63g_ld32(a1+0xc4u)==0x08700f00u)*(volatile u32 *)(uintptr_t)(a1+0xc4u)=0x0a000f00u;
     return r;
 }
+
+#ifdef Z63_OG_HEVCL
+/* ---- NCTG width getter 0x40706F18(x0 = context, x1 = record) -> 1, through its descriptor pointer
+ * word 0xA029934B0 (the two-class stage only): main file (+0xEC 0), mode +0xC (<= 7) through table
+ * 0x441BB192, mode 7 0x1500 -> record +0xA4. In a large-class session 5376 -> 4800. Inputs are read
+ * before the stock call. */
+u64 g10_hv_nctg_w(OG_ARGS) {
+    u64 p=z63g_page();
+    u32 mode=a0?z63g_ld32(a0+0xcu):0u,proxy=a0?hv_ld8(a0+0xecu):1u;
+    u64 r=stock_hv_nctg_w(OG_PASS);
+    if(a1&&!proxy&&(u32)r==1u&&mode==7u&&hv_on_cls(p,HV_CLASS_LARGE)&&og_ld16(a1+0xa4u)==0x1500u)
+        *(volatile u16 *)(uintptr_t)(a1+0xa4u)=0x12c0u;
+    return r;
+}
+#endif
 
 /* ---- display of the stored choice (pure display: no setting, state, reservation or geometry is
  * written; only the stock widget the stock code just bound). Two value widgets show a short text
@@ -258,11 +391,32 @@ u64 stock_hv_colour(u64,u64,u64,u64,u64,u64,u64,u64);     /* 0x40409F64 (widget,
 HV_ASSET static const char hv_s0[]="3:2 30";
 HV_ASSET static const char hv_s1[]="3:2 25";
 HV_ASSET static const char hv_s2[]="3:2 24";
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: the large class's short labels share slots 243..245 (only the stored choice
+ * is ever shown, and it is of one class): j 3..5 store them. Its icons ascend (5.4K 10-bit rows
+ * 41..43 +0x14 0x1823 / 0x1825 / 0x1827 for the summary; strip positions 2..4 of 0xA028BFF64
+ * 0x1847 / 0x184B / 0x184F, outlines one above, for the tile and the indicator), so their steps
+ * below are negative (they wrap). */
+HV_ASSET static const char hv_t0[]="4.8K 30";
+HV_ASSET static const char hv_t1[]="4.8K 25";
+HV_ASSET static const char hv_t2[]="4.8K 24";
+#define HVL_SUM_ICON0   0x1823u
+#define HVL_TILE_ICON0  0x1847u
+__attribute__((noinline)) static void hv_short_store(u32 j) {
+    if(j==0u)ENT_STORE(243u,hv_s0);
+    else if(j==1u)ENT_STORE(244u,hv_s1);
+    else if(j==2u)ENT_STORE(245u,hv_s2);
+    else if(j==3u)ENT_STORE(243u,hv_t0);
+    else if(j==4u)ENT_STORE(244u,hv_t1);
+    else ENT_STORE(245u,hv_t2);
+}
+#else
 __attribute__((noinline)) static void hv_short_store(u32 j) {
     if(j==0u)ENT_STORE(243u,hv_s0);
     else if(j==1u)ENT_STORE(244u,hv_s1);
     else ENT_STORE(245u,hv_s2);
 }
+#endif
 /* The restore: a widget at type 3 with one of the short slots (only these adapters make one) is
  * cleared and, when `icon0` is given, put back to type 1 with the icon of its pair (icon0 - k *
  * step): the summary's stock bind 0x4040A1AC binds at the widget's own type, so it must find
@@ -275,11 +429,20 @@ __attribute__((noinline)) static void hv_short_restore(u64 w,u32 icon0,u32 step)
 }
 /* A widget at type 1 holding icon v0 - k * step (k 0..2) becomes text slot 243 + k while hv_shows;
  * `colour` nonzero: also the text colour (0x40409F64, as stock's own text tiles set it). */
+#ifdef Z63_OG_HEVCL
+/* (two-class stage: l 3 for the large class's icons and texts, else 0) */
+__attribute__((noinline)) static void hv_short_show(u64 p,u64 w,u32 v0,u32 step,u32 colour,u32 l) {
+#else
 __attribute__((noinline)) static void hv_short_show(u64 p,u64 w,u32 v0,u32 step,u32 colour) {
+#endif
     if(!w||z63g_ld32(w+0xcu)!=1u)return;
     u32 v=z63g_ld32(w+8u),j=v==v0?0u:v==v0-step?1u:v==v0-2u*step?2u:Z63_OG_HEVC_NONE;
     if(!hv_shows(p,j))return;
+#ifdef Z63_OG_HEVCL
+    hv_short_store(j+l);
+#else
     hv_short_store(j);
+#endif
     stock_ent_clear((void *)(uintptr_t)w);
     if(!(stock_ent_set_value((void *)(uintptr_t)w,3u,HV_SHORT0+j)&1u))stock_ent_set_value((void *)(uintptr_t)w,1u,v);
     else if(colour)stock_hv_colour(w,colour,0,0,0,0,0,0);
@@ -292,7 +455,15 @@ u64 g10_hv_sumfind(OG_ARGS) {
 }
 u64 g10_hv_sum(OG_ARGS) {
     u64 p=z63g_page();
+#ifdef Z63_OG_HEVCL
+    if(a0&&hv_shows(p,hv_slots())) {
+        u64 w=stock_hv_find(a0,HV_SUM_ROW,HV_SUM_CHILD,0,0,0,0,0);
+        if(hv_slot_class()==HV_CLASS_LARGE)hv_short_show(p,w,HVL_SUM_ICON0,(u32)-2,0,3u);
+        else hv_short_show(p,w,HV_SUM_ICON0,2u,0,0u);
+    }
+#else
     if(a0&&hv_shows(p,hv_slots()))hv_short_show(p,stock_hv_find(a0,HV_SUM_ROW,HV_SUM_CHILD,0,0,0,0,0),HV_SUM_ICON0,2u,0);
+#endif
     return stock_hv_find(OG_PASS);
 }
 __attribute__((used,noinline)) u64 g10_hv_tcell_c(u64 cell,u64 element) {
@@ -312,7 +483,12 @@ OG_LOAD_P
 );
 u64 g10_hv_tile(OG_ARGS) {
     u64 p=z63g_page();
+#ifdef Z63_OG_HEVCL
+    if(p&&hv_slot_class()==HV_CLASS_LARGE)hv_short_show(p,a0,HVL_TILE_ICON0,(u32)-4,HV_TILE_COLOUR,3u);
+    else if(p)hv_short_show(p,a0,HV_TILE_ICON0,4u,HV_TILE_COLOUR,0u);
+#else
     if(p)hv_short_show(p,a0,HV_TILE_ICON0,4u,HV_TILE_COLOUR);
+#endif
     return stock_hv_tdone(OG_PASS);
 }
 
@@ -357,11 +533,21 @@ __attribute__((noinline)) static u64 hv_lv_widget(u32 item) {
 }
 /* The pair index of a live-view fill (k 0..2) or outline (k 0..2 of icon0 + 1) icon, else 3. */
 static u32 hv_lv_index(u32 v,u32 icon0){return v==icon0?0u:v==icon0-4u?1u:v==icon0-8u?2u:3u;}
+#ifdef Z63_OG_HEVCL
+/* (two-class stage: the large class's icons ascend: k 0..2 of icon0 + 4k) */
+static u32 hvl_lv_index(u32 v,u32 icon0){return v==icon0?0u:v==icon0+4u?1u:v==icon0+8u?2u:3u;}
+#endif
 __attribute__((noinline)) static void hv_lv_show(u64 p,u64 w,u32 colour) {
     if(!w||z63g_ld32(w+0xcu)!=1u)return;
+#ifdef Z63_OG_HEVCL
+    u32 v=z63g_ld32(w+8u),l=hv_slot_class()==HV_CLASS_LARGE?3u:0u,j=l?hvl_lv_index(v,HVL_TILE_ICON0):hv_lv_index(v,HV_TILE_ICON0);
+    if(j>=3u||!hv_shows(p,j))return;
+    hv_short_store(j+l);
+#else
     u32 v=z63g_ld32(w+8u),j=hv_lv_index(v,HV_TILE_ICON0);
     if(j>=3u||!hv_shows(p,j))return;
     hv_short_store(j);
+#endif
     stock_ent_clear((void *)(uintptr_t)w);
     if(!(stock_ent_set_value((void *)(uintptr_t)w,3u,HV_SHORT0+j)&1u))stock_ent_set_value((void *)(uintptr_t)w,1u,v);
     else {
@@ -386,7 +572,11 @@ u64 g10_hv_lvo(OG_ARGS) {
     u64 f=hv_lv_widget(HV_LV_FILL),w=hv_lv_widget(HV_LV_OUTLINE);
     if(!f||!w||z63g_ld32(f+0xcu)!=3u||z63g_ld32(w+0xcu)!=1u)return r;
     u32 k=z63g_ld32(f+8u)-HV_SHORT0;
+#ifdef Z63_OG_HEVCL
+    if(k<3u&&(hv_slot_class()==HV_CLASS_LARGE?hvl_lv_index(z63g_ld32(w+8u),HVL_TILE_ICON0+1u):hv_lv_index(z63g_ld32(w+8u),HV_TILE_ICON0+1u))==k) {
+#else
     if(k<3u&&hv_lv_index(z63g_ld32(w+8u),HV_TILE_ICON0+1u)==k) {
+#endif
         stock_ent_clear((void *)(uintptr_t)w);
         stock_hv_redraw(w,1,0,0,0,0,0,0);
     }

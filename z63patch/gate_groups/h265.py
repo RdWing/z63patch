@@ -42,3 +42,7 @@ GROUP = Group(
     stock_calls={'stock_memcpy': 0x4163B5C0, 'stock_rate_leaf': RATE_LEAF},
     replay_tests=('tests/test_arm_time_s7_h265.py',),
     movie_publish=True)   # The tier is read under ACT on the fresh row copy; no read while recording
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS = (_all2_variant(GROUP),)

@@ -100,3 +100,55 @@ GROUP = Group(
     hook_stores=True,
     replay_tests=('tests/test_arm_time_s7_prores.py', 'tests/test_arm_time_s7_movie_publish.py'),
     movie_publish=True)
+
+# The experimental ProRes RAW quality stage (not in s7-all, in no package): G4 and G2 built with
+# -DZ63_PRRAW. File type 5 offers HQ (stock) and Normal through G2's quality row; Normal is its own
+# choice in the settings record (RAW Normal, carried by the H.265 and Log fields together:
+# native/arm_time/settings_record.c), separate from the ProRes 422 grade; a reader built without the
+# switch reads a record with RAW Normal as foreign. One record more, the RAW sample
+# description call; records 1, 2, 3 and 5 also serve the RAW path (native/arm_time/groups/prores.c).
+# Nothing changes for any other stage: the switch is compile-time and absent there.
+import dataclasses as _dc   # noqa: E402
+
+PRRAW_STAGE = 's7-prraw'
+PRRAW_DEFINE = '-DZ63_PRRAW'
+RAW_TEMPLATE_CALL = 0x40CEFF38   # bl 0x40CE5C60 with x1 = 0x42B714CA ("aprh", "Apple ProRes RAW HQ"), w2 = 0x56
+
+
+def prraw_variant(group, **changes):
+    """The group as built for the ProRes RAW quality stage: same id, slot and source, name
+    `<name>_prraw`, plus the define (and `changes`, plain field values)."""
+    return _dc.replace(group, name=f'{group.name}_prraw', title=f'{group.title} (ProRes RAW quality stage)',
+                       defines=tuple(group.defines) + (PRRAW_DEFINE,), **changes)
+
+
+_RAW_PURPOSE = {
+    FOURCC_CALL: ' On the RAW path (0x40CEB2D4) "aprn" becomes "aprh" and the RAW grade goes to G4 state.',
+    0x4067C56C: ' "ProRes RAW HQ" becomes "ProRes RAW" for a parsed "aprn".',
+    TYPE_SITE: ' On the RAW branch 0x40D22A38 with Normal published, type 4 stored at 0xA03324DF4 becomes 5.',
+    0x40519A8C: ' 0x42BEB13A ("ProRes RAW HQ", key 5) becomes "ProRes RAW" while Normal is published.'}
+
+
+def _prraw_records():
+    out = []
+    for r in GROUP.records:
+        r = _dc.replace(r, purpose=r.purpose + _RAW_PURPOSE.get(r.address, ''))
+        if r.address == 0x40519A8C:
+            out.append(Code(address=RAW_TEMPLATE_CALL, old=bl_word(RAW_TEMPLATE_CALL, 0x40CE5C60), symbol='g4_template_call', link=True,
+                            cls='A', wrapper='C', set=SET, rank=5, needs_q=False, stores=False,
+                            purpose='MOV sample description, ProRes RAW: bl 0x40CE5C60 -> bl g4_template_call (the stock write '
+                                    'of 0x42B714CA, then for Normal "aprn", name length 16 and " HQ" cleared by three more '
+                                    'writes through the same stock writer)'))
+            r = _dc.replace(r, rank=6)
+        out.append(r)
+    return tuple(out)
+
+
+PRRAW = prraw_variant(GROUP, records=_prraw_records(),
+                      replay_tests=GROUP.replay_tests + ('tests/test_arm_time_s7_prraw.py',))
+VARIANTS = (PRRAW,)
+STAGES[PRRAW_STAGE] = ('marker', 'menu_prraw', PRRAW.name)
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS += (_all2_variant(PRRAW, name='prores_all2'),)   # the ProRes RAW quality form, with its extra record

@@ -46,6 +46,16 @@ static inline __attribute__((always_inline)) u32 hv_on(u64 p) {
     u32 t=hv_tok(p);
     return t&&z63g_ld32(HV_HANDLE)==t&&hv_ld8(HV_FLAG)==1u&&z63g_ld32(HV_MODE)==2u;
 }
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: the latch holds the session's class (1 the 4K class, 2 the large class);
+ * hv_on is the session predicate for both, hv_on_cls(p, c) for one class only. */
+static inline __attribute__((always_inline)) u32 hv_on_cls(u64 p,u32 c) {
+    return hv_on(p)&&og_st(p)[HV_LATCH]==c;
+}
+#define HV_ON4(p)       hv_on_cls(p,1u)
+#else
+#define HV_ON4(p)       hv_on(p)
+#endif
 /* The slots of an H.265 3:2 choice: file type H.265 8-bit, size UHD, rate 6..8 -> the pair index
  * 0..2, else Z63_OG_HEVC_NONE. */
 #ifdef Z63_OG_HEVC10
@@ -55,8 +65,23 @@ static inline __attribute__((always_inline)) u32 hv_on(u64 p) {
 #define HV_SLOT_SIZE10  0xa03f0efccull
 #define HV_SLOT_RATE10  0xa03f0efd0ull
 static inline u32 hv_ft_ok(u32 ft){return ft==HV_FILE_TYPE||ft==HV_FILE_TYPE10;}
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: the class of the current slots' choice, from the stored stock size code of
+ * the current file type: 1 the 4K class (size 2), 2 the large class (H.265 10-bit size 7), 0 none. */
+#define HV_SIZE_LARGE   7u                     /* H.265 10-bit frame size 5376 x 3024: the large class */
+#define HV_CLASS_4K     1u
+#define HV_CLASS_LARGE  2u
+static inline __attribute__((always_inline)) u32 hv_slot_class(void) {
+    u32 ft=z63g_ld32(OG_SLOT_FILE_TYPE);
+    u32 s=ft==HV_FILE_TYPE10?z63g_ld32(HV_SLOT_SIZE10):ft==HV_FILE_TYPE?z63g_ld32(Z63_SLOT_KEY_0F3F):0u;
+    return s==HV_SIZE_UHD?HV_CLASS_4K:ft==HV_FILE_TYPE10&&s==HV_SIZE_LARGE?HV_CLASS_LARGE:0u;
+}
+#endif
 static inline __attribute__((always_inline)) u32 hv_slots(void) {
     u32 ft=z63g_ld32(OG_SLOT_FILE_TYPE);
+#ifdef Z63_OG_HEVCL
+    if(ft==HV_FILE_TYPE10&&z63g_ld32(HV_SLOT_SIZE10)==HV_SIZE_LARGE)return z63_og_hevcl_index(HV_SIZE_LARGE,z63g_ld32(HV_SLOT_RATE10));
+#endif
     if(ft==HV_FILE_TYPE10)return z63_og_hevc_index(z63g_ld32(HV_SLOT_SIZE10),z63g_ld32(HV_SLOT_RATE10));
     if(ft!=HV_FILE_TYPE)return Z63_OG_HEVC_NONE;
     return z63_og_hevc_index(z63g_ld32(Z63_SLOT_KEY_0F3F),z63g_ld32(Z63_SLOT_KEY_0F40));
@@ -75,13 +100,17 @@ __attribute__((noinline)) static u32 hv_word_chosen(u32 word) {
     int kind=z63_settings_decode(word,&v);
     if(!(kind==Z63_RECORD_V2||kind==Z63_RECORD_V3)||!v.open_gate)return 0;
     u32 d=((word>>24)^settings_crc((word>>8)&65535u))&255u;
+#ifdef Z63_OG_HEVCL
+    /* the large-class form belongs to H.265 10-bit only (decode set open_gate: its own size and rate) */
+    if(z63_og_hevcl_find((word>>8)&65535u,d)<Z63_OG_HEVC_NONE)return z63g_ld32(OG_SLOT_FILE_TYPE)==HV_FILE_TYPE10;
+#endif
 #ifdef Z63_OG_HEVC10
     /* and the choice belongs to the current file type (bit 20 clear: H.265 10-bit) */
     if(!((word>>20)&1u)!=(z63g_ld32(OG_SLOT_FILE_TYPE)==HV_FILE_TYPE10))return 0;
 #endif
     return z63_og_hevc_find(d)<Z63_OG_HEVC_NONE;
 }
-/* Display only: the pair index 0..2 the STORED word's H.265 term names, whatever the slots hold
+/* Display only (two-class stage: 3..5 for the large-class form): the pair index 0..2 the STORED word's H.265 term names, whatever the slots hold
  * now, else Z63_OG_HEVC_NONE: a v2/v3 record with a good CRC, bit 20 of the form (set: 8-bit; with
  * the 10-bit part, clear for file type H.265 10-bit) and an H.265 term. The decoded open-gate bit
  * is not used: it is set only when the term matches the current slots. For a display keyed on a
@@ -90,6 +119,13 @@ __attribute__((noinline)) static u32 hv_word_term(u32 word) {
     struct z63_feature_settings v;
     int kind=z63_settings_decode(word,&v);
     if(kind!=Z63_RECORD_V2&&kind!=Z63_RECORD_V3)return Z63_OG_HEVC_NONE;
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage: the large-class form gives 3 + j (H.265 10-bit only) */
+    {
+        u32 lj=z63_og_hevcl_find((word>>8)&65535u,((word>>24)^settings_crc((word>>8)&65535u))&255u);
+        if(lj<Z63_OG_HEVC_NONE)return z63g_ld32(OG_SLOT_FILE_TYPE)==HV_FILE_TYPE10?3u+lj:Z63_OG_HEVC_NONE;
+    }
+#endif
 #ifdef Z63_OG_HEVC10
     if(((word>>20)&1u)!=(z63g_ld32(OG_SLOT_FILE_TYPE)!=HV_FILE_TYPE10))return Z63_OG_HEVC_NONE;
 #else

@@ -620,6 +620,10 @@ def verify(stock, candidate, stage, *, recipe_data=None, pinned=True, extra=()):
     need(len(set(names)) == len(names) and all(n in declared for n in names), f'composition {names} names undeclared groups')
     groups = sorted((declared[n] for n in names), key=lambda g: g.id)
     need(not any(g.test_only for g in groups) or extra, 'a test-only group in a recipe')
+    try:
+        GG.check_record_format(groups)
+    except ValueError as e:
+        raise Reject(f'declarations: {e}')
     ids = {g.id for g in groups}
     for g in groups:
         need(set(g.requires) <= ids, f'{g.name}: dependencies {sorted(set(g.requires) - ids)} not composed')

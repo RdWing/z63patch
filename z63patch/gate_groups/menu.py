@@ -82,7 +82,8 @@ import struct
 
 from . import Group, Code, Data, Value16, Shared, Entry, Asset, Sanitise, SAVE_TERM, VIDEO_MENU_SET, bl_word
 
-STAGES = {'s7-menu': ('marker', 'menu'), 's7-menu-h265': ('marker', 'menu', 'h265')}
+STAGES = {'s7-menu': ('marker', 'menu'), 's7-menu-h265': ('marker', 'menu', 'h265'),
+          's7-blackseq-optin-row': ('marker', 'menu_optin', 'blacklevel_seq_optin')}
 
 MAIN_SHA256 = '236bbd874e0942fd91fb54a99af456f4ebcc0fd966af930753c43efd1839fe87'
 BASE, DATA_VA, DATA_OFFSET = 0x40160000, 0xA02808000, 0x5095000
@@ -223,7 +224,126 @@ GROUP = Group(
     replay_tests=('tests/test_arm_time_s7_menu.py',),
     movie_publish=True)   # G2 never reads the published word (menus show the stored word)
 
+# ---- the stills black level opt-in row (built with -DZ63_BL_OPTIN) ----
+# Custom settings: object 0x193, page record 0xA028C1F40 {+0x10 rows, +0x18 event pointers, +0x20
+# count 97}, handler table 0xA028F6CB0 {+0 entry 0x4053B07C, +8 leave 0x4053B39C, +0x20 refresh}.
+# Row 29 (id 0x3487, label 0x448 "Disable") is hidden by the entry's call 0x4053B150 on every pass;
+# its stock event table opens object 0x1BF and no other table does. The row is re-used, unchanged in
+# rodata: shown with a text-slot label while G2 and G13 are live, its event pointer replaced in a
+# copy of the 97 pointers so its OK events open G2's own sub-page (object 0x119, the descriptor
+# 0xA028CB2C0 every G2 page uses) with Off / On. Every other pointer, row and table stays stock.
+# Two stock paths that would carry the stock id onward are closed while the row can be shown:
+#  - Recent Settings records the current row on OK when its registry record is addable (custom
+#    record 51 at 0xA0284ACDC: {0x3487, picker 0x3F55, page 0x193, target 0x1BF, addable 1}); the
+#    addable half-word is 0 while installed, so 0x3487 never enters the stored list (key 0x481E);
+#  - the page's leave handler stores the cursor's in-group offset (0xA0348A48C, key 0x18BA), and
+#    the group-open handlers put the cursor back there without a hidden-row check: the wrapper
+#    turns an offset naming row 29 into row 28's (same group d) after the stock leave.
+CS_PAGE, CS_ROWS, CS_EVENTS_STOCK, CS_COUNT = 0xA028C1F40, 0x43B486F0, 0x43B497A0, 97
+CS_EVENTS = CS_PAGE + 0x18
+CS_HANDLERS, CS_ENTRY, CS_LEAVE = 0xA028F6CB0, 0x4053B07C, 0x4053B39C
+CS_ROW, CS_ID, CS_LABEL, CS_TARGET = 29, 0x3487, 0x448, 0x1BF
+CS_SHOW, ROW_STATE = 0x4053B150, 0x403C2F78                  # entry: bl 0x403C2F78(window, 29, 1)
+CS_VALUE, ROW_VALUE = 0x4053D68C, 0x4052C900                 # refresh: bl 0x4052C900(window, 0x3487, 0x4DC0)
+CS_REGISTRY = 0xA0284AADE + 51 * 10                          # custom family record 51
+CS_ADDABLE = CS_REGISTRY + 8
+CS_GROUP, CS_FIRST = 3, 27                                   # group d (0x42BC0E94[3] = 0x32A6, row 27)
+CS_OFFSET_SET = 0x4052E988                                   # (group, offset) -> 0xA0348A48C[group]
+CS_SET = 'custom_menu'
+OPTIN_ITEMS = dict(ITEM_BL_0=11813, ITEM_BL_1=11815)
+OPTIN_TEXT_SLOTS = (270, 271, 272)
+OPEN_DONE = 0x403C2C5C                                       # the stock open handler of row 29's sub-page events
+REFUSE = GUARD_2AE                                           # 0x403C2D0C: returns 0
+
+
+def optin_tables(stock):
+    """The stock inputs of the opt-in row, read and checked from the user's MAIN."""
+    t = stock_tables(stock)
+    q = lambda va: struct.unpack_from('<Q', stock, off(va))[0]
+    w = lambda va: struct.unpack_from('<I', stock, off(va))[0]
+    h = lambda va: struct.unpack_from('<H', stock, off(va))[0]
+    _need((q(CS_PAGE + 0x10), q(CS_EVENTS), h(CS_PAGE + 0x20)) == (CS_ROWS, CS_EVENTS_STOCK, CS_COUNT), 'custom page words')
+    _need((q(CS_HANDLERS), q(CS_HANDLERS + 8)) == (CS_ENTRY, CS_LEAVE), 'custom page handlers')
+    rows = [struct.unpack_from('<11I', stock, off(CS_ROWS + 44 * i)) for i in range(CS_COUNT)]
+    _need(rows[CS_ROW][:3] == (CS_LABEL,) * 3 and rows[CS_ROW][6] == CS_ID and [r[6] for r in rows].count(CS_ID) == 1, 'custom row 29')
+    _need(rows[CS_FIRST][6] == 0x32A6 and rows[CS_ROW - 1][6] == 0x32AB, 'custom group d rows')
+    _need(w(CS_SHOW - 0x18) == 0x528690E1 and w(CS_SHOW - 4) == 0x52800022 and w(CS_SHOW) == bl_word(CS_SHOW, ROW_STATE), 'hide call of row 29')
+    _need(w(CS_VALUE - 0xC) == 0x528690E1 and w(CS_VALUE - 8) == 0x5289B802 and w(CS_VALUE) == bl_word(CS_VALUE, ROW_VALUE), 'refresh lookup of row 29')
+    _need(struct.unpack_from('<5H', stock, off(CS_REGISTRY)) == (CS_ID, 0x3F55, 0x193, CS_TARGET, 1), 'registry record of row 29')
+    events = list(struct.unpack_from(f'<{CS_COUNT}Q', stock, off(CS_EVENTS_STOCK)))
+    table = []
+    for i in range(80):
+        r = struct.unpack_from('<4Q', stock, off(events[CS_ROW] + 32 * i))
+        table.append(r)
+        if r[0] == 1010:
+            break
+    _need(table[-1][0] == 1010, 'row 29 event table')
+    opens = [r for r in table if r[3] == CS_TARGET]
+    _need([r[0] for r in opens] == [0x2B3, 0x2B8, 0x2CC, 0x2DB] and all(r[1] == OPEN_DONE and r[2] == 0 for r in opens), 'row 29 transitions')
+    _need(sum(1 for e in events if e == events[CS_ROW]) == 1, 'row 29 event table shared')
+    return dict(t, cs_events=events, cs_table=table)
+
+
+def optin_header(stock):
+    """stock_header plus the opt-in row's stock tables."""
+    t = optin_tables(stock)
+    ull = lambda v: f'{v:#x}ull'
+    ev = t['cs_events']
+    lines = [stock_header(stock).rstrip('\n'),
+             '#define Z63_G2_CS_EVENTS_A ' + ','.join(ull(e) for e in ev[:CS_ROW]),
+             '#define Z63_G2_CS_EVENTS_B ' + ','.join(ull(e) for e in ev[CS_ROW + 1:]),
+             f'#define Z63_G2_CS_ROWS {len(t["cs_table"])}u',
+             '#define Z63_G2_CS_TABLE(X) ' + ' '.join(f'X({",".join(ull(v) for v in r)})' for r in t['cs_table'])]
+    return '\n'.join(lines) + '\n'
+
+
+def optin_row(group, **changes):
+    """`group` (G2 or one of its variants) with the stills black level opt-in row (-DZ63_BL_OPTIN_ROW): the
+    record format with the opt-in markers (-DZ63_PRRAW -DZ63_BL_OPTIN, as G13's opt-in variant), the five records
+    of the row, its entries, stock calls and text slots. Named `<name>_optin` unless `changes` says."""
+    import dataclasses
+    defines = tuple(group.defines) + tuple(d for d in ('-DZ63_PRRAW', '-DZ63_BL_OPTIN', '-DZ63_BL_OPTIN_ROW') if d not in group.defines)
+    records = (
+        Value16(address=CS_ADDABLE, old=1, new=0, cls='D', set=CS_SET, rank=1, all_or_none=True, needs_q=True,
+                purpose='Recent Settings registry, custom record 51 (row 0x3487): addable 1 -> 0, so the re-used row id is never recorded'),
+        Data(address=CS_HANDLERS + 8, old=CS_LEAVE, symbol='z63_g2_cs_leave', cls='D', wrapper='C', set=CS_SET, rank=2,
+             all_or_none=True, needs_q=True, stores=True,
+             purpose='custom page leave handler 0xA028F6CB8 -> z63_g2_cs_leave (stock leave, then an offset naming row 29 becomes row 28\'s)'),
+        Data(address=CS_EVENTS, old=CS_EVENTS_STOCK, symbol='z63_g2_cs_events', cls='D', wrapper='S', target='data', set=CS_SET,
+             rank=3, all_or_none=True, needs_q=True,
+             purpose='custom page event pointers 0xA028C1F58 -> z63_g2_cs_events (97, row 29 through z63_g2_open_optin)'),
+        Code(address=CS_VALUE, old=bl_word(CS_VALUE, ROW_VALUE), symbol='z63_g2_cs_value', link=True, cls='A', wrapper='C',
+             set=CS_SET, rank=4, all_or_none=True, needs_q=True, stores=True,
+             purpose='custom page refresh: bl 0x4052C900 (row 0x3487, 0x4DC0) -> z63_g2_cs_value (row shown: its label, no stock value)'),
+        Code(address=CS_SHOW, old=bl_word(CS_SHOW, ROW_STATE), symbol='z63_g2_cs_show', link=True, cls='A', wrapper='C',
+             set=CS_SET, rank=5, all_or_none=True, needs_q=True, stores=True,
+             purpose='custom page entry: bl 0x403C2F78 (row 29 hidden) -> z63_g2_cs_show (G2 and G13 live: label slot 270, shown)'),
+    )
+    stock_calls = dict(group.stock_calls, stock_cs_row_state=ROW_STATE, stock_cs_leave=CS_LEAVE, stock_cs_offset=CS_OFFSET_SET,
+                       stock_widget_value=0x40409F44, stock_widget_clear=0x40405598)
+    entries = tuple(group.entries) + (Entry('z63_g2_open_optin', wrapper='S', stores=True), Entry('z63_g2_guard_optin', wrapper='S'),
+                                      Entry('z63_g2_guard_optin_parent', wrapper='S'), Entry('z63_g2_pick_optin', wrapper='A', stores=True))
+    fields = dict(name=f'{group.name}_optin', title=f'{group.title} with the stills black level opt-in row',
+                  defines=defines, records=tuple(group.records) + records, stock_calls=stock_calls, entries=entries,
+                  text_slots=tuple(group.text_slots) + OPTIN_TEXT_SLOTS,
+                  stock_header='z63patch.gate_groups.menu:optin_header',
+                  replay_tests=tuple(group.replay_tests) + ('tests/test_arm_time_s7_menu_optin.py',))
+    fields.update(changes)
+    return dataclasses.replace(group, **fields)
+
+
 # The experimental H.265 3:2 stage (gate_groups.OG_HEVC_STAGE): this group with -DZ63_OG_HEVC (the
 # record format with the three H.265 3:2 terms, settings_bind.h). Not in s7-all, in no package.
 from . import og_hevc_variant as _og_hevc_variant   # noqa: E402
-VARIANTS = (_og_hevc_variant(GROUP), _og_hevc_variant(GROUP, ten=True))
+VARIANTS = (_og_hevc_variant(GROUP), _og_hevc_variant(GROUP, ten=True), _og_hevc_variant(GROUP, large=True))
+# The experimental ProRes RAW quality stage (gate_groups.prores.PRRAW_STAGE): this group with
+# -DZ63_PRRAW (file type 5 gets a quality page HQ/Normal, saved in G4's field). Not in s7-all.
+from .prores import prraw_variant as _prraw_variant   # noqa: E402
+# The stills black level opt-in row (stage s7-blackseq-optin-row, with G13's opt-in variant).
+VARIANTS += (optin_row(GROUP),)
+VARIANTS += (_prraw_variant(GROUP),)
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format
+# and the stills black level opt-in row (G13 there is the opt-in variant built the same way).
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS += (optin_row(_all2_variant(GROUP), name='menu_all2'),)

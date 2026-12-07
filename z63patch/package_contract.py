@@ -21,7 +21,7 @@ old-layout branch of verify_main, so the gate path never loads it (tests/test_ga
 from .image import require
 
 OLD_RECIPES=('stock','prores','precapture','prores-precapture','settings-v2','h265-quality','metadata-recovery','h265-metadata-recovery','video-menu-icons')
-GATE_RECIPES={'arm-time-all':'s7-all'}
+GATE_RECIPES={'arm-time-all':'s7-all2'}
 DELIVERABLE='arm-time-all'
 RECIPES=OLD_RECIPES+tuple(GATE_RECIPES)
 

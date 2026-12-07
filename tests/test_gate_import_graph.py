@@ -10,12 +10,12 @@
 #
 #   Copyright (C) 2026 RdWing
 #
-"""The gate path (arm-time-all / s7-all) loads no old-layout module that holds stock bytes.
+"""The gate path (arm-time-all / s7-all2) loads no old-layout module that holds stock bytes.
 
 Each entry point runs in a fresh interpreter, which reports the z63patch modules in sys.modules at
 exit. None may be an old-layout module (FORBIDDEN), and every one must be in GATE_MODULES, the set
 a source tree for the deliverable needs (the public source tree). Without inputs only the
-imports and --help run; with Z63_STOCK_MAIN and clang the s7-all build and both verifiers run in
+imports and --help run; with Z63_STOCK_MAIN and clang the s7-all2 build and both verifiers run in
 full; with Z63_STOCK_PACKAGE and Z63_PACKAGE_KEY the keyed package build and its verification do."""
 import importlib.util
 import json
@@ -36,7 +36,7 @@ NEEDS_MAIN = STOCK and Path(STOCK).is_file() and shutil.which('clang')
 REAL = (os.environ.get('Z63_STOCK_PACKAGE') and os.environ.get('Z63_PACKAGE_KEY') and
         importlib.util.find_spec('cryptography') and shutil.which('clang'))
 OLD_LAYOUT = importlib.util.find_spec('z63patch.verify') and importlib.util.find_spec('z63patch.log_record')
-S7_ALL = '54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b'
+S7_ALL = '6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76'
 
 # Old-layout modules with literal stock bytes (and edit_digest, which only verify uses).
 FORBIDDEN = {'z63patch.verify', 'z63patch.edit_digest', 'z63patch.log_record'}
@@ -154,11 +154,11 @@ class GateImportGraph(unittest.TestCase):
     def test_s7_all_build_and_verifiers(self):
         with tempfile.TemporaryDirectory() as t:
             out = Path(t) / 'out'
-            _, output = self.check('script', str(ROOT / 'tools/build_arm_time.py'), STOCK, '--stage', 's7-all',
+            _, output = self.check('script', str(ROOT / 'tools/build_arm_time.py'), STOCK, '--stage', 's7-all2',
                                    '--check', '--output', out)
             self.assertIn(S7_ALL, output)
             self.check('script', str(ROOT / 'tools/verify_arm_time.py'), STOCK, out / 'MAIN.DO_NOT_FLASH.raw',
-                       '--stage', 's7-all')
+                       '--stage', 's7-all2')
 
     @unittest.skipUnless(REAL, 'needs Z63_STOCK_PACKAGE, Z63_PACKAGE_KEY, cryptography and clang')
     def test_keyed_package_build_and_verify(self):

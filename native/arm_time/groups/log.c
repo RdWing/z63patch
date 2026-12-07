@@ -88,21 +88,30 @@ void stock_text_store(const char *text,u32 slot,u32 style);
 void stock_text_bind(void *widget,u32 slot);
 
 /* The log field of a settings word exactly as native/feature_settings.c (Z63_SETTINGS_SHARED_V3)
- * decodes it: a v2 (0xa000) or v3 (0xc000) record with its CRC and valid fields, log 1 or 2;
+ * decodes it: a v2/v3 record (marker as settings_bind.h) with its CRC and valid fields, log 1 or 2;
  * else 0. Written out here (no pointer out-argument) so the wrappers store nothing outside their
  * frame. A legacy ProRes record (byte 1 = 0x63, byte 2 <= 3) never carries a v2/v3 marker in
  * byte 2, so the decoder's legacy test changes nothing here. */
 static inline u32 g8_log_field(u32 word) {
     u32 payload=(word>>8)&0xffffu,mark=payload&0xe000u,crc=0;
-    if(!payload||(mark!=0xa000u&&mark!=0xc000u))return 0;
+    if(!payload||!Z63_MARK_OK(mark))return 0;
 #pragma clang loop unroll(full)
     for(u32 i=0;i<2;i++) {
         crc^=(payload>>(i*8))&255u;
 #pragma clang loop unroll(full)
         for(u32 b=0;b<8;b++)crc=((crc<<1)^((crc&128u)?7u:0u))&255u;
     }
+#ifdef Z63_PRRAW
+    /* The ProRes RAW quality format (settings_record.c prraw_unpack): H and L carry h265, log and
+     * RAW Normal together; H 7 with L 2 or 3 is foreign. */
+    if(!z63_og_term_ok(payload,crc^(word>>24)))return 0;   /* Check terms */
+    u32 h=(payload>>2)&7u,l=(payload>>8)&3u,log;
+    if(h<5u)log=l<3u?l:0u;
+    else {u32 k=(h-5u)*4u+l;if(k>9u)return 0;log=1u+k/5u;}
+#else
     if(!z63_og_term_ok(payload,crc^(word>>24))||((payload>>2)&7u)>=5u)return 0;   /* Check terms */
     u32 log=(payload>>8)&3u;
+#endif
     return log==1||log==2?log:0;
 }
 /* The type for a caller holding ACT[G8]: 0, 1 or 2. */

@@ -308,11 +308,28 @@ OG_LOAD_P
 #define HV_TWIN10       0x3121u
 #define HV_ROW_INDEX10  36u
 #define HV_TWIN_INDEX10 48u
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: the large class's rows are the hidden rows 0x31A8..0x31AA (rows 117-119,
+ * records {5, rate 6..8, size 5}: size 5 must never reach stock; forced hides 0x4058FB98 / FBB4 /
+ * FBD0, after the page loop's own state call), shown on the H.265 10-bit page only and selected as
+ * their 5.4K twins 0x31FC..0x31FE (rows 41-43, records {3, rate 6..8, size 7}). Labels in slots
+ * 296..298. */
+#define HV_ROWL         0x31a8u
+#define HV_TWINL        0x31fcu
+#define HV_ROW_INDEXL   117u
+#define HV_TWIN_INDEXL  41u
+static inline u32 hv_row(u32 id){return id-HV_ROW0<HV_N?id-HV_ROW0:id-HV_ROW10<HV_N?id-HV_ROW10:id-HV_ROWL<HV_N?id-HV_ROWL:HV_N;}
+static inline u32 hv_twin(u32 id){return id-HV_TWIN0<HV_N?id-HV_TWIN0:id-HV_TWIN10<HV_N?id-HV_TWIN10:id-HV_TWINL<HV_N?id-HV_TWINL:HV_N;}
+static inline u32 hv_is_l(u32 id){return id-HV_ROWL<HV_N||id-HV_TWINL<HV_N;}
+static inline u32 hv_row_base(u32 id){return hv_is_l(id)?HV_ROWL:id-HV_ROW10<HV_N||id-HV_TWIN10<HV_N?HV_ROW10:HV_ROW0;}
+static inline u32 hv_twin_base(u32 id){return hv_is_l(id)?HV_TWINL:id-HV_ROW10<HV_N||id-HV_TWIN10<HV_N?HV_TWIN10:HV_TWIN0;}
+#else
 static inline u32 hv_row(u32 id){return id-HV_ROW0<HV_N?id-HV_ROW0:id-HV_ROW10<HV_N?id-HV_ROW10:HV_N;}
 static inline u32 hv_twin(u32 id){return id-HV_TWIN0<HV_N?id-HV_TWIN0:id-HV_TWIN10<HV_N?id-HV_TWIN10:HV_N;}
 /* The 3:2 row / twin id base of a row or twin id (10-bit set or 8-bit set). */
 static inline u32 hv_row_base(u32 id){return id-HV_ROW10<HV_N||id-HV_TWIN10<HV_N?HV_ROW10:HV_ROW0;}
 static inline u32 hv_twin_base(u32 id){return id-HV_ROW10<HV_N||id-HV_TWIN10<HV_N?HV_TWIN10:HV_TWIN0;}
+#endif
 #else
 static inline u32 hv_row(u32 id){return id-HV_ROW0<HV_N?id-HV_ROW0:HV_N;}
 static inline u32 hv_twin(u32 id){return id-HV_TWIN0<HV_N?id-HV_TWIN0:HV_N;}
@@ -328,6 +345,10 @@ static inline __attribute__((always_inline)) u32 hv_shown(u64 p,u64 ctx) {
 /* The stored word carries an H.265 binding term of file type ft's form (bit 20 set: 8-bit, clear:
  * 10-bit; for any pair): a pick of another row of that file type clears it, the other's stays. */
 static inline __attribute__((always_inline)) u32 hv_word_bound(u32 word,u32 ft) {
+#ifdef Z63_OG_HEVCL
+    /* (two-class stage: the large-class form belongs to H.265 10-bit) */
+    if(ft==HV_FILE_TYPE10&&z63_og_hevcl_find((word>>8)&65535u,og_term_of(word))<Z63_OG_HEVC_NONE)return 1u;
+#endif
     return ((word>>20)&1u)==(ft!=HV_FILE_TYPE10)&&z63_og_hevc_find(og_term_of(word))<Z63_OG_HEVC_NONE;
 }
 #else
@@ -416,6 +437,17 @@ static inline __attribute__((always_inline)) u32 hv_save(u64 p,u32 want,u32 size
  * saves the binding for the twin's size and rate (file type H.265 8-bit and G2 LIVE, else no
  * record: -1); a refused or failed save also returns -1, so stock writes nothing. Any other
  * record clears a stored H.265 binding (plain record) and returns r whatever the save gave. */
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: the twin's record names the class (size HV_SIZE_UHD, or HV_SIZE_LARGE for
+ * the large class's twins 0x31FC..0x31FE, H.265 10-bit only). */
+static u64 hv_pick(u64 p,u64 r,u32 j) {
+    u64 rec=ENT_TABLE+24u*(u32)r;
+    if(j<HV_N) {
+        u32 ft=z63g_ld32(rec+4u),hs=z63g_ld32(rec+12u);
+        if(!hv_ft_ok(ft)||!(hs==HV_SIZE_UHD||(hs==HV_SIZE_LARGE&&ft==HV_FILE_TYPE10))||z63g_ld32(rec+8u)!=6u+j||
+           z63g_ld32(Z63_SLOT_FILE_TYPE)!=ft||z63g_phase(p,Z63S_G2)!=Z63_LIVE)return ENT_NONE;
+        u32 s=hv_save(p,1,hs,6u+j);
+#else
 static u64 hv_pick(u64 p,u64 r,u32 j) {
     u64 rec=ENT_TABLE+24u*(u32)r;
     if(j<HV_N) {
@@ -423,6 +455,7 @@ static u64 hv_pick(u64 p,u64 r,u32 j) {
         if(!hv_ft_ok(ft)||z63g_ld32(rec+12u)!=HV_SIZE_UHD||z63g_ld32(rec+8u)!=6u+j||
            z63g_ld32(Z63_SLOT_FILE_TYPE)!=ft||z63g_phase(p,Z63S_G2)!=Z63_LIVE)return ENT_NONE;
         u32 s=hv_save(p,1,HV_SIZE_UHD,6u+j);
+#endif
         og_put8(p,OG_ENT_BASE,s);
         return s==Z63S_SAVED||s==ENT_SAME?r:ENT_NONE;
     }
@@ -471,20 +504,45 @@ u64 g10_ent_lookup(OG_ARGS) {
 HV_ASSET_T static const char hv_l0[]="[3:2] 3840x2560;  30p";
 HV_ASSET_T static const char hv_l1[]="[3:2] 3840x2560;  25p";
 HV_ASSET_T static const char hv_l2[]="[3:2] 3840x2560;  24p";
+#ifdef Z63_OG_HEVCL
+HV_ASSET_T static const char hv_g0[]="[3:2] 4800x3200;  30p";
+HV_ASSET_T static const char hv_g1[]="[3:2] 4800x3200;  25p";
+HV_ASSET_T static const char hv_g2[]="[3:2] 4800x3200;  24p";
+#define HV_SLOT_L0      296u
+/* j 0..2 the 4K class's labels (slots 240..242), 3..5 the large class's (296..298) */
+__attribute__((noinline)) static void hv_store(u32 j) {
+    if(j==0u)ENT_STORE(240u,hv_l0);
+    else if(j==1u)ENT_STORE(241u,hv_l1);
+    else if(j==2u)ENT_STORE(242u,hv_l2);
+    else if(j==3u)ENT_STORE(296u,hv_g0);
+    else if(j==4u)ENT_STORE(297u,hv_g1);
+    else ENT_STORE(298u,hv_g2);
+}
+#else
 __attribute__((noinline)) static void hv_store(u32 j) {
     if(j==0u)ENT_STORE(240u,hv_l0);
     else if(j==1u)ENT_STORE(241u,hv_l1);
     else ENT_STORE(242u,hv_l2);
 }
+#endif
 __attribute__((noinline)) static u32 hv_slot(u64 ctx,u32 id,u32 j) {
     void *c=stock_ent_row_child((void *)(uintptr_t)ctx,id,ENT_CHILD);
     if(!c)return 0u;
     u64 r=ent_row(ctx,id);
     if(!r)return 0u;
+#ifdef Z63_OG_HEVCL
+    u32 l=hv_is_l(id);
+    u32 slot=(l?HV_SLOT_L0:240u)+j,t=z63g_ld32(r+0xcu),v=z63g_ld32(r+8u);
+    if(!(t==2u&&v==ENT_STOCK_LABEL)&&!(t==3u&&v==slot))return 0u;
+    hv_store(j+(l?3u:0u));
+    u32 tw=(l?HV_TWIN_INDEXL:id-HV_ROW10<HV_N?HV_TWIN_INDEX10:HV_TWIN_INDEX0)+j;
+#else
     u32 slot=240u+j,t=z63g_ld32(r+0xcu),v=z63g_ld32(r+8u);
     if(!(t==2u&&v==ENT_STOCK_LABEL)&&!(t==3u&&v==slot))return 0u;
     hv_store(j);
-#ifdef Z63_OG_HEVC10
+#endif
+#if defined(Z63_OG_HEVCL)
+#elif defined(Z63_OG_HEVC10)
     u32 tw=(id-HV_ROW10<HV_N?HV_TWIN_INDEX10:HV_TWIN_INDEX0)+j;
 #else
     u32 tw=HV_TWIN_INDEX0+j;
@@ -495,7 +553,12 @@ __attribute__((noinline)) static u32 hv_slot(u64 ctx,u32 id,u32 j) {
 }
 u64 g10_hv_show(OG_ARGS) {
     u64 p=z63g_page();
-#ifdef Z63_OG_HEVC10
+#ifdef Z63_OG_HEVCL
+    /* also the forced hides of the large class's rows 117..119, on the H.265 10-bit page only */
+    u32 i0=(u32)a1-HV_ROW_INDEXL<HV_N?HV_ROW_INDEXL:(u32)a1-HV_ROW_INDEX10<HV_N?HV_ROW_INDEX10:HV_ROW_INDEX0;
+    u32 b0=i0==HV_ROW_INDEXL?HV_ROWL:i0==HV_ROW_INDEX10?HV_ROW10:HV_ROW0;
+    if(i0==HV_ROW_INDEXL&&z63g_ld32(Z63_SLOT_FILE_TYPE)!=HV_FILE_TYPE10)return stock_ent_row_state(OG_PASS);
+#elif defined(Z63_OG_HEVC10)
     u32 i0=(u32)a1-HV_ROW_INDEX10<HV_N?HV_ROW_INDEX10:HV_ROW_INDEX0,b0=i0==HV_ROW_INDEX10?HV_ROW10:HV_ROW0;
 #else
     u32 i0=HV_ROW_INDEX0,b0=HV_ROW0;

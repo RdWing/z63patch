@@ -94,11 +94,35 @@ static inline uint32_t z63_og_hevc_find(uint32_t d) {
  * term by the CRC syndrome of payload bit 12, which no XOR of two of {0, terms} equals). A build
  * without this switch reads the 10-bit form as foreign. */
 #define Z63_OG_HEVC_TEN_TERM 0x100u   /* encoder argument only: term | this = write the 10-bit form */
+#ifdef Z63_OG_HEVCL
+/* The two-class stage (-DZ63_OG_HEVCL as well): a second H.265 10-bit class, the large class (4800 x
+ * 3200), stored as the 5.4K row of H.265 10-bit (size 7) at rate 6..8 and bound by its own three
+ * terms: bit 20 clear with the pair terms of indices 0..2 (0x0F 0x33 0x3C), j = rate - 6. Without
+ * this switch every build reads bit 20 clear with a pair term as foreign (the pair terms need bit
+ * 20), so the combination was unused. No term is added to the set {0, ten pair terms, three H.265
+ * terms}: the single-bit rule above holds unchanged (it depends only on that set; flipping bit 20
+ * changes the check term by the CRC syndrome of payload bit 12). Each class keeps its own terms, so
+ * a size change 2 <-> 7 at the same rate, by any route, reads as no choice, as in the 10-bit stage.
+ * A unit without the switch reads a large-class record as foreign. */
+#define Z63_OG_HEVCL_TERM 0x200u      /* encoder argument only: term | this = write the large-class form */
+static inline uint32_t z63_og_hevcl_index(uint32_t size,uint32_t rate) {
+    return size==7u&&rate>=6u&&rate<=8u?rate-6u:Z63_OG_HEVC_NONE;
+}
+/* The large-class index a term names with bit 20 clear (payload bit 12), else Z63_OG_HEVC_NONE. */
+static inline uint32_t z63_og_hevcl_find(uint32_t payload,uint32_t d) {
+    if((payload>>12)&1u)return Z63_OG_HEVC_NONE;
+    d&=255u;
+    return d==0x0fu?0u:d==0x33u?1u:d==0x3cu?2u:Z63_OG_HEVC_NONE;   /* z63_og_bind_term(0..2) */
+}
+#endif
 #endif
 #endif
 /* A check term the record format accepts for this payload. */
 static inline uint32_t z63_og_term_ok(uint32_t payload,uint32_t d) {
     d&=255u;
+#ifdef Z63_OG_HEVCL
+    if(z63_og_hevcl_find(payload,d)<Z63_OG_HEVC_NONE)return 1u;   /* the large-class form */
+#endif
 #ifdef Z63_OG_HEVC10
     if(d&&z63_og_hevc_find(d)<Z63_OG_HEVC_NONE)return 1u;   /* either form */
 #elif defined(Z63_OG_HEVC)
@@ -106,4 +130,19 @@ static inline uint32_t z63_og_term_ok(uint32_t payload,uint32_t d) {
 #endif
     return !d||(((payload>>12)&1u)&&z63_og_bind_find(d)<Z63_OG_BIND_NONE);
 }
+/* The payload marker (bits 13-15, m = payload & 0xe000). Without the stills opt-in switch: v2
+ * 0xa000, v3 0xc000. With it (-DZ63_BL_OPTIN) two more: v2 with the stills black level opt-in
+ * 0x8000 and v3 with it 0xe000, so every marker with bit 15 set is a record marker, bit 14 is the
+ * version and the opt-in is bit 13 == bit 14. The CRC, the field layout and every check term are
+ * unchanged: a one-bit error that turns one marker into another changes the CRC by that bit's
+ * syndrome, which no accepted term absorbs. A reader built without the switch reads an opt-in
+ * record as foreign. */
+#ifdef Z63_BL_OPTIN
+#define Z63_MARK_OK(m)    (((m)&0x8000u)!=0u)
+#define Z63_MARK_V3(m)    (((m)&0x4000u)!=0u)
+#define Z63_MARK_OPTIN(m) (((((m)>>13)^((m)>>14))&1u)==0u)
+#else
+#define Z63_MARK_OK(m)    ((m)==0xa000u||(m)==0xc000u)
+#define Z63_MARK_V3(m)    ((m)==0xc000u)
+#endif
 #endif

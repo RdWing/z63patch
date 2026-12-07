@@ -64,6 +64,19 @@ __asm__(
 "  mov w\\reg,w0\n"
 "  .endif\n"
 ".endm\n"
+#ifdef Z63_OG_HEVCL
+".macro og_set_l reg, stock, open, size\n"
+"  movz w0,#\\stock\n"
+"  movz w1,#\\open\n"
+"  movz w2,#\\size\n"
+"  bl g10_hvl_value\n"
+"  .if \\reg < 18\n"
+"  str x0,[sp,#(0x10+8*\\reg)]\n"
+"  .else\n"
+"  mov w\\reg,w0\n"
+"  .endif\n"
+".endm\n"
+#endif
 ".macro og_tail_begin name\n"
 ".text\n"
 ".p2align 2\n"
@@ -107,8 +120,19 @@ OG_LOAD_P
 "og_set 20, 0x8f0, 0xa84, 4\n"                     /*   4K size reduced rows */
 "og_tail_end g10_t_d804, stock_og_sz_e078\n"
 "og_tail_begin g10_t_da18\n"                       /* b 0x4105E184 after 0x4105D9F0, 0x4105DA0C */
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: through g10_hvl_value (the N-RAW latch rule, or the large-class session), and
+ * the output size of the same block (value sites 0x4105DA10 mov w12,#0xbd0 and 0x4105DA14 mov
+ * w11,#0x1500; stored at [x19] / [x19+2] / [x19+0x28] / [x19+0x2A] by the common tail 0x4105E184)
+ * 5376 x 3024 -> 4800 x 3200 in the large-class session only. */
+"og_set_l 20, 0xd68, 0xfc8, 6\n"                   /*   size readout rows (plan 5 branch) */
+"og_set_l 13, 0xd4a, 0xfc0, 6\n"                   /*   size active rows (plan 5 branch) */
+"og_set_l 12, 0xbd0, 0xc80, 0\n"                   /*   size output rows (the large-class session only) */
+"og_set_l 11, 0x1500, 0x12c0, 0\n"                 /*   size output width (the large-class session only) */
+#else
 "og_set 20, 0xd68, 0xfc8, 6\n"                     /*   size readout rows (plan 5 branch) */
 "og_set 13, 0xd4a, 0xfc0, 6\n"                     /*   size active rows (plan 5 branch) */
+#endif
 "og_tail_end g10_t_da18, stock_og_sz_e184\n"
 );
 
@@ -120,6 +144,15 @@ __attribute__((used)) u64 g10_value(u32 stock,u32 open,u32 size) {
     u32 k=og_plan_kind_i(p);
     return k&&(!size||size==k)?open:stock;
 }
+#ifdef Z63_OG_HEVCL
+/* The two-class stage, g10_t_da18 only: OPEN when the N-RAW plan kind is SIZE (SIZE 6; never for
+ * SIZE 0) or the large-class session is on, else STOCK. */
+__attribute__((used)) u64 g10_hvl_value(u32 stock,u32 open,u32 size) {
+    u64 p=z63g_page();
+    u32 k=og_plan_kind_i(p);
+    return (k&&size==k)||hv_on_cls(p,HV_CLASS_LARGE)?open:stock;
+}
+#endif
 
 /* Common post-fix entry: the plan kind, 0x100 when live with no open-gate plan, 0 in PASS. Loads
  * only (the tables follow the latch, not the reader). */
@@ -458,7 +491,15 @@ u64 g10_ee00(OG_ARGS) {
 #ifdef Z63_OG_HEVC
     /* H.265 3:2 session: the selector-2 path with +0xC == 4 and +0x1C != 1 writes (5760, 3240)
      * (0x4105EFB0); its rows become 3840 (the 3:2 window of the same width). */
-    if(ph&&og_apart(in,out)&&og_hv_ee00_path(in)&&hv_on(p)&&og_ld16(out)==0x1680u&&og_ld16(out+2)==0xca8u) {
+#ifdef Z63_OG_HEVCL
+    /* the two-class stage, large class: the selector-7 path (old site 0x4105EF20, (6048, 3402)) gets
+     * 4032 rows, as for N-RAW 6K open gate: the 6048 x 4032 window, 50/63 of it on both axes. */
+    if(ph&&og_apart(in,out)&&og_ee00_path(in)&&hv_on_cls(p,HV_CLASS_LARGE)&&og_ld16(out)==6048u&&og_ld16(out+2)==3402u) {
+        *(volatile u16 *)(uintptr_t)(out+2)=4032;
+        return result;
+    }
+#endif
+    if(ph&&og_apart(in,out)&&og_hv_ee00_path(in)&&HV_ON4(p)&&og_ld16(out)==0x1680u&&og_ld16(out+2)==0xca8u) {
         *(volatile u16 *)(uintptr_t)(out+2)=0xf00;
         return result;
     }

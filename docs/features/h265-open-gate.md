@@ -1,0 +1,38 @@
+# Open gate H.265
+
+Status: 🟡 partly working, experimental. Never run on a camera.
+
+## What it does
+
+[Open gate RAW](open-gate.md) records the full 3:2 sensor area in N-RAW. This adds 3:2 recording in H.265, for smaller files that need no RAW workflow:
+
+| File type | 3:2 frame size | Frame rates |
+| --- | --- | --- |
+| H.265 8-bit | 3840×2560 | 30p, 25p, 24p |
+| H.265 10-bit | 3840×2560 | 30p, 25p, 24p |
+| H.265 10-bit | 4800×3200 | 30p, 25p, 24p |
+
+Both sizes are scaled down from the full sensor height.
+
+## How you use it
+
+With H.265 as the file type, the Frame size/frame rate page of the video recording menu lists the 3:2 entries after the regular ones, marked **[3:2]**. Choose one as you would any frame size. To leave 3:2, choose any regular frame size.
+
+## Design notes
+
+Each 3:2 size is recorded as a taller version of a regular size the camera already has: 3840×2560 on the 4K UHD path and 4800×3200 on the 5.4K path. The camera's stored frame size stays the regular one, and the patch keeps the 3:2 choice in its own settings, so stock firmware never meets a frame size it doesn't know.
+
+## Tested so far
+
+- In the emulator, one short clip each at 3840×2560 8-bit, 3840×2560 10-bit and 4800×3200 10-bit was recorded and closed, with the right size in the file.
+- Choosing a 3:2 entry stores a regular frame size in the camera's own settings every time, from the menu and from the i-menu.
+
+## Still unknown
+
+- Whether the real sensor and H.265 encoder accept these sizes at all. Only a camera can answer this.
+- **4800×3200 is the riskier of the two.** It needs more encoder memory than any stock mode, with a calculated margin of about 2 MB. In the emulator the camera froze after recording in 2 of 20 runs at this size, and never in 18 runs of the matching stock size. The cause is not known and may lie in the emulator. If a camera froze this way, switching it off and on would clear it.
+- 50p and 60p, which are not built.
+- Real-length clips, heat, sustained recording time, and the remaining-time figures.
+- The 3:2 view while recording and playback of these clips on the camera.
+
+See also [known limits](../known-limits.md#open-gate-h265).

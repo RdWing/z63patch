@@ -84,6 +84,10 @@ def resolve(names, extra=()):
         missing = [d for d in g.requires if d not in ids]
         require(not missing, f'{g.name} requires groups {missing} not in the composition')
         require(not g.test_only or extra, f'{g.name} is a test-only group')
+    try:
+        GG.check_record_format(groups)           # one record format for every settings-record reader
+    except ValueError as e:
+        require(False, str(e))
     used = 0
     for g in groups:
         if g.state:

@@ -9,7 +9,7 @@ This page is for people who want to read or check the patcher's source. To build
 | `package.py` | the command-line patcher: reads Nikon's update file and your key material, builds, checks and writes the patched update file |
 | `z63patch/` | the Python side: the firmware builder (`gate.py`, `gate_groups/`), the linker, the independent verifiers (`verify_gate.py`, `verify_arm_time.py`, `package_verify.py`), the update-file reader and writer (`package.py`, `package_gate.py`) and the key-material reader (`package_keys.py`) |
 | `native/` | the C source compiled into the patched firmware: the safety gate (`arm_time/gate.c`), one source per feature group (`arm_time/groups/`) and the shared hook sites (`arm_time/sites/`) |
-| `profiles/` | the reviewed build (`z6iii-c201-arm-time-s7-all-recipe.json`), the identity of Nikon's C2.01 update file and the expected results (`z6iii-c201-package.json`), and two icon profiles |
+| `profiles/` | the reviewed build (`z6iii-c201-arm-time-s7-all2-recipe.json`), the identity of Nikon's C2.01 update file and the expected results (`z6iii-c201-package.json`), and two icon profiles |
 | `assets/log-icons/` | the four Log live-view icon files from NikonFirmwarePatch, unmodified (see [NOTICE](../NOTICE.md)); `z63patch/log_icons.py` reads them and checks their hashes. `Z63_LOG_ICON_DIR` can name another folder holding the same four files |
 | `tools/` | `build_arm_time.py` and `verify_arm_time.py` (build or check the patched firmware image on its own), `make_arm_file.py` (the arm file) |
 | `tests/` | unit tests |

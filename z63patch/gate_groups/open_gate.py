@@ -225,11 +225,11 @@ for _v in _ENT_VARIANT:
 # and G2 are built with -DZ63_OG_HEVC (the record format with the H.265 terms, settings_bind.h; the
 # H.265 parts in the G10 sources). Nothing changes for any other stage: the switch is compile-time
 # and absent there.
-def _hevc_variant(ten=False):
+def _hevc_variant(ten=False, large=False, base=None):
     from . import og_hevc_variant
     from . import open_gate_hevc as HV
     calls = dict(GROUP.stock_calls)
-    for k, v in HV.STOCK_CALLS.items():
+    for k, v in (HV.STOCK_CALLS_L if large else HV.STOCK_CALLS).items():
         if calls.get(k, v) != v:
             raise ValueError(f'G10 H.265 3:2: stock call {k} redeclared')
         calls[k] = v
@@ -238,9 +238,11 @@ def _hevc_variant(ten=False):
         if calls.get(k, v) != v:
             raise ValueError(f'G10 H.265 3:2 view: stock call {k} redeclared')
         calls[k] = v
-    return og_hevc_variant(dataclasses.replace(_VIEW, name=GROUP.name, title=GROUP.title), ten=ten, records=GROUP.records + (HV.RECORDS10 if ten else HV.RECORDS) + OV.RECORDS, stock_calls=calls,
+    records = HV.RECORDS_L if large else HV.RECORDS10 if ten else HV.RECORDS
+    return og_hevc_variant(dataclasses.replace(_VIEW if base is None else base, name=GROUP.name, title=GROUP.title), ten=ten, large=large, records=GROUP.records + records + OV.RECORDS, stock_calls=calls,
                            shared=tuple(GROUP.shared) + OV.SHARED,
-                           assets=GROUP.assets + HV.ASSETS, text_slots=tuple(sorted(set(GROUP.text_slots) | set(HV.TEXT_SLOTS))))
+                           assets=GROUP.assets + HV.ASSETS,
+                           text_slots=tuple(sorted(set(GROUP.text_slots) | set(HV.TEXT_SLOTS_L if large else HV.TEXT_SLOTS))))
 
 
 _HEVC = _hevc_variant()
@@ -252,3 +254,23 @@ _HEVC10 = _hevc_variant(ten=True)
 VARIANTS += (_HEVC10,)
 from . import OG_HEVC10_STAGE as _OG_HEVC10_STAGE   # noqa: E402
 STAGES[_OG_HEVC10_STAGE] = ('marker', 'menu_oghevc10', _HEVC10.name)
+# The two-class form (large class 4800 x 3200 10-bit as well): a separate stage, so the 10-bit stage
+# stands alone.
+_HEVCL = _hevc_variant(large=True)
+VARIANTS += (_HEVCL,)
+from . import OG_HEVCL_STAGE as _OG_HEVCL_STAGE   # noqa: E402
+STAGES[_OG_HEVCL_STAGE] = ('marker', 'menu_oghevcl', _HEVCL.name)
+
+# ---- the release 0.2 all-groups stage (gate_groups.ALL2_STAGE) ----
+# s7-all with ProRes RAW quality (G4 and G2 with -DZ63_PRRAW), both H.265 3:2 classes (G10 as the
+# two-class variant) and the black level sequence with the stills opt-in (G13 blacklevel_seq_optin_all2,
+# its row in G2's menu_all2). Every group that reads the settings record is built with ALL2_DEFINES
+# (gate_groups.all2_variant), so all of them read one
+# record format. G10 here is the two-class variant built from GROUP, not from _VIEW: the stage has G7,
+# whose menu-close prediction drives the window, so the view-pass option stays out (as in s7-all), and
+# G10's H.265 3:2 recording view hooks join G7's on the shared sites lv_window and lv_mask.
+from . import ALL2_STAGE as _ALL2_STAGE, all2_variant as _all2_variant   # noqa: E402
+_ALL2 = _all2_variant(_hevc_variant(large=True, base=GROUP), name='open_gate_all2')
+VARIANTS += (_ALL2,)
+STAGES[_ALL2_STAGE] = ('marker', 'menu_all2', 'indicators_all2', 'prores_all2', 'h265_all2', 'nraw_all2', 'desqueeze_all2',
+                       'log_all2', 'viewassist_all2', _ALL2.name, 'precapture_raw', 'nlognr', 'blacklevel_seq_optin_all2')

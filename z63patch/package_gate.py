@@ -14,7 +14,7 @@
 
 Chain: stock C2.01 update file (identified by size and SHA-256 before any key is read) + the
 user's key file -> decrypt in memory -> exact stock C2.01 body and MAIN (pinned hashes) -> the
-all-groups gate image (stage s7-all, built from that MAIN; equal to the reviewed recipe) ->
+all-groups gate image (stage s7-all2, built from that MAIN; equal to the reviewed recipe) ->
 verify_gate and the packager interlocks below -> reseal into the five-member package (MAIN
 member CRC, body CRC and header digest recomputed; everything else kept) -> self-check (the
 package is opened again independently, MAIN re-extracted and compared with the built image,
@@ -34,7 +34,7 @@ Interlocks (check_gate_main), each refusing the package:
 """
 from .image import MAIN_BYTES,MAIN_SHA256,require,sha
 
-STAGE='s7-all'
+STAGE='s7-all2'
 RECIPE='arm-time-all'
 MAIN_BASE=0x40160000
 FIRST_BLOCK=0x20000

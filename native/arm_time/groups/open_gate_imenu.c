@@ -360,19 +360,37 @@ __attribute__((noinline)) static u32 im_title_text(u64 w,u32 k) {
  * text) in place of the UHD one. Keyed on the cursor's own row and the stored word, not on the
  * current slots (the strip's dial writes them after the title binds). 1 when the text was set; a
  * refusing setter puts the stock label back. */
+#ifdef Z63_OG_HEVCL
+/* The two-class stage: also the large class's title, cursor on 5.4K 30/25/24p (labels 2201..2203,
+ * positions 2..4 of the same list) with the stored large-class term of the same rate (hv_word_term
+ * 3 + j): the page's large-class text (slot 296 + j). */
+#define IM_HV_SLOT(s)   ((u32)(s)-240u<3u||(u32)(s)-296u<3u)
+#define IM_HV_LABELL    2201u
+#else
 #define IM_HV_SLOT(s)   ((u32)(s)-240u<3u)
+#endif
 #define IM_HV_COUNT     21u
 #define IM_HV_LABELS    0xa028bff90ull
 #define IM_HV_LABEL0    1460u
 __attribute__((noinline)) static u32 hv_title(u64 p,u64 w,u32 label) {
     u32 j=label-IM_HV_LABEL0,c=z63g_ld32(IM_STRIP_REC+8u);
-    if(j>=3u||!p||z63g_phase(p,G10)!=Z63_LIVE||z63g_phase(p,Z63S_G2)!=Z63_LIVE||
+#ifdef Z63_OG_HEVCL
+    if(j>=3u&&label-IM_HV_LABELL<3u)j=3u+label-IM_HV_LABELL;
+    if(j>=6u||!p||
+#else
+    if(j>=3u||!p||
+#endif
+       z63g_phase(p,G10)!=Z63_LIVE||z63g_phase(p,Z63S_G2)!=Z63_LIVE||
        !hv_ft_ok(z63g_ld32(OG_SLOT_FILE_TYPE))||z63g_ld32(IM_STRIP_REC)!=IM_HV_COUNT||
        z63g_ld64(IM_LIST_PTR)!=IM_HV_LABELS||c>=IM_HV_COUNT||z63g_ld32(IM_HV_LABELS+4u*c)!=label||
        z63g_ld32(w+0xcu)!=2u||z63g_ld32(w+8u)!=label||hv_word_term(z63g_acq32(Z63S_WORD))!=j)return 0;
     hv_store(j);
     stock_ent_clear((void *)(uintptr_t)w);
+#ifdef Z63_OG_HEVCL
+    if(!(stock_ent_set_value((void *)(uintptr_t)w,3u,j<3u?240u+j:296u+j-3u)&1u))im_title_stock(w,label);
+#else
     if(!(stock_ent_set_value((void *)(uintptr_t)w,3u,240u+j)&1u))im_title_stock(w,label);
+#endif
     return 1;
 }
 #else
@@ -405,7 +423,11 @@ __attribute__((noinline)) static u64 im_next(u32 old,u32 want,u32 term) {
     struct z63_feature_settings v;
     if(z63_settings_decode(old,&v)==Z63_RECORD_FOREIGN)return 1ull<<32;
     v.open_gate=want;
+#ifdef Z63_PRRAW
+    if(!settings_encode_term(old,&v,term,PRRAW_KEEP,&next))return 1ull<<32;   /* RAW Normal kept */
+#else
     if(!settings_encode_term(old,&v,term,&next))return 1ull<<32;
+#endif
     return next;
 }
 u64 g10_im_rollback(u64 a0) {

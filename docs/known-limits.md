@@ -28,9 +28,19 @@ The stored 3:2 choice belongs to one frame size and frame rate. Choosing any oth
 
 If a recording is started by remote, app or HDMI trigger at the moment the patch switches on, that one ProRes clip could be recorded at an inconsistent grade. The patch waits while the record button is pressed, so this concerns only other ways of starting a recording.
 
-## Downgrading with a 60p or 50p 3:2 size selected
+## Going back to an earlier build
 
-The 60p and 50p 3:2 sizes are new in this build. If one of them is selected and you then install the earlier build, that build doesn't recognise the stored choice: its features stay off, the menu shows "CFG error", and its settings can't be saved until you choose a regular frame size. The camera itself starts and works as stock. Choose a regular frame size before going back to an earlier build.
+This build stores some choices in a form earlier builds don't know: a 60p or 50p 3:2 size, an H.265 3:2 size, ProRes RAW quality Normal, and Stills black level On. If one of them is stored and you then install an earlier build, that build doesn't recognise the stored settings: its features stay off, the menu shows "CFG error", and its settings can't be saved or reset. The camera itself starts and works as stock.
+
+Before going back to an earlier build, choose **Reset patch settings** in this build, or choose a regular frame size, ProRes RAW quality HQ and Stills black level Off.
+
+In this build, Reset patch settings also clears stored settings the build can't read, so a "CFG error" here can always be reset.
+
+## Open gate H.265
+
+- At 4800×3200 the camera froze after recording in 2 of 20 emulator runs. See [Open gate H.265](features/h265-open-gate.md).
+- The 8-bit 3:2 entries can also appear on the 10-bit list and the other way round. Choosing one that doesn't match the current file type does nothing.
+- Moving through the menu can clear an H.265 3:2 choice; if the 3:2 frame is gone, choose the entry again.
 
 ## RAW pre-capture
 
@@ -41,11 +51,11 @@ The 60p and 50p 3:2 sizes are new in this build. If one of them is selected and 
 
 ## Black level flicker fix
 
-- There is no menu switch. The setting is sent whenever the patch is on and the camera sets up the sensor's readout for live view, in movie mode and in photo mode.
-- The sensor keeps the setting until the camera is switched off. Switching the patch off in the middle of a session doesn't undo it; a power cycle does.
-- Photos taken after the setting has been sent are taken with it still in place. Its effect on stills has not been measured.
-- In the emulator the photo live view histogram disappeared for a moment after the setting was sent. Whether a camera does this is unknown.
-- At ISO 4500 to 5600 it doesn't help, and it can be slightly worse there than stock.
+- In video and live view there is no switch. The settings are sent whenever the patch is on.
+- The sensor keeps the last value until the camera is switched off. Switching the patch off in the middle of a session doesn't undo it; a power cycle does.
+- With Stills black level Off, single photos are captured as on stock, but a photo taken from live view follows a live view in which the slow value was sent. Its effect on stills has not been measured.
+- The fast value is sent with every gain change, many times a second while the exposure is moving. This has never run on a Z6III sensor.
+- At ISO 4500 to 5600 the fix doesn't help, and it can be slightly worse there than stock.
 
 ## Display
 

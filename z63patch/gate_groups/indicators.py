@@ -120,3 +120,7 @@ def _mark_variant():
 
 
 VARIANTS = () if ENT_MARK else (_mark_variant(),)
+
+# The release 0.2 all-groups stage (gate_groups.ALL2_STAGE): this group with the stage's record format.
+from . import all2_variant as _all2_variant   # noqa: E402
+VARIANTS += (_all2_variant(GROUP),)

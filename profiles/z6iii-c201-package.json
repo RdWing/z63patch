@@ -55,11 +55,11 @@
   },
   "gate_package": {
     "arm-time-all": {
-      "stage": "s7-all",
-      "main_sha256": "54cab938f6e303f92490f72c324b614e319410d4e66e8ac50a6eea63f65c416b",
-      "main_member_sha256": "6ea3f8bdc615cf28e1c834fa8a095cc64ca627a9a2118221af60ade919790769",
-      "body_sha256": "e7a695270f57b1268d070c082cdb8bf5401cd91070c54225f66afe6f95be2cdc",
-      "output_sha256": "faa4d6a54df364fa1b8b4411ecffd4c143e214b790ac30d627f998506851b2f4",
+      "stage": "s7-all2",
+      "main_sha256": "6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76",
+      "main_member_sha256": "66c9b5bb6f0dafa89d780ccd50933c0e1f88a55e62636b979739c871e583bab6",
+      "body_sha256": "8d5787094e4d3b7c225c75cef73a7c0049b619607a9fa1c7703949a48fb782c5",
+      "output_sha256": "88942fc94386d8a63242b85c9c4f40e726e47992104137bc40b3d355f9807b2e",
       "note": "Expected results for the stock C2.01 input (hashes only)."
     }
   }

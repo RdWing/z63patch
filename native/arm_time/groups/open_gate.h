@@ -184,6 +184,9 @@ static inline __attribute__((always_inline)) uint32_t og_rule_chosen(const volat
 #ifdef Z63_OG_HEVC
     if(z63_og_hevc_find(d)<Z63_OG_HEVC_NONE)return 0;  /* an H.265 3:2 binding is never an N-RAW open-gate choice */
 #endif
+#ifdef Z63_OG_HEVCL
+    if(!((word>>20)&1u))return 0;                       /* nor is the large-class form (bit 20 clear) */
+#endif
     if(!v.open_gate)return d<<8|2u;
     return d<<8|(uint32_t)!og_rule_stale(g,d);
 }

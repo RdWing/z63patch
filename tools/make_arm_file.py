@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 from z63patch import gate
 
 NAME = 'Z63ARM.BIN'
-STAGE = 's7-all'          # the gate stage of the package recipe arm-time-all
+STAGE = 's7-all2'         # the gate stage of the package recipe arm-time-all
 
 
 def arm_file():

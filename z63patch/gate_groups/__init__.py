@@ -96,12 +96,80 @@ OG_HEVC_DEFINE = '-DZ63_OG_HEVC'
 # from the hidden 10-bit rows 0x311A..0x311C, built with both defines.
 OG_HEVC10_STAGE = 's7-oghevc10'
 OG_HEVC10_DEFINE = '-DZ63_OG_HEVC10'
+# The two-class form (a separate stage; the 8-bit and 10-bit stages do not change): the 10-bit stage
+# plus a large class, H.265 10-bit 4800 x 3200 from the 6048 x 4032 window of the 6064 x 4040 readout
+# on the 5.4K path, chosen by the 4.8K rows 0x31A8..0x31AA on the H.265 10-bit page (stored as the 5.4K
+# row, size 7). Built with all three defines. Its page labels use text slots 296..298 of the reserve.
+OG_HEVCL_STAGE = 's7-oghevcl'
+OG_HEVCL_DEFINE = '-DZ63_OG_HEVCL'
+TEXT_SLOTS_OG_HEVCL = {10: ((296, 298),)}
+
+# ---- record format: one per composition ----
+# Compile-time switches that change which settings words a reader accepts or how an encoder writes
+# them (settings_bind.h, settings_record.c and the hand readers built on them): the three H.265 3:2
+# forms, the ProRes RAW quality form and the stills black level opt-in markers. A record one reader
+# of a composition accepts and another reads as foreign would leave the groups of one image acting on
+# different choices, so every reader of a composition must be built with the same set of them
+# (check_record_format; gate.resolve and verify_gate refuse anything else).
+PRRAW_DEFINE = '-DZ63_PRRAW'
+BL_OPTIN_DEFINE = '-DZ63_BL_OPTIN'
+RECORD_FORMAT_DEFINES = (OG_HEVC_DEFINE, OG_HEVC10_DEFINE, OG_HEVCL_DEFINE, PRRAW_DEFINE, BL_OPTIN_DEFINE)
+# The groups whose code decodes the settings record (the shared reader native/arm_time/settings_record.c,
+# or a hand reader on settings_bind.h: G4 prores_field, G8 g8_log_field). Declared, and compared with
+# the group sources by tests/test_record_format.py. A group built with any record-format switch counts
+# as a reader too (a hand reader that only exists with its switch, as G13's opt-in reader).
+RECORD_READERS = frozenset({2, 3, 4, 5, 6, 7, 8, 9, 10})
 
 
-def og_hevc_variant(group, ten=False, **changes):
-    """The group as built for the H.265 3:2 stage: same id, slot and source, name `<name>_oghevc`
-    (`<name>_oghevc10` with the 10-bit part), plus the define(s) (and `changes`, plain field values)."""
+def record_format(g):
+    """The record-format switches group `g` is built with, in RECORD_FORMAT_DEFINES order."""
+    return tuple(d for d in RECORD_FORMAT_DEFINES if d in g.defines)
+
+
+def reads_record(g):
+    return g.id in RECORD_READERS or bool(record_format(g))
+
+
+def check_record_format(groups):
+    """Refuse a composition whose settings-record readers are built with different record-format
+    switches. Returns the composition's switches (empty for a composition without a reader)."""
+    forms = {}
+    for g in groups:
+        if reads_record(g):
+            forms.setdefault(record_format(g), []).append(g.name)
+    _need(len(forms) <= 1, 'record format differs between the readers of one composition: ' +
+          '; '.join(f'{" ".join(k) or "no switch"}: {", ".join(sorted(v))}' for k, v in sorted(forms.items())))
+    return next(iter(forms), ())
+
+
+# The all-groups stage of release 0.2 with ProRes RAW quality, H.265 3:2 and the stills black level
+# opt-in in the record marker (ALL2_STAGE, declared in open_gate.py): every reader built with
+# ALL2_DEFINES, as `<name>_all2` (all2_variant). A group outside RECORD_READERS that joins the stage
+# with any of these switches becomes a reader and must carry all of them.
+ALL2_STAGE = 's7-all2'
+ALL2_DEFINES = (OG_HEVC_DEFINE, OG_HEVC10_DEFINE, OG_HEVCL_DEFINE, PRRAW_DEFINE, BL_OPTIN_DEFINE)
+
+
+def all2_variant(group, **changes):
+    """`group` (a group or one of its variants) as built for ALL2_STAGE: same id, slot and source,
+    name `<group name>_all2` (`changes` may name it otherwise), ALL2_DEFINES added to its defines."""
     import dataclasses
+    fields = dict(name=f'{group.name}_all2', title=f'{group.title} (release 0.2 record format)',
+                  defines=tuple(group.defines) + tuple(d for d in ALL2_DEFINES if d not in group.defines))
+    fields.update(changes)
+    return dataclasses.replace(group, **fields)
+
+
+def og_hevc_variant(group, ten=False, large=False, **changes):
+    """The group as built for the H.265 3:2 stage: same id, slot and source, name `<name>_oghevc`
+    (`<name>_oghevc10` with the 10-bit part, `<name>_oghevcl` with the large class as well, which
+    implies the 10-bit part), plus the define(s) (and `changes`, plain field values)."""
+    import dataclasses
+    if large:
+        return dataclasses.replace(group, name=f'{group.name}_oghevcl',
+                                   title=f'{group.title} (H.265 8/10-bit 3:2 stage, two classes)',
+                                   defines=tuple(group.defines) + (OG_HEVC_DEFINE, OG_HEVC10_DEFINE, OG_HEVCL_DEFINE),
+                                   **changes)
     return dataclasses.replace(group, name=f'{group.name}_oghevc{"10" if ten else ""}',
                                title=f'{group.title} (H.265 {"8/10-bit " if ten else ""}3:2 stage)',
                                defines=tuple(group.defines) + (OG_HEVC_DEFINE,) + ((OG_HEVC10_DEFINE,) if ten else ()),
@@ -820,6 +888,8 @@ def check(groups, site_map):
         # Text slots.
         for slot in g.text_slots:
             extra = TEXT_SLOTS_OG_HEVC.get(g.id, ()) if OG_HEVC_DEFINE in g.defines and not g.test_only else ()
+            if OG_HEVCL_DEFINE in g.defines and not g.test_only:
+                extra = tuple(extra) + TEXT_SLOTS_OG_HEVCL.get(g.id, ())
             _need(any(a <= slot <= b for a, b in tuple(text_range or ()) + extra), f'{g.name}: text slot {slot} is not reserved for group {g.id}')
         # Clones.
         names = set()

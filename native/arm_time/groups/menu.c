@@ -229,10 +229,69 @@ ASSET static const u64 g2_events_lg[3]={FN(g2_ok_log),FN(g2_ok_log),FN(g2_ok_log
 #define ITEMS_RESET ((u64)(uintptr_t)g2_items_qa[4])
 #define ITEMS_DQ    ((u64)(uintptr_t)g2_items_dq)
 #define ITEMS_LG    ((u64)(uintptr_t)g2_items_lg)
+#ifdef Z63_PRRAW
+/* The experimental ProRes RAW quality stage only (-DZ63_PRRAW): quality page C for file type 5,
+ * HQ and Normal, then Reset. Normal is the record's RAW Normal choice (settings_record.c), separate
+ * from the ProRes 422 grade; a save of any other field keeps it, Reset clears it. */
+ASSET static const u32 g2_items_qc[3][11]={OPT(S_OPT_0,ITEM_OPT_0) OPT(S_OPT_1,ITEM_OPT_1) OPT(S_RESET,ITEM_RESET)};
+ASSET static const u64 g2_events_qc[3]={FN(g2_ok_quality),FN(g2_ok_quality),FN(g2_ok_reset)};
+#define ITEMS_QC    ((u64)(uintptr_t)g2_items_qc)
+static inline u32 prraw_normal(void){return z63_settings_prraw(z63g_acq32(Z63S_WORD));}
+#endif
+#ifdef Z63_BL_OPTIN_ROW
+#if !defined(Z63_PRRAW)||!defined(Z63_BL_OPTIN)
+#error "the opt-in row saves field 6 through the opt-in record format: -DZ63_PRRAW -DZ63_BL_OPTIN"
+#endif
+/* The stills black level opt-in row (-DZ63_BL_OPTIN_ROW, with -DZ63_PRRAW -DZ63_BL_OPTIN; records in
+ * menu.py optin_row): the stock Custom settings row 29 (id 0x3487, hidden by stock on every pass of the page entry), shown with
+ * a text-slot label while G2 and G13 are live. Its event pointer in a copy of the page's 97 is the
+ * stock row 29 table with its four sub-page transitions opening G2's sub-page (object 0x119) through
+ * z63_g2_open_optin, and the two help / shortcut events refused; Off and On are saved in the record
+ * marker for G13 (z63_settings_encode_optin). The rows, the other 96 pointers and every other table
+ * are stock. Stock tables come from the generated header (menu.py optin_header). */
+#define G13 13u
+#define CS_PAGE        0xa028c1f40ull          /* page record of object 0x193 */
+#define CS_ROWS        0x43b486f0ull
+#define CS_COUNT       97u
+#define CS_HANDLERS    0xa028f6cb0ull
+#define CS_ROW         29u
+#define CS_ID          0x3487u
+#define CS_STOCK_LABEL 0x448u                   /* row 29's label: "Disable" */
+#define CS_ROW_CLASS   0x4032b7c8ull            /* a row widget's +0x58 method */
+#define CS_HIDDEN      0xa03415a48ull           /* 0x403C2F78's hidden byte, + id - 0x298A */
+#define CS_ADDABLE     0xa0284ace4ull           /* Recent Settings registry: row 0x3487's addable half-word */
+#define CS_GROUP       3u                       /* group d: first row 27 (0x32A6), row 28 0x32AB */
+#define CS_FIRST       27u
+#define S_BL_LABEL 270u
+#define S_BL_0     271u
+#define S_BL_1     272u
+#define ITEM_BL_0 11813u
+#define ITEM_BL_1 11815u
+u64 stock_cs_row_state(void *window,u64 index,u64 state);
+u64 stock_cs_leave(void *window);
+void stock_cs_offset(u32 group,u32 offset);
+u32 stock_widget_value(void *widget,u32 type,u32 value);
+void stock_widget_clear(void *widget);
+void z63_g2_open_optin(struct nav *n);
+u32 z63_g2_guard_optin(void);
+u32 z63_g2_guard_optin_parent(void);
+void z63_g2_pick_optin(struct nav *n);
+u64 z63_g2_cs_leave(void *window);
+#define T_OPTIN(e,h,g,f) {e,(f)==0x1bfu?FN(z63_g2_open_optin):(h),(e)==0x2aeu||(e)==0x2ddu?0x403c2d0cull: \
+                          (f)==0x1bfu?((g)?FN(z63_g2_guard_optin_parent):FN(z63_g2_guard_optin)):(g),(f)==0x1bfu?0x119u:(f)},
+ASSET static const u64 g2_trans_optin[Z63_G2_CS_ROWS][4]={Z63_G2_CS_TABLE(T_OPTIN)};
+ASSET const u64 z63_g2_cs_events[CS_COUNT]={Z63_G2_CS_EVENTS_A,FN(g2_trans_optin),Z63_G2_CS_EVENTS_B};
+_Static_assert(sizeof(z63_g2_cs_events)==CS_COUNT*8u,"97 event pointers");
+#define P_BL(...) PICK(z63_g2_pick_optin,__VA_ARGS__)
+ASSET static const u64 g2_ok_optin[Z63_G2_SUB_ROWS][4]={Z63_G2_SUB_EVENTS(P_BL)};
+ASSET static const u32 g2_items_optin[2][11]={OPT(S_BL_0,ITEM_BL_0) OPT(S_BL_1,ITEM_BL_1)};
+ASSET static const u64 g2_events_optin[2]={FN(g2_ok_optin),FN(g2_ok_optin)};
+#define ITEMS_OPTIN ((u64)(uintptr_t)g2_items_optin)
+#endif
 
 /* ---- reads ---- */
-enum {M_NONE=0,M_PRORES=1,M_H265=2,M_NRAW=3};
-enum {PG_NONE=0,PG_QA,PG_QB,PG_RESET,PG_DQ,PG_LG};
+enum {M_NONE=0,M_PRORES=1,M_H265=2,M_NRAW=3,M_PRRAW=4};
+enum {PG_NONE=0,PG_QA,PG_QB,PG_RESET,PG_DQ,PG_LG,PG_QC,PG_OPTIN};
 static u32 live(u64 p,u32 group){return p&&z63g_phase(p,group)?1u:0u;}
 /* The quality page's mode: the file type (its RAM slot) and whether its owner group is live. */
 static u32 mode(u64 p) {
@@ -240,6 +299,9 @@ static u32 mode(u64 p) {
     if(type==4u)return live(p,G4)?M_PRORES:M_NONE;
     if(type==2u||type==3u)return live(p,G5)?M_H265:M_NONE;
     if(type==6u)return live(p,G6)?M_NRAW:M_NONE;
+#ifdef Z63_PRRAW
+    if(type==5u)return live(p,G4)?M_PRRAW:M_NONE;
+#endif
     return M_NONE;
 }
 /* The stored settings record (never the published copy). 0: foreign (shown as "CFG error"). */
@@ -258,6 +320,12 @@ static u32 page_of(u64 items) {
     if(items==ITEMS_RESET)return PG_RESET;
     if(items==ITEMS_DQ)return PG_DQ;
     if(items==ITEMS_LG)return PG_LG;
+#ifdef Z63_PRRAW
+    if(items==ITEMS_QC)return PG_QC;
+#endif
+#ifdef Z63_BL_OPTIN_ROW
+    if(items==ITEMS_OPTIN)return PG_OPTIN;
+#endif
     return PG_NONE;
 }
 
@@ -295,6 +363,12 @@ STR(t_nlog,"N-Log") STR(t_slog3,"S-Log3") STR(t_log3g10,"Log3G10")
 STR(off_text,"Off") STR(cfg_error,"CFG error") STR(save_failed,"Save failed") STR(reset_text,"Reset patch settings")
 STR(t_title_prores,"Video quality (ProRes)") STR(t_title_h265,"Video quality (H.265)") STR(t_title_nraw,"N-RAW tier")
 STR(t_title_none,"Patch settings") STR(t_desqueeze,"Desqueeze") STR(t_log,"Log type")
+#ifdef Z63_PRRAW
+STR(t_title_prraw,"Video quality (ProRes RAW)")
+ASSET static const char *const prraw_labels[4]={t_hq,t_normal,t_lt,t_proxy};   /* rows 0-1 shown */
+ASSET static const u32 ids_qc[3]={ITEM_OPT_0,ITEM_OPT_1,ITEM_RESET};
+ASSET static const u32 ids_reset_qc[3]={0,0,ITEM_RESET};
+#endif
 ASSET static const char *const prores_labels[4]={t_hq,t_std,t_lt,t_proxy};
 ASSET static const char *const h265_labels[5]={t_100,t_60,t_45,t_30,t_20};
 ASSET static const char *const nraw_labels[4]={t_high,t_fine,t_normal,t_basic};
@@ -305,13 +379,25 @@ ASSET static const u32 ids_dq[8]={ITEM_DQ_0,ITEM_DQ_1,ITEM_DQ_2,ITEM_DQ_3,ITEM_D
 ASSET static const u32 ids_lg[3]={ITEM_LG_0,ITEM_LG_1,ITEM_LG_2};
 ASSET static const u32 ids_reset_qa[5]={0,0,0,0,ITEM_RESET};
 ASSET static const u32 ids_reset_qb[6]={0,0,0,0,0,ITEM_RESET};
+#ifdef Z63_BL_OPTIN_ROW
+STR(t_bl_title,"Stills black level") STR(t_on,"On")
+STR(t_bl_off,"Stills black level: Off") STR(t_bl_on,"Stills black level: On")
+STR(t_bl_cfg,"Stills black level: CFG error") STR(t_bl_failed,"Stills black level: Save failed")
+ASSET static const u32 ids_optin[2]={ITEM_BL_0,ITEM_BL_1};
+#endif
 
 static const char *quality_title(u32 m) {
+#ifdef Z63_PRRAW
+    if(m==M_PRRAW)return t_title_prraw;
+#endif
     return m==M_PRORES?t_title_prores:m==M_H265?t_title_h265:m==M_NRAW?t_title_nraw:t_title_none;
 }
 /* Labels of the quality page's options for the mode (slots 254-257, 259, 281). */
 static void quality_options(u64 p,u32 m) {
     const char *const *l=m==M_H265?h265_labels:m==M_NRAW?nraw_labels:prores_labels;
+#ifdef Z63_PRRAW
+    if(m==M_PRRAW)l=prraw_labels;
+#endif
     TEXT(p,l[0],S_OPT_0);TEXT(p,l[1],S_OPT_1);TEXT(p,l[2],S_OPT_2);TEXT(p,l[3],S_OPT_3);
     TEXT(p,h265_labels[4],S_OPT_4);
     TEXT(p,reset_text,S_RESET);
@@ -326,6 +412,9 @@ __attribute__((noinline)) static void row_texts(u64 p) {
     else if(m==M_PRORES)q=prores_labels[v.prores&3u];
     else if(m==M_H265)q=h265_labels[v.h265<5u?v.h265:0u];
     else if(m==M_NRAW)q=nraw_labels[nraw_tier()&3u];
+#ifdef Z63_PRRAW
+    else if(m==M_PRRAW)q=prraw_labels[prraw_normal()];
+#endif
     TEXT(p,q,S_Q_VALUE);
     TEXT(p,t_desqueeze,S_DQ_LABEL);
     TEXT(p,!live(p,G7)?off_text:!ok?cfg_error:dq_labels[v.desqueeze&7u],S_DQ_VALUE);
@@ -365,6 +454,12 @@ u64 z63_g2_sub_entry(void *window) {
     if(pg==PG_NONE)return stock_sub_entry(window);
     struct z63_feature_settings v;
     u32 ok=stored(&v),id;
+#ifdef Z63_BL_OPTIN_ROW
+    if(pg==PG_OPTIN) {
+        stock_text_store(t_bl_title,S_TITLE,3u);
+        id=ids_optin[ok?z63_settings_optin(z63g_acq32(Z63S_WORD)):0u];
+    } else
+#endif
     if(pg==PG_DQ) {
         stock_text_store(t_desqueeze,S_TITLE,3u);
         id=ids_dq[ok?v.desqueeze&7u:0u];
@@ -376,6 +471,9 @@ u64 z63_g2_sub_entry(void *window) {
         stock_text_store(quality_title(m),S_TITLE,3u);
         id=m==M_PRORES&&ok?ids_quality[v.prores&3u]:m==M_H265&&ok?ids_quality[v.h265<5u?v.h265:0u]:
            m==M_NRAW?ids_quality[nraw_tier()&3u]:m==M_NONE?ITEM_RESET:ids_quality[0];
+#ifdef Z63_PRRAW
+        if(m==M_PRRAW)id=ids_qc[ok?prraw_normal():0u];
+#endif
     }
     void *title=stock_widget_find(TITLE_WIDGET,(u8 *)window+0x18);
     if(title) {stock_text_bind(title,S_TITLE);stock_widget_show(title,1u);}
@@ -407,6 +505,10 @@ void z63_g2_open_quality(struct nav *n) {
     u64 p=z63g_page();
     u32 live2=p&&z63g_phase(p,G2)?1u:0u,m=live2?mode(p):M_NONE;
     u64 el=(u64)(uintptr_t)g2_elements;
+#ifdef Z63_PRRAW
+    if(m==M_PRRAW)descriptor(el,ITEMS_QC,(u64)(uintptr_t)g2_events_qc,3u);
+    else
+#endif
     if(m==M_H265)descriptor(el,ITEMS_QB,(u64)(uintptr_t)g2_events_qb,6u);
     else if(m==M_NONE)descriptor(el,ITEMS_RESET,(u64)(uintptr_t)&g2_events_qa[4],1u);
     else descriptor(el,ITEMS_QA,(u64)(uintptr_t)g2_events_qa,5u);
@@ -446,8 +548,9 @@ static u32 picked(struct nav *n,u64 items,u32 count,const u32 *ids) {
 /* Outcome of a pick: nothing (not a pick of ours, or nothing to change), saved, or refused /
  * failed (shown as "Save failed" on the row's value). */
 enum {PICK_NONE=0,PICK_SAVED=1,PICK_FAILED=2};
-/* `next` over the stored `old` with `field` (0 prores, 1 h265, 2 nraw, 3 desqueeze, 4 log) set
- * to `value`, saved for `owner` (TX0). Separate from the texts to keep the stack bound. */
+/* `next` over the stored `old` with `field` (0 prores, 1 h265, 2 nraw, 3 desqueeze, 4 log; with
+ * the ProRes RAW quality switch also 5, RAW Normal) set to `value`, saved for `owner` (TX0).
+ * Separate from the texts to keep the stack bound. */
 __attribute__((noinline)) static u32 save_field(u64 p,u32 owner,u32 field,u32 value) {
     u32 old=z63g_acq32(Z63S_WORD),next=0;
     struct z63_feature_settings v;
@@ -456,10 +559,25 @@ __attribute__((noinline)) static u32 save_field(u64 p,u32 owner,u32 field,u32 va
     else if(field==1u)v.h265=value;
     else if(field==2u)v.nraw=value;
     else if(field==3u)v.desqueeze=value;
+#ifdef Z63_PRRAW
+    else if(field==4u)v.log_colour=value;
+#ifdef Z63_BL_OPTIN_ROW
+    /* 6: the stills black level opt-in (G13), in the record marker; every field and the term kept */
+    if(!(field==6u?z63_settings_encode_optin(old,&v,value,&next):
+         field==5u?z63_settings_encode_prraw(old,&v,value,&next):z63_settings_encode(old,&v,&next)))return PICK_FAILED;
+#else
+    if(!(field==5u?z63_settings_encode_prraw(old,&v,value,&next):z63_settings_encode(old,&v,&next)))return PICK_FAILED;
+#endif
+#else
     else v.log_colour=value;
     if(!z63_settings_encode(old,&v,&next))return PICK_FAILED;
+#endif
     if(field==2u) {                              /* an explicit N-RAW tier makes the record v3 */
+#ifdef Z63_BL_OPTIN
+        u32 payload=((next>>8)&0x1fffu)|(Z63_MARK_OPTIN((next>>8)&0xe000u)?0xe000u:0xc000u);   /* the opt-in is kept */
+#else
         u32 payload=((next>>8)&0x1fffu)|0xc000u;  /* the check term (open-gate binding) is kept */
+#endif
         next=(next&255u)|payload<<8|(settings_crc(payload)^settings_term(next))<<24;
     }
     return z63s_commit(p,owner,old,next)==Z63S_SAVED?PICK_SAVED:PICK_FAILED;
@@ -474,6 +592,12 @@ static void outcome(u64 p,u32 r,u32 slot) {
 #define SAVE(owner,field,row) ((owner)<<16|(field)<<8|(row))
 __attribute__((noinline)) static u32 pick_quality(u64 p,struct nav *n) {
     u32 m=mode(p),row=m==M_H265?picked(n,ITEMS_QB,6u,ids_quality):m!=M_NONE?picked(n,ITEMS_QA,5u,ids_quality):~0u;
+#ifdef Z63_PRRAW
+    if(m==M_PRRAW) {                             /* HQ 0, Normal 1: RAW Normal, for G4 */
+        row=picked(n,ITEMS_QC,3u,ids_qc);
+        return row<2u?SAVE(G4,5u,row):PICK_NONE;
+    }
+#endif
     if(row>=(m==M_H265?5u:4u))return PICK_NONE;
     if(m==M_PRORES)return SAVE(G4,0u,row);
     if(m==M_H265)return SAVE(G5,1u,row);
@@ -490,13 +614,22 @@ void z63_g2_pick_quality(struct nav *n) {
     outcome(p,r,S_Q_VALUE);
 }
 /* "Reset patch settings": bits 8-31 cleared through the same save; Nikon's low byte
- * kept. A record the decoder does not accept (foreign) is left alone. */
+ * kept. A record the decoder does not accept (foreign) is left alone; with the opt-in format
+ * (-DZ63_BL_OPTIN) it is cleared too, only here, on the user's pick: the same commit writes the
+ * empty record (bits 8-31 zero, which every reader decodes as the defaults) and keeps the low byte
+ * the word holds at the exchange. */
 __attribute__((noinline)) static u32 pick_reset(u64 p,struct nav *n) {
-    if(picked(n,ITEMS_RESET,1u,&ids_quality[5])!=0u&&picked(n,ITEMS_QA,5u,ids_reset_qa)!=4u&&picked(n,ITEMS_QB,6u,ids_reset_qb)!=5u)
+    if(picked(n,ITEMS_RESET,1u,&ids_quality[5])!=0u&&picked(n,ITEMS_QA,5u,ids_reset_qa)!=4u&&picked(n,ITEMS_QB,6u,ids_reset_qb)!=5u
+#ifdef Z63_PRRAW
+       &&picked(n,ITEMS_QC,3u,ids_reset_qc)!=2u
+#endif
+      )
         return PICK_NONE;
     u32 old=z63g_acq32(Z63S_WORD);
+#ifndef Z63_BL_OPTIN
     struct z63_feature_settings v;
     if(z63_settings_decode(old,&v)==Z63_RECORD_FOREIGN)return PICK_FAILED;
+#endif
     if(!(old>>8))return PICK_SAVED;              /* already clear: nothing to save, values shown again */
     return z63s_commit(p,G2,old,old&255u)==Z63S_SAVED?PICK_SAVED:PICK_FAILED;
 }
@@ -519,6 +652,91 @@ void z63_g2_pick_log(struct nav *n) {
     if(row>=3u)return;
     outcome(p,save_field(p,G8,4u,row),S_LG_VALUE);
 }
+
+#ifdef Z63_BL_OPTIN_ROW
+/* ---- the stills black level opt-in row ---- */
+/* The row's label with its value: the stored record (never the published copy), "CFG error" for a
+ * record this build cannot read or after a failed rollback. */
+__attribute__((noinline)) static void optin_label(u64 p) {
+    u32 w=z63g_acq32(Z63S_WORD);
+    struct z63_feature_settings v;
+    u32 ok=z63_settings_decode(w,&v)!=Z63_RECORD_FOREIGN&&!z63g_acq32(p+Z63S_FATAL);
+    TEXT(p,!ok?t_bl_cfg:z63_settings_optin(w)?t_bl_on:t_bl_off,S_BL_LABEL);
+}
+/* The row may be shown: G2 and G13 live, and the row's other records in place (the event copy,
+ * the leave wrapper, the registry half-word), so a visible row never reaches a stock table. */
+static u32 cs_ready(u64 p) {
+    return live(p,G2)&&live(p,G13)&&z63g_ld64(CS_PAGE+0x18u)==(u64)(uintptr_t)z63_g2_cs_events&&
+           z63g_ld64(CS_HANDLERS+8u)==FN(z63_g2_cs_leave)&&*(volatile const u16 *)(uintptr_t)CS_ADDABLE==0u;
+}
+/* `window` is the Custom settings page on its stock rows, row 29 being 0x3487. */
+static u32 cs_window(void *window) {
+    u64 w=(u64)(uintptr_t)window;
+    return w&&z63g_ld64(w+0x50u)==CS_PAGE&&z63g_ld64(CS_PAGE+0x10u)==CS_ROWS&&
+           *(volatile const u16 *)(uintptr_t)(CS_PAGE+0x20u)==CS_COUNT&&z63g_ld32(CS_ROWS+CS_ROW*44u+24u)==CS_ID;
+}
+/* Row 29's widget takes text slot 270 (its stock label 0x448 replaced, as the open-gate rows do);
+ * 1 when it carries the slot. */
+__attribute__((noinline)) static u32 cs_label(u64 p,void *window) {
+    optin_label(p);
+    u64 r=(u64)(uintptr_t)stock_widget_find(CS_ID,(u8 *)window+0x18);
+    if(!r||z63g_ld64(r+0x58u)!=CS_ROW_CLASS)return 0u;
+    u32 t=z63g_ld32(r+0xcu),v=z63g_ld32(r+8u);
+    if(t==3u&&v==S_BL_LABEL)return 1u;
+    if(t!=2u||v!=CS_STOCK_LABEL)return 0u;
+    stock_widget_clear((void *)(uintptr_t)r);
+    return stock_widget_value((void *)(uintptr_t)r,3u,S_BL_LABEL)&1u;
+}
+/* Record 0x4053B150, the entry's hide call of row 29: shown (state 0) once its label is the slot;
+ * otherwise the stock call as made. */
+u64 z63_g2_cs_show(void *window,u64 index,u64 state) {
+    u64 p=z63g_page();
+    if((u32)state==1u&&(u32)index==CS_ROW&&cs_ready(p)&&cs_window(window)&&cs_label(p,window))state=0;
+    return stock_cs_row_state(window,index,state);
+}
+/* Record 0x4053D68C, the refresh's lookup of row 0x3487's value widget: while the row is shown,
+ * its label again and no widget (stock then binds nothing on this row); otherwise stock. */
+void *z63_g2_cs_value(void *window,u32 id,u32 widget) {
+    u64 p=z63g_page();
+    if(id==CS_ID&&widget==0x4dc0u&&cs_ready(p)&&cs_window(window)&&
+       *(volatile const u8 *)(uintptr_t)(CS_HIDDEN+CS_ID-0x298au)==0u) {
+        (void)cs_label(p,window);
+        return 0;
+    }
+    return stock_row_value(window,id,widget);
+}
+/* Data record 0xA028F6CB8, the page's leave handler: the stock leave (it stores the cursor's
+ * offset in its group), then, in every phase, an offset naming row 29 becomes row 28's, so no
+ * later pass, armed or not, puts the cursor on the hidden row. */
+u64 z63_g2_cs_leave(void *window) {
+    (void)z63g_page();
+    u64 r=stock_cs_leave(window);
+    u64 w=(u64)(uintptr_t)window;
+    if(cs_window(window)&&(u32)*(volatile const u16 *)(uintptr_t)(w+0x32u)+(u32)*(volatile const u16 *)(uintptr_t)(w+0x58u)==CS_ROW)
+        stock_cs_offset(CS_GROUP,CS_ROW-1u-CS_FIRST);
+    return r;
+}
+u32 z63_g2_guard_optin(void){u64 p=z63g_page();return cs_ready(p);}
+u32 z63_g2_guard_optin_parent(void){u64 p=z63g_page();return cs_ready(p)&&stock_parent_guard();}
+/* Row 29's OK: G2's sub-page with Off and On (labels only while G2 is live). */
+void z63_g2_open_optin(struct nav *n) {
+    (void)n;
+    u64 p=z63g_page();
+    descriptor((u64)(uintptr_t)g2_elements,ITEMS_OPTIN,(u64)(uintptr_t)g2_events_optin,2u);
+    if(!p||!z63g_phase(p,G2))return;
+    TEXT(p,off_text,S_BL_0);TEXT(p,t_on,S_BL_1);
+}
+/* Off 0, On 1: the opt-in saved for G13 (LIVE), every other field and the low byte kept. */
+void z63_g2_pick_optin(struct nav *n) {
+    u64 p=z63g_page();
+    if(!p||z63g_phase(p,G2)!=Z63_LIVE||z63g_phase(p,G13)!=Z63_LIVE)return;
+    u32 row=picked(n,ITEMS_OPTIN,2u,ids_optin);
+    if(row>=2u)return;
+    u32 r=save_field(p,G13,6u,row);
+    if(r==PICK_FAILED)TEXT(p,t_bl_failed,S_BL_LABEL);
+    else optin_label(p);
+}
+#endif
 
 /* ---- the save-result observer (record 0x41003A7C) ---- */
 /* The worker's save call, made exactly once with its argument; the result is recorded in the

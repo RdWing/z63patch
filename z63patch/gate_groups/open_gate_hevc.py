@@ -55,6 +55,8 @@ EAD0, EAD0_SITES = 0x4105EAD0, (0x41054498, 0x41054E68, 0x41054F50, 0x41055374, 
 EB14, EB14_SITES = 0x4105EB14, (0x41054D38, 0x41054E20)
 RATE, RATE_BL, RATE_B = 0x402FBE64, (0x402FCD78, 0x402FD5AC, 0x402FFE0C), 0x402FB934
 NCTG_101, NCTG_101_AT = 0x40707244, 0xA029936F0
+NCTG_W, NCTG_W_AT = 0x40706F18, 0xA029934B0     # two-class stage only: NCTG width getter word (G10 does not take it)
+SHOW_SITESL = ((0x4058FB98, 0x31A8, 117, 0x31FC), (0x4058FBB4, 0x31A9, 118, 0x31FD), (0x4058FBD0, 0x31AA, 119, 0x31FE))   # two-class stage only
 ROW_STATE = 0x403C2F78
 SHOW_SITES = ((0x4058F850, 0x3109, 12, 0x3110), (0x4058F86C, 0x310A, 13, 0x3111), (0x4058F888, 0x310B, 14, 0x3112))
 SHOW_SITES10 = ((0x4058F8A4, 0x311A, 36, 0x3121), (0x4058F8C0, 0x311B, 37, 0x3122), (0x4058F8DC, 0x311C, 38, 0x3123))
@@ -82,7 +84,7 @@ def b_word(at, callee):
     return 0x14000000 | (((callee - at) >> 2) & 0x3FFFFFF)
 
 
-def _records(ten=False):
+def _records(ten=False, large=False):
     out = []
 
     def code(at, callee, symbol, link, purpose):
@@ -107,10 +109,18 @@ def _records(ten=False):
     out.append(Data(address=NCTG_101_AT, old=NCTG_101, symbol='g10_hv_nctg_101', cls='D', wrapper='C',
                     purpose='NCTG tag 0x101 getter word: 0x40707244, then record +0xC4 {3840, 2160} -> {3840, 2560} (main file, mode 2, session only)',
                     set='hevc', rank=len(out) + 1, needs_q=True, all_or_none=True, stores=True))
+    if large:
+        out.append(Data(address=NCTG_W_AT, old=NCTG_W, symbol='g10_hv_nctg_w', cls='D', wrapper='C',
+                        purpose='NCTG width getter word: 0x40706F18, then record +0xA4 5376 -> 4800 (main file, mode 7, large-class session only)',
+                        set='hevc', rank=len(out) + 1, needs_q=True, all_or_none=True, stores=True))
     for at, rid, idx, twin in SHOW_SITES + (SHOW_SITES10 if ten else ()):
         code(at, ROW_STATE, 'g10_hv_show', True,
              f'frame-size page forced hide of row {rid:#x} (index {idx}): bl 0x403C2F78 -> bl g10_hv_show (G10/G2 LIVE, H.265 {"10" if rid >= 0x311A else "8"}-bit: '
              f'child 0x4DC0 = twin {twin:#x}\'s icon, row widget = its 3:2 text slot, state 0)')
+    for at, rid, idx, twin in (SHOW_SITESL if large else ()):
+        code(at, ROW_STATE, 'g10_hv_show', True,
+             f'frame-size page forced hide of row {rid:#x} (index {idx}): bl 0x403C2F78 -> bl g10_hv_show (G10/G2 LIVE, H.265 10-bit only: '
+             f'child 0x4DC0 = 5.4K twin {twin:#x}\'s icon, row widget = its large-class 3:2 text slot 296..298, state 0)')
     code(SUM_FIND_BL, FIND, 'g10_hv_sumfind', True,
          'Video recording menu: lookup of row 0x2EE5\'s value child before its bind: bl 0x4052C900 -> bl g10_hv_sumfind '
          '(display only, every phase: stock, then a child left at a short 3:2 text slot 243..245 cleared)')
@@ -143,4 +153,9 @@ RECORDS = _records()
 # before the reservation. The other records serve both file types under that switch: registration
 # 10-bit form (stride 0x1400), rate rows 49..51 (key {1, 1, 2, rate}), the builder's 10-bit values.
 RECORDS10 = _records(ten=True)
+# The two-class stage (s7-oghevcl, all three defines): the 10-bit records plus the large class's NCTG
+# width word and the forced hides of rows 0x31A8..0x31AA (shown on the H.265 10-bit page only). The other records serve both classes under that switch (class-checked in the C).
+RECORDS_L = _records(ten=True, large=True)
+TEXT_SLOTS_L = TEXT_SLOTS + (296, 297, 298)
 ASSETS = (Asset(ASSET[0], ASSET[1], 'H.265 3:2: class pair {3840, 2560} and the three row labels'),)
+STOCK_CALLS_L = dict(STOCK_CALLS, stock_hv_nctg_w=NCTG_W)

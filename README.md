@@ -49,14 +49,16 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 | | Feature | What you get | Status in the emulator |
 | :---: | --- | --- | --- |
 | 🟢 | **[Open gate RAW](docs/features/open-gate.md)** | Full-sensor 3:2 N-RAW at 6048×4032 (6K) and 4032×2688 (4K), each at 60p, 50p, 30p, 25p and 24p, chosen as a frame size in the menu or the i-menu, with a 3:2 view and AF area | Selection, live view and AF work; short 3:2 test clips have the correct size and rate information. Whether the sensor can read the full height at 60p and 50p can only be shown on a camera |
+| 🟡 | **[Open gate H.265](docs/features/h265-open-gate.md)** | 3:2 recording in H.265: 3840×2560 in 8-bit and 10-bit, and 4800×3200 in 10-bit, at 30p, 25p and 24p. Experimental | One short clip at each size recorded with the right size in the file. At 4800×3200 the emulated camera froze after recording in 2 of 20 runs, cause unknown |
 | 🟡 | **[ProRes 422 grades](docs/features/prores-grades.md)** | HQ, Standard, LT and Proxy instead of HQ only | Menus and indicators work; the emulator can't record ProRes, so this needs a real camera |
+| 🟡 | **[ProRes RAW quality](docs/features/prores-raw-quality.md)** | Standard ProRes RAW next to the stock HQ, for smaller files. Experimental | The menu page works and the camera asks its encoder for the chosen grade; the emulator can't record ProRes RAW, so this needs a real camera |
 | 🟢 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 60%, 45%, 30% and 20% of the stock bitrate | Test recordings set Nikon's encoder to the chosen bitrate (checked at 100% and 60%) |
 | 🟢 | **[N-RAW quality tiers](docs/features/nraw-quality.md)** | High (3.0 bits per pixel), Fine (2.0), Normal (1.5) and Basic (1.0). Fine and Basic are new. In 6K open gate, High uses 2.5 | Test recordings at all four tiers |
 | 🟢 | **[Anamorphic desqueeze](docs/features/desqueeze.md)** | 1.25× to 2.00× live-view desqueeze, also combined with open gate | Works on the rear screen; viewfinder needs testing on a camera |
 | 🟢 | **[Log curves and colour spaces](docs/features/log.md)** | Two more Log types, each a log curve together with its own colour space: S-Log3 with S-Gamut3.Cine, and Log3G10 with REDWideGamutRGB, next to the stock N-Log with BT.2020. Choosing a Log type changes both the curve and the colour space of the recording. View assist for each | Test recordings in all three Log types decode with the right metadata. Colour and view assist should still be checked on a real camera |
 | 🟢 | **[RAW pre-capture](docs/features/precapture.md)** | C15 and C30 pre-release bursts saved as RAW, RAW+JPEG or JPEG (stock saves JPEG only), following the ordinary Image quality setting | C15 and C30 bursts write one RAW file per frame, each with its previews, next to the JPEG when both are chosen |
 | 🟢 | **[High ISO NR in N-Log](docs/features/nlog-nr.md)** | The High ISO NR setting works in N-Log for H.265 and ProRes 422 HQ (stock greys it out), with the noise reduction tables Nikon made for N-Log in the ZR's firmware 2.00 | The menu row is available, the chosen level reaches the noise reduction, and the tables in use match the ZR's. How it looks can only be judged on a camera |
-| 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00 | The build sends the setting each time the camera sets up the sensor's readout for live view. The emulator has no image sensor, so the effect comes from a temporary test on a real camera |
+| 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00, sent the way the ZR sends it. An optional switch extends it to single photos. Experimental | The build sends the fast value after each gain change and the slow value once the gain is steady. The emulator has no image sensor, so the effect comes from a temporary test of the slow value on a real camera |
 
 🟢 works in the emulator · 🟡 partly working · 🔧 in progress, not in the current build
 
@@ -64,7 +66,7 @@ Click a feature for how it works and what's still unknown.
 
 **Not in the current build:**
 
-- **Open gate for H.265 and ProRes** isn't in the build. An H.265 3:2 recording at 3840×2560 exists as an experiment in the emulator only.
+- **Open gate for ProRes** isn't in the build.
 - **Pixel shift** merging exists as desktop tools only.
 
 ### Under investigation
@@ -81,7 +83,7 @@ These are in no particular order. Items marked *feasibility* first need research
 - Optimized N-Log curve (+1 to 2 EV)
 - Sensor gain adjustment like the ZR's R3D NE mode (+1 EV)
 - ~~Fix black level flickering~~ → [Black level flicker fix](docs/features/black-level.md)
-- Non-HQ ProRes RAW for lower bitrates (*feasibility*)
+- ~~Non-HQ ProRes RAW for lower bitrates~~ → [ProRes RAW quality](docs/features/prores-raw-quality.md)
 - Lens distortion metadata in ProRes RAW (*feasibility*)
 - Dual-card video recording (*feasibility*)
 - Gyro data embedded in recordings, or at least a gyro sidecar file
