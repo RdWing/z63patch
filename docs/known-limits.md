@@ -60,5 +60,6 @@ In this build, Reset patch settings also clears stored settings the build can't 
 ## Display
 
 - The Log type is chosen on its own row in the video recording menu. The camera's tone mode page is Nikon's own and still reads N-Log whichever Log type you choose.
-- Playback shows anamorphic clips squeezed and labels the new N-RAW tiers as High or Normal.
+- Playback labels the new N-RAW tiers as High or Normal.
+- Playback of clips is built to follow the Desqueeze ratio set at the time, not the ratio used when the clip was shot, and it applies to every clip. This is untested: the emulator can't play back recorded clips.
 - In rare cases the live view can be one step behind a frame size change until you next move the lever, record or change cards. This affects only the screen, not the recording.

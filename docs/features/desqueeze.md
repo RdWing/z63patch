@@ -29,7 +29,8 @@ All in the emulator:
 ## Still unknown
 
 - The electronic viewfinder. Desqueeze is built for it, but the emulator can't show it, so it needs a real camera.
-- Playback and previews still show the squeezed image. Desqueeze there is [under investigation](../../README.md#under-investigation).
+- Playback. The build also adjusts clip playback and the paused preview so they show the desqueezed shape while a ratio is set. The emulator can't play back recorded clips at all, so this has never been seen on a screen and needs a real camera.
+- The ratio isn't stored with the clip. Playback is expected to follow whatever ratio is set at the time, for every clip, including ones shot without an anamorphic lens. Set Desqueeze to Off to view those normally.
 - HDMI output.
 
 See also [known limits](../known-limits.md): after power-on in movie mode, a stored ratio shows only after the next recording, lever move, card change or changed setting.
