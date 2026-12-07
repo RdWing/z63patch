@@ -58,7 +58,7 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 | 🟢 | **[Log curves and colour spaces](docs/features/log.md)** | Two more Log types, each a log curve together with its own colour space: S-Log3 with S-Gamut3.Cine, and Log3G10 with REDWideGamutRGB, next to the stock N-Log with BT.2020. Choosing a Log type changes both the curve and the colour space of the recording. View assist for each | Test recordings in all three Log types decode with the right metadata. Colour and view assist should still be checked on a real camera |
 | 🟢 | **[RAW pre-capture](docs/features/precapture.md)** | C15 and C30 pre-release bursts saved as RAW, RAW+JPEG or JPEG (stock saves JPEG only), following the ordinary Image quality setting | C15 and C30 bursts write one RAW file per frame, each with its previews, next to the JPEG when both are chosen |
 | 🟢 | **[High ISO NR in N-Log](docs/features/nlog-nr.md)** | The High ISO NR setting works in N-Log for H.265 and ProRes 422 HQ (stock greys it out), with the noise reduction tables Nikon made for N-Log in the ZR's firmware 2.00 | The menu row is available, the chosen level reaches the noise reduction, and the tables in use match the ZR's. How it looks can only be judged on a camera |
-| 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00, sent the way the ZR sends it. An optional switch extends it to single photos. Experimental | The build sends the fast value after each gain change and the slow value once the gain is steady. The emulator has no image sensor, so the effect comes from a temporary test of the slow value on a real camera |
+| 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00, sent the way the ZR sends it. Always applied in video; the only menu control is an optional switch that extends it to single photos. Experimental | The build sends the fast value after each gain change and the slow value once the gain is steady. The emulator has no image sensor, so the effect comes from a temporary test of the slow value on a real camera |
 
 🟢 works in the emulator · 🟡 partly working · 🔧 in progress, not in the current build
 
@@ -167,7 +167,7 @@ All screenshots come from the emulator. The colour bars are its stand-in for the
   </tr>
   <tr>
     <td><img src="docs/images/nlog-nr-row.png" alt="Video recording menu in N-Log with the High ISO NR row available"><br><sub><b>High ISO NR in N-Log</b>: the row is no longer greyed out</sub></td>
-    <td><img src="docs/images/stills-black-level-row.png" alt="Custom Settings menu with the Stills black level row set to Off"><br><sub><b>Black level flicker fix</b>: the optional switch for single photos</sub></td>
+    <td><img src="docs/images/stills-black-level-row.png" alt="Custom Settings menu with the Stills black level row set to Off"><br><sub><b>Black level flicker fix</b>: always on in video; this optional switch is for single photos only</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/images/open-gate-imenu-strip.png" alt="i-menu frame size strip with the title [FX 3:2] 6048x4032; 30p"><br><sub><b>Open gate in the i-menu</b>: the 3:2 options follow the regular frame sizes on the strip, and the title line reads [FX 3:2].</sub></td>

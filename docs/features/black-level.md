@@ -10,9 +10,9 @@ The ZR's firmware 2.00 lists "reduced noise in dark areas". One of its changes i
 
 ## How you use it
 
-In video and in live view there is nothing to set. While the patch is on, the slow value is sent when a live view or movie mode starts, and after each exposure update once the gain has stopped changing.
+**In video and in live view the fix is always applied while the patch is on. There is nothing to set and no way to switch it off.** The slow value is sent when a live view or movie mode starts, and after each exposure update once the gain has stopped changing.
 
-For single photos there is a switch, off by default: **Stills black level** in the Custom Settings menu, in the shooting/display group next to the burst rows. Off leaves the camera's own capture untouched. On sends the slow value at the start of each single capture as well. High-speed bursts with pre-release take their frames from the live view stream, so they get the slow value either way.
+The only menu control is for single photos, and it has no effect on video. It is off by default: **Stills black level** in the Custom Settings menu, in the shooting/display group next to the burst rows. Off leaves the camera's own capture untouched. On sends the slow value at the start of each single capture as well. High-speed bursts with pre-release take their frames from the live view stream, so they get the slow value either way.
 
 ![Custom Settings menu, Shooting/display group, with the row Stills black level: Off highlighted](../images/stills-black-level-row.png)
 
