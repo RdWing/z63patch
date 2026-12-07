@@ -18,6 +18,8 @@ Both sizes are scaled down from the full sensor height.
 
 With H.265 as the file type, the Frame size/frame rate page of the video recording menu lists the 3:2 entries after the regular ones, marked **[3:2]**. Choose one as you would any frame size. To leave 3:2, choose any regular frame size.
 
+**The i-menu can't choose these sizes yet.** The i-menu's frame-size strip and list have no 3:2 entries for H.265, so a 3:2 size can only be chosen on the Frame size/frame rate page of the video recording menu. While one is stored, the i-menu tile shows it as "3:2 30" (or 25, 24), the strip's cursor sits on the regular 3840×2160 entry of the same frame rate, and the strip's title reads **[3:2]** there. Changing the frame size from the i-menu chooses a regular size; to get 3:2 back, choose the entry again in the menu. Proper 3:2 entries in the i-menu are planned.
+
 ![Frame size/frame rate page for H.265 8-bit with [3:2] 3840x2560; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-8bit.png)
 
 *Emulator screenshot: the [3:2] 3840x2560 entries at 30p, 25p and 24p on the Frame size/frame rate page with H.265 8-bit as file type.*
