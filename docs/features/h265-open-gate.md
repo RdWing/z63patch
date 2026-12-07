@@ -16,9 +16,11 @@ Both sizes are scaled down from the full sensor height.
 
 ## How you use it
 
-With H.265 as the file type, the Frame size/frame rate page of the video recording menu lists the 3:2 entries after the regular ones, marked **[3:2]**. Choose one as you would any frame size. To leave 3:2, choose any regular frame size.
+With H.265 as the file type, the Frame size/frame rate page of the video recording menu lists the 3:2 entries marked **[3:2]**: the 3840×2560 entries come first on the list and the 4800×3200 entries last. Choose one as you would any frame size. To leave 3:2, choose any regular frame size.
 
-**The i-menu can't choose these sizes yet.** The i-menu's frame-size strip and list have no 3:2 entries for H.265, so a 3:2 size can only be chosen on the Frame size/frame rate page of the video recording menu. While one is stored, the i-menu tile shows it as "3:2 30" (or 25, 24), the strip's cursor sits on the regular 3840×2160 entry of the same frame rate, and the strip's title reads **[3:2]** there. Changing the frame size from the i-menu chooses a regular size; to get 3:2 back, choose the entry again in the menu. Proper 3:2 entries in the i-menu are planned.
+**The i-menu can't choose these sizes yet.** The i-menu's frame-size strip and list have no 3:2 entries for H.265, so a 3:2 size can only be chosen on the Frame size/frame rate page of the video recording menu. While one is stored, the strip's cursor sits on the regular 3840×2160 entry of the same frame rate and the strip's title reads **[3:2]** there. Turning the dial to another entry switches to that regular frame size; turning back to the entry you started from brings 3:2 back. Proper 3:2 entries in the i-menu are planned.
+
+**Desqueeze doesn't work with these sizes yet.** With a [desqueeze](desqueeze.md) ratio set, the view stays in its 16:9 standby shape while a 3:2 H.265 clip records, so the picture on screen is squashed vertically by about 15%, and the AF areas probably don't line up with it. The recorded file isn't affected. Set Desqueeze to Off to see the 3:2 frame correctly while recording. A fix is planned.
 
 ![Frame size/frame rate page for H.265 8-bit with [3:2] 3840x2560; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-8bit.png)
 

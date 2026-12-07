@@ -40,6 +40,8 @@ In this build, Reset patch settings also clears stored settings the build can't 
 
 - At 4800×3200 the camera froze after recording in 2 of 20 emulator runs. See [Open gate H.265](features/h265-open-gate.md).
 - The 8-bit 3:2 entries can also appear on the 10-bit list and the other way round. Choosing one that doesn't match the current file type does nothing.
+- With a Desqueeze ratio set, the view doesn't switch to 3:2 while an H.265 3:2 clip records: the picture on screen is squashed vertically by about 15% and the AF areas probably don't line up. The file is unaffected. Set Desqueeze to Off for these sizes.
+- The i-menu has no H.265 3:2 entries. Turning its dial away from the stored entry switches to a regular frame size; turning back restores 3:2.
 - Moving through the menu can clear an H.265 3:2 choice; if the 3:2 frame is gone, choose the entry again.
 
 ## RAW pre-capture
