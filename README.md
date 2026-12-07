@@ -114,7 +114,7 @@ These are in no particular order. Items marked *feasibility* first need research
 - Improved eye-detection AF
 
 **Playback and menus**
-- Desqueeze in playback and previews
+- ~~Desqueeze in playback and previews~~ → built but untested, see [Anamorphic desqueeze](docs/features/desqueeze.md)
 - N-RAW quality names in playback, such as "N-RAW FINE"
 - Translated menus (the new rows are English only for now)
 
