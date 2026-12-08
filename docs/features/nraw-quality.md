@@ -1,6 +1,6 @@
 # N-RAW quality tiers
 
-Status: 🟢 works in the emulator. Never run on a camera.
+Status: 🟢 works in the emulator. Not yet checked on a camera.
 
 ## What it does
 

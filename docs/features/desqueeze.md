@@ -1,6 +1,6 @@
 # Anamorphic desqueeze
 
-Status: 🟢 works in the emulator. Never run on a camera.
+Status: 🟢 works in the emulator. Not yet checked on a camera.
 
 ## What it does
 
@@ -29,7 +29,7 @@ All in the emulator:
 ## Still unknown
 
 - The electronic viewfinder. Desqueeze is built for it, but the emulator can't show it, so it needs a real camera.
-- Playback. The build also adjusts clip playback and the paused preview so they show the desqueezed shape while a ratio is set. The emulator can't play back recorded clips at all, so this has never been seen on a screen and needs a real camera.
+- Playback. The build also adjusts clip playback and the paused preview so they show the desqueezed shape while a ratio is set. The emulator can't play back recorded clips at all, so this has not yet been seen on a screen and needs a real camera.
 - The ratio isn't stored with the clip. Playback is expected to follow whatever ratio is set at the time, for every clip, including ones shot without an anamorphic lens. Set Desqueeze to Off to view those normally.
 - HDMI output.
 

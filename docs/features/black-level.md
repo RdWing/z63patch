@@ -1,6 +1,6 @@
 # Black level flicker fix
 
-Status: 🟢 in the build, experimental. The build sends the settings in the emulator. The effect of the main setting was measured on a real camera with a temporary change, not with this build, and the full sequence has never run on a Z6III.
+Status: 🟢 in the build, experimental. The build sends the settings in the emulator. The effect of the main setting was measured on a real camera with a temporary change, not with this build, and the full sequence has not yet been checked on a camera.
 
 ## What it does
 
@@ -16,11 +16,11 @@ The only menu control is for single photos, and it has no effect on video. It is
 
 ![Custom Settings menu, Shooting/display group, with the row Stills black level: Off highlighted](../images/stills-black-level-row.png)
 
-*Emulator screenshot: the Stills black level row in the Shooting/display group of the Custom Settings menu, set to Off.*
+*The Stills black level row in the Shooting/display group of the Custom Settings menu, set to Off.*
 
 ![Stills black level page with the options Off and On](../images/stills-black-level-options.png)
 
-*Emulator screenshot: the Stills black level page with Off and On.*
+*The Stills black level page with Off and On.*
 
 ## Measured on a camera
 

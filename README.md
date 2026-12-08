@@ -16,31 +16,33 @@
 
 <img src="docs/images/open-gate-6k-30p.png" width="640" alt="Frame size/frame rate menu with [FX 3:2] 6048x4032; 30p highlighted">
 
-<sub>The Z6III's own Frame size/frame rate menu, in the emulator. The <b>[FX 3:2]</b> entries are new: full-sensor open gate at 6K and 4K.</sub>
+<sub>The Z6III's own Frame size/frame rate menu. The <b>[FX 3:2]</b> entries are new: full-sensor open gate at 6K and 4K.</sub>
 
 </div>
 
 ---
 
 > [!CAUTION]
-> **This has never been installed on a real camera, and you should not try yet.**
-> Every build this project produces is marked `DO_NOT_FLASH`. A firmware crash early in startup could leave a Z6III that cannot be recovered without Nikon service. There are no install instructions here on purpose.
+> **Installing this is at your own risk.**
+> v0.2.1 has been installed on my own Z6III, and it starts. That is one camera and no promise for yours. A failed install, or a patched firmware that doesn't start, can leave a camera unusable: assume there is no way back. Every build this project produces is marked `DO_NOT_FLASH`, and there are no install instructions here on purpose.
 
 > [!IMPORTANT]
-> **Help fund a test camera.** Development is stuck in the emulator because I can't risk bricking my only Z6III. A dedicated test body would let this move to real hardware. The goal is **$3,000**. [Support on Ko-fi](https://ko-fi.com/rdwing) or [read more](#support-the-hardware-testing).
+> **Help fund a test camera.** Testing has started on my only Z6III, which is also my working camera, so the riskier tests can't be done on it. A dedicated test body would allow them. The goal is **$3,000**. [Support on Ko-fi](https://ko-fi.com/rdwing) or [read more](#support-the-hardware-testing).
 
 ## Current status
 
-- Every feature in the table below works in an emulator of the Z6III that runs the camera's own firmware.
-- Nothing has been installed on a real camera yet. The first install hasn't happened.
+- v0.2.1 is installed on my own Z6III (firmware C2.01). The camera starts, and the arm file switches the patch on.
+- **Don't record in the H.265 3:2 modes.** Both 3:2 sizes, 3840×2560 and 4800×3200, can be selected on the camera, but trying to record in either locked up the live display. Don't record in these modes until this has been investigated.
+- Also seen on that camera: after arming, menus sometimes show blank lines (for example in the video recording menu), which clear after pressing up or down, and some of the new 3:2 labels are cut off. See [known limits](docs/known-limits.md#seen-on-a-camera).
+- Every other feature has not yet been checked on a camera. The table below shows results from an emulator of the Z6III that runs the camera's own firmware.
 - The sensor setting behind the [black level flicker fix](docs/features/black-level.md) was measured on my own Z6III as a temporary setting that the camera forgets at power off. Nothing was flashed for that test.
-- If an installed firmware fails to start, there is no known way to recover the camera without Nikon service.
+- If an installed firmware fails to start, treat the camera as unrecoverable.
 
 ## What this is
 
 The Z6III shares its processor (EXPEED 7) and much of its firmware with the Nikon ZR. Some features the ZR has are missing from the Z6III, even though the hardware can probably handle them. z63patch aims to add them back, plus a number of new features neither camera has.
 
-Because the changes go into the camera's own firmware, the new options show up in Nikon's menus and save like any other setting. The aim is a tool working professionals can rely on, so colour and the small details get the same care as the headline features. Development and testing happen in a full-system emulator that boots the unmodified Z6III firmware.
+Because the changes go into the camera's own firmware, the new options show up in Nikon's menus and save like any other setting. The aim is a tool working professionals can rely on, so colour and the small details get the same care as the headline features. Development and most testing happen in a full-system emulator that boots the unmodified Z6III firmware. Testing on a camera has started.
 
 ## Features
 
@@ -49,7 +51,7 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 | | Feature | What you get | Status in the emulator |
 | :---: | --- | --- | --- |
 | 🟢 | **[Open gate RAW](docs/features/open-gate.md)** | Full-sensor 3:2 N-RAW at 6048×4032 (6K) and 4032×2688 (4K), each at 60p, 50p, 30p, 25p and 24p, chosen as a frame size in the menu or the i-menu, with a 3:2 view and AF area | Selection, live view and AF work; short 3:2 test clips have the correct size and rate information. Whether the sensor can read the full height at 60p and 50p can only be shown on a camera |
-| 🟡 | **[Open gate H.265](docs/features/h265-open-gate.md)** | 3:2 recording in H.265: 3840×2560 in 8-bit and 10-bit, and 4800×3200 in 10-bit, at 30p, 25p and 24p. Experimental | One short clip at each size recorded with the right size in the file. At 4800×3200 the emulated camera froze after recording in 2 of 20 runs, cause unknown |
+| 🟡 | **[Open gate H.265](docs/features/h265-open-gate.md)** | 3:2 recording in H.265: 3840×2560 in 8-bit and 10-bit, and 4800×3200 in 10-bit, at 30p, 25p and 24p. Experimental | **On my camera, trying to record in either 3:2 size locked up the live display: don't record in these modes until this has been investigated.** In the emulator, one short clip at each size recorded with the right size in the file. At 4800×3200 the emulated camera froze after recording in 2 of 20 runs, cause unknown |
 | 🟡 | **[ProRes 422 grades](docs/features/prores-grades.md)** | HQ, Standard, LT and Proxy instead of HQ only | Menus and indicators work; the emulator can't record ProRes, so this needs a real camera |
 | 🟡 | **[ProRes RAW quality](docs/features/prores-raw-quality.md)** | Standard ProRes RAW next to the stock HQ, for smaller files. Experimental | The menu page works and the camera asks its encoder for the chosen grade; the emulator can't record ProRes RAW, so this needs a real camera |
 | 🟢 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 60%, 45%, 30% and 20% of the stock bitrate | Test recordings set Nikon's encoder to the chosen bitrate (checked at 100% and 60%) |
@@ -196,16 +198,15 @@ The patch is published as a source-only patcher. It runs on your own computer, w
 
 The emulator can show that a patch behaves correctly. It can't show whether a real camera will accept the update and write it safely, or whether the camera can be restored if something goes wrong. Cameras get bricked at exactly those steps.
 
-If the patched firmware crashes before the camera reaches its Setup menu, there is no known way for an owner to put the original firmware back, because Nikon's normal update path needs a working menu.
+If the patched firmware crashes before the camera reaches its Setup menu, Nikon's normal update path can't be used to put the original firmware back, because it needs a working menu. Treat such a camera as lost.
 
-So hardware testing goes in small steps, each on a camera that can be lost:
+Testing has started on my own Z6III. It's my only one and my working camera, which limits how risky a test on it can be. The riskier steps need a camera that can be lost:
 
 ```mermaid
 flowchart LR
-    A["Emulator<br/>development"]:::done --> B["Fund a<br/>test body"]:::now
-    B --> C["Unmodified update<br/>on the test body"]
-    C --> D["Smallest<br/>possible patch"]
-    D --> E["One feature<br/>at a time"]
+    A["Emulator<br/>development"]:::done --> B["Careful tests on<br/>my own camera"]:::now
+    B --> C["Fund a<br/>test body"]
+    C --> D["Riskier tests<br/>on the test body"]
     classDef done fill:#2da44e,stroke:#2da44e,color:#fff
     classDef now fill:#ff5e5b,stroke:#ff5e5b,color:#fff
 ```
@@ -221,13 +222,13 @@ What the project does to reduce the risk:
 - **Small footprint.** Only the camera's main firmware is changed. The other parts of Nikon's update file are passed through unchanged, and the camera's startup program is never touched. The patch doesn't write to the camera's firmware memory itself. Its settings are saved through the camera's own settings save.
 - **Checked inputs and outputs.** The patcher accepts only Nikon's unmodified C2.01 file and the matching key material. It then checks the patched result independently and refuses to write it if anything is outside the expected changes.
 
-None of this removes the main risk: if a patched firmware fails to start on a real camera, **<ins>there is no known way to recover it</ins>**.
+None of this removes the main risk: if a patched firmware fails to start on a real camera, **<ins>treat the camera as unrecoverable</ins>**.
 
 ## Support the hardware testing
 
-I only have one Z6III, and it's my working camera. I can't risk bricking it, so development has stalled at the emulator.
+I only have one Z6III, and it's my working camera. Testing on it has started, but I can't risk bricking it, so the riskier tests have to wait.
 
-What the project needs is a dedicated test body: a used Z6III that only ever receives experimental firmware. With one, testing can move to real hardware without putting anyone's main camera at risk. **The goal is $3,000**, and every contribution brings real-hardware testing closer.
+What the project needs is a dedicated test body: a used Z6III that only ever receives experimental firmware. With one, the riskier tests can happen without putting anyone's main camera at risk. **The goal is $3,000**, and every contribution brings those tests closer.
 
 <div align="center">
 

@@ -1,6 +1,6 @@
 # ProRes RAW quality
 
-Status: 🟡 partly working, experimental. Never run on a camera.
+Status: 🟡 partly working, experimental. Not yet checked on a camera.
 
 ## What it does
 
@@ -25,7 +25,7 @@ With ProRes RAW as the file type, the **Video quality (ProRes RAW)** page in the
 
 ![Video quality (ProRes RAW) page with the options HQ and Normal and a Reset patch settings entry](../images/prores-raw-quality.png)
 
-*Emulator screenshot: the Video quality (ProRes RAW) page with HQ and Normal.*
+*The Video quality (ProRes RAW) page with HQ and Normal.*
 
 ## Design notes
 

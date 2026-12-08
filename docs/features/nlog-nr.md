@@ -1,6 +1,6 @@
 # High ISO NR in N-Log
 
-Status: 🟢 works in the emulator. Never run on a camera.
+Status: 🟢 works in the emulator. Not yet checked on a camera.
 
 ## What it does
 
@@ -20,11 +20,11 @@ It applies to all three [Log types](log.md), since S-Log3 and Log3G10 are chosen
 
 ![Video recording menu in N-Log with the High ISO NR row highlighted and set to NORM, while Set Picture Control, HLG quality and Active D-Lighting are greyed out](../images/nlog-nr-row.png)
 
-*Emulator screenshot: High ISO NR available in the video recording menu with N-Log and H.265 10-bit, while the rows N-Log doesn't use stay greyed out.*
+*High ISO NR available in the video recording menu with N-Log and H.265 10-bit, while the rows N-Log doesn't use stay greyed out.*
 
 ![High ISO NR page with the options High, Normal, Low and Off](../images/nlog-nr-options.png)
 
-*Emulator screenshot: the High ISO NR options with N-Log selected.*
+*The High ISO NR options with N-Log selected.*
 
 ## Design notes
 

@@ -1,6 +1,6 @@
 # ProRes 422 grades
 
-Status: 🟡 partly working. Never run on a camera.
+Status: 🟡 partly working. Not yet checked on a camera.
 
 ## What it does
 
@@ -19,7 +19,7 @@ With ProRes 422 as the file type, a quality page in the video recording menu off
 
 ![ProRes quality page with the options HQ, Standard, LT and Proxy](../images/prores-quality.png)
 
-*Emulator screenshot: the ProRes 422 quality page with its four grades.*
+*The ProRes 422 quality page with its four grades.*
 
 ProRes RAW has its own quality page: see [ProRes RAW quality](prores-raw-quality.md).
 

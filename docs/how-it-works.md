@@ -1,6 +1,6 @@
 # How the patch behaves
 
-This page describes how the current build is meant to behave on a camera. All of it has been checked only in an emulator of the Z6III. Nothing has been installed on a real camera yet. See [known limits](known-limits.md) for what is untested or behaves differently than you might expect.
+This page describes how the current build is meant to behave on a camera. v0.2.1 has been installed on the author's own Z6III (firmware C2.01): the camera starts, and the arm file switches the patch on. Everything else here has so far been checked only in an emulator of the Z6III. See [known limits](known-limits.md) for what has been seen on that camera, what is untested and what behaves differently than you might expect.
 
 ## One build, off until you switch it on
 

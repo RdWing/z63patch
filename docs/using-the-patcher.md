@@ -1,7 +1,7 @@
 # Using the patcher
 
 > [!CAUTION]
-> **Nothing this patcher makes has been installed on a real camera.** Its output is marked `DO_NOT_FLASH` and is named so that the camera won't pick it up. If a patched firmware fails to start, there is no known way to recover the camera without Nikon service. This page explains how to build and check the file. It doesn't explain how to install it.
+> **Installing what this patcher makes is at your own risk.** A v0.2.1 file has been installed on one Z6III, the author's own, and that camera starts. That is no promise for any other camera. The output is marked `DO_NOT_FLASH` and is named so that the camera won't pick it up. If a patched firmware fails to start, assume the camera can't be recovered. This page explains how to build and check the file. It doesn't explain how to install it.
 
 The patcher is a command-line tool that runs on your own computer. It reads your copy of Nikon's official Z6III C2.01 firmware file and your key material, builds the patched firmware from them, checks the result and writes a new update file. Nothing is downloaded, and nothing is sent anywhere.
 
@@ -141,7 +141,7 @@ The arm file is an on/off switch for the whole patch. With it on the card, every
 ## At your own risk: an installable file name
 
 > [!WARNING]
-> **Read this section only if you have decided to accept the risk of losing your camera.** Nothing this patcher makes has been installed on a real camera. Whether a Z6III accepts a patched update file is not known. If the patched firmware doesn't start, there is no known way to recover the camera without Nikon service. The project gives no install instructions and doesn't ask anyone to test builds on their own camera.
+> **Read this section only if you have decided to accept the risk of losing your camera.** A patched v0.2.1 update file has been accepted by one Z6III, the author's own. That is no promise that any other camera will accept it. If the patched firmware doesn't start, assume the camera can't be recovered. The project gives no install instructions and doesn't ask anyone to test builds on their own camera.
 
 The patcher can write the update file under the name the camera recognises, `Z6_3_0201.bin`, instead of `Z6_3_0201.bin.DO_NOT_FLASH`. This needs a deliberate option whose value is a statement that you understand the risk:
 

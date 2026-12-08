@@ -1,6 +1,6 @@
 # H.265 bitrate tiers
 
-Status: 🟢 works in the emulator. Never run on a camera.
+Status: 🟢 works in the emulator. Not yet checked on a camera.
 
 ## What it does
 
@@ -22,11 +22,11 @@ With H.265 as the file type, a quality row in the video recording menu offers th
 
 ![Video quality (H.265) page with the options 100%, 60%, 45%, 30% and 20% and a Reset patch settings entry](../images/h265-quality.png)
 
-*Emulator screenshot: the five H.265 bitrate tiers, labelled 100%, 60%, 45%, 30% and 20%.*
+*The five H.265 bitrate tiers, labelled 100%, 60%, 45%, 30% and 20%.*
 
 ![Video recording menu with the Video quality (H.265) row highlighted at 60%, above the Desqueeze and Log type rows](../images/video-menu-patch-rows.png)
 
-*Emulator screenshot: the H.265 quality, Desqueeze and Log type rows in the video recording menu.*
+*The H.265 quality, Desqueeze and Log type rows in the video recording menu.*
 
 ## Design notes
 

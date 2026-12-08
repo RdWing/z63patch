@@ -2,6 +2,17 @@
 
 These are the known limits of how the current build behaves. Each feature page lists its own open questions as well.
 
+## Seen on a camera
+
+v0.2.1 has been installed on the author's own Z6III (firmware C2.01). The camera starts, and the arm file switches the patch on. Seen on that camera so far:
+
+- **Don't record in the H.265 3:2 modes.** Both H.265 3:2 sizes, 3840×2560 and 4800×3200, can be selected, but trying to record in either locked up the live display. Don't record in these modes until this has been investigated. See [Open gate H.265](features/h265-open-gate.md).
+- After arming, menus sometimes show blank lines, for example in the video recording menu. They clear after pressing up or down.
+- Some of the new 3:2 labels are cut off: in the Frame size/frame rate menu, and in the live view standby display with H.265 3:2 selected.
+- With H.265 10-bit as file type, the Frame size/frame rate page lists the [3:2] 3840x2560 rows twice (30p, 25p and 24p, then the same three again). One of the two blocks does nothing when chosen; it will be removed in the next version.
+
+Every other feature has not yet been checked on a camera.
+
 ## Power-on in movie mode with a stored 3:2 choice or desqueeze ratio
 
 If you switch the camera on with the lever at movie and a 3:2 frame size or a desqueeze ratio was already selected, the patch switches on but the 3:2 frame and the desqueezed view don't appear straight away. They take effect at the first of these:
@@ -50,6 +61,7 @@ What the limit costs:
 
 ## Open gate H.265
 
+- **Don't record in the H.265 3:2 modes.** On the author's camera, trying to record in either 3:2 size locked up the live display. See [Seen on a camera](#seen-on-a-camera).
 - At 4800×3200 the camera froze after recording in 2 of 20 emulator runs. See [Open gate H.265](features/h265-open-gate.md).
 - The 8-bit 3:2 entries can also appear on the 10-bit list and the other way round. Choosing one that doesn't match the current file type does nothing.
 - With a Desqueeze ratio set, a 3:2 H.265 recording shows in its desqueezed 3:2 shape from v0.2.1 (in v0.2.0 the view stayed squashed). While it records, AF points can't be moved into the top and bottom strips of the frame, the same as with Desqueeze Off.
@@ -68,7 +80,7 @@ What the limit costs:
 - In video and live view there is no switch. The settings are sent whenever the patch is on.
 - The sensor keeps the last value until the camera is switched off. Switching the patch off in the middle of a session doesn't undo it; a power cycle does.
 - With Stills black level Off, single photos are captured as on stock, but a photo taken from live view follows a live view in which the slow value was sent. Its effect on stills has not been measured.
-- The fast value is sent with every gain change, many times a second while the exposure is moving. This has never run on a Z6III sensor.
+- The fast value is sent with every gain change, many times a second while the exposure is moving. This has not yet been checked on a Z6III sensor.
 - At ISO 4500 to 5600 the fix doesn't help, and it can be slightly worse there than stock.
 
 ## Display

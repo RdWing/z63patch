@@ -1,6 +1,9 @@
 # Open gate H.265
 
-Status: 🟡 partly working, experimental. Never run on a camera.
+Status: 🟡 partly working, experimental. On a camera, both sizes can be selected, but trying to record locked up the live display.
+
+> [!WARNING]
+> **Don't record in the H.265 3:2 modes.** On my own Z6III, both 3:2 sizes, 3840×2560 and 4800×3200, could be selected, but trying to record in either locked up the live display. Don't record in these modes until this has been investigated.
 
 ## What it does
 
@@ -24,11 +27,11 @@ With H.265 as the file type, the Frame size/frame rate page of the video recordi
 
 ![Frame size/frame rate page for H.265 8-bit with [3:2] 3840x2560; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-8bit.png)
 
-*Emulator screenshot: the [3:2] 3840x2560 entries at 30p, 25p and 24p on the Frame size/frame rate page with H.265 8-bit as file type.*
+*The [3:2] 3840x2560 entries at 30p, 25p and 24p on the Frame size/frame rate page with H.265 8-bit as file type.*
 
 ![Frame size/frame rate page for H.265 10-bit with [3:2] 4800x3200; 30p highlighted, followed by 25p and 24p](../images/h265-open-gate-frame-size-10bit.png)
 
-*Emulator screenshot: the [3:2] 4800x3200 entries at 30p, 25p and 24p, which come last on the page with H.265 10-bit as file type.*
+*The [3:2] 4800x3200 entries at 30p, 25p and 24p, which come last on the page with H.265 10-bit as file type.*
 
 ## Design notes
 
@@ -41,8 +44,8 @@ Each 3:2 size is recorded as a taller version of a regular size the camera alrea
 
 ## Still unknown
 
-- Whether the real sensor and H.265 encoder accept these sizes at all. Only a camera can answer this.
-- **4800×3200 is the riskier of the two.** It needs more encoder memory than any stock mode, with a calculated margin of about 2 MB. In the emulator the camera froze after recording in 2 of 20 runs at this size, and never in 18 runs of the matching stock size. The cause is not known and may lie in the emulator. If a camera froze this way, switching it off and on would clear it.
+- Whether the sensor and H.265 encoder can record these sizes. On a camera, trying to record in either size locked up the live display. The cause is being investigated.
+- **4800×3200 is the riskier of the two.** It needs more encoder memory than any stock mode, with a calculated margin of about 2 MB. In the emulator the camera froze after recording in 2 of 20 runs at this size, and never in 18 runs of the matching stock size. The cause is not known and may lie in the emulator.
 - 50p and 60p, which are not built.
 - Real-length clips, heat, sustained recording time, and the remaining-time figures.
 - The 3:2 view while recording and playback of these clips on the camera.
