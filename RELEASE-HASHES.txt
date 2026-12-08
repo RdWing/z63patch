@@ -6,8 +6,8 @@
 # Input: Nikon's unmodified Z6III C2.01 update file
 2369c01dcc194c1b9517e91ad2ee8bab8ff03cf52635473404ce8553b59ce131  Z6_3_0201.bin
 # Output of package.py --recipe arm-time-all --build-gate (DO NOT FLASH)
-88942fc94386d8a63242b85c9c4f40e726e47992104137bc40b3d355f9807b2e  Z6_3_0201.bin.DO_NOT_FLASH
+84de9861db5fc5d8463b8e37929b78728b73267b83e915d5ef3c3a1f58482f21  Z6_3_0201.bin.DO_NOT_FLASH
 # The patched main firmware image inside it (tools/build_arm_time.py --stage s7-all2)
-6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76  MAIN (s7-all2 image)
+d2ccaf4e64743fbb685e4495be3371ea42875abdb8c996a5bbf4ab01e47a2441  MAIN (s7-all2 image)
 # The arm file (tools/make_arm_file.py)
-b1d3d6e7a3117e60b46a4b809bd88ad99505bac869cc35ae0873a18921d5092f  Z63ARM.BIN
+56782732aba28d6416917704a029b93bb45c2bdf7e383a7f0c731117161066f6  Z63ARM.BIN

@@ -341,7 +341,7 @@ class Interlocks(unittest.TestCase):
         return bytes(c)
 
     def test_reviewed_image_passes_every_interlock(self):
-        self.assertEqual(hashlib.sha256(self.image).hexdigest(), '6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76')
+        self.assertEqual(hashlib.sha256(self.image).hexdigest(), 'd2ccaf4e64743fbb685e4495be3371ea42875abdb8c996a5bbf4ab01e47a2441')
         out = PG.check_gate_main(self.stock, self.image)
         self.assertTrue(all(out['checks'].values()))
         self.assertEqual(out['records'], 344)
@@ -445,7 +445,7 @@ class RealPackage(unittest.TestCase):
         packet, manifest = PG.build_gate_package(raw, material)
         again, _ = PG.build_gate_package(raw, material)
         self.assertEqual(packet, again)
-        self.assertEqual(manifest['main_sha256'], '6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76')
+        self.assertEqual(manifest['main_sha256'], 'd2ccaf4e64743fbb685e4495be3371ea42875abdb8c996a5bbf4ab01e47a2441')
         self.assertEqual(manifest['status'], 'DO_NOT_FLASH')
         self.assertTrue(all(manifest['checks'].values()))
         self.assertNotIn(material.key.hex(), repr(manifest))

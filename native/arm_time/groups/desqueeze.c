@@ -22,7 +22,17 @@
  *    ratio (old z63_og_view_window, (0,170)-(1024,510) at 2.00x; R-PLAY-2); the window and mask
  *    words are the shared sites lv_window and lv_mask, G7's hooks first (z63h_lv_window_g7,
  *    z63h_lv_mask_g7: the bodies of G7's own former records on those words);
- *  - playback fit: an open-gate clip latched by G10 (+0x38) is fitted as 3:2 (old og fit; R-PLAY-1);
+ *  - H.265 3:2 recording view (G10 +0x30, H.265 3:2 builds only; 0 in every other build): with a
+ *    ratio set, the stock 16:9 window of a recording G10 decided to show as 3:2 becomes the rows
+ *    0..682 before the ratio, as with open gate (G10's own hook only rewrites the stock 16:9 rows,
+ *    so after the squeeze it would not act), recorded with native rows 0..682 as an open-gate
+ *    recording records them, so the AF frame, touch, navigator and lit points map as with open gate
+ *    (g7_og_map; the window and mask adapters keep g7_og_pass). G10's recording-end event puts the
+ *    squeezed 3:2 rows back to the squeezed standby rows (when G7 is composed), and the first view
+ *    pass after it (+0x30 = 2) forces the window recompute, which records the standby rows again.
+ *    With desqueeze off both leave everything to G10;
+ *  - playback fit: an open-gate clip latched by G10 (+0x38) is fitted as 3:2 (old og fit; R-PLAY-1),
+ *    the 3:2 result held to what one playback output slot (or stock's own fit) allows (g7_pb_cap);
  *  - navigator: the 16:9 inset becomes the 3:2 one in place before the squeeze (R-AF-3);
  *  - paused preview: the shared site pb_preview, G10's hook first (R-PLAY-1);
  *  - the two open-gate references that only an emulator or the camera can decide are compile-time
@@ -62,8 +72,8 @@
  * refresh 0x403A4BF0 only when recorded rows can map (never in photo LV).
  *
  * G10 (open gate): read only through z63g_peer_state(p, Z63_STATE_G10): +0 (og_active, u8), +3
- * (the plan mode, u8) and +0x38 (the play latch, u64), and only while G10 is selected and live
- * (z63g_phase(p, 10) != 0); +0 only while +3 is set (G10's reader rule og_plan_kind: G10 may
+ * (the plan mode, u8), +0x30 (the H.265 3:2 recording view, u8) and +0x38 (the play latch, u64),
+ * and only while G10 is selected and live (z63g_phase(p, 10) != 0); +0 only while +3 is set (G10's reader rule og_plan_kind: G10 may
  * pre-set +0 in photo view with +3 clear). Without G10 in the build (not selectable at arming)
  * that is 0: open gate off. */
 #include <stdint.h>
@@ -170,6 +180,15 @@ static u32 g7_og_latched(u64 p){
     u32 k=z63g_peer_state(p,Z63_STATE_G10)[1];
     return k==6u||k==4u;
 }
+/* G10's H.265 3:2 recording view (+0x30): 1 decided at a record-start pass, 2 ended at the
+ * recording-end event until the next view pass; written by G10 only, in H.265 3:2 builds only. */
+#define G7_HV_VIEW     0x30u
+#define G7_HV_DECIDED  1u
+#define G7_HV_ENDED    2u
+static u32 g7_hv_view(u64 p){
+    if(!z63g_phase(p,G10))return 0;
+    return z63g_peer_state(p,Z63_STATE_G10)[G7_HV_VIEW];
+}
 #define G7_ROWS_169_Y0 54u    /* stock 16:9 movie window rows (class 1, output 0, GUI 1024 x 682) */
 #define G7_ROWS_169_Y1 630u
 /* Open gate for the window and mask adapters: the coming plan at a menu-close pass, else g7_og. */
@@ -245,6 +264,13 @@ void z63h_lv_window_g7(u64 p,u32 ph,u32 a0,u32 a1,void *rect,u64 r){
         }
         if(og&&full&&(u32)a1<=1&&w->y1>w->y0&&w->y1<=682) {
             w->y0=0;w->y1=682;
+        } else if(full&&(u32)a1<=1u&&w->y0==G7_ROWS_169_Y0&&w->y1==G7_ROWS_169_Y1&&g7_hv_view(p)==G7_HV_DECIDED&&g7_wanted(movie,e)) {
+            /* An H.265 3:2 recording G10 decided to show as 3:2: the rows G10's own hook would
+             * write (it acts on exactly the stock 16:9 rows), then the ratio, as with open gate.
+             * Recorded as the native rows too, as an open-gate recording records them, so the maps
+             * treat it as one (g7_og_map). */
+            w->y0=0;w->y1=682;
+            native=682u<<16;
         } else if(movie&&menu&&full&&(u32)a1<=1u&&w->y0==0&&w->y1==682&&g7_og_latched(p)) {
             /* Lowering at the menu-close pass (emulator: regular pick or H.265 after 3:2):
              * stock's window follows G10's readers, which still hold the open-gate latch at this
@@ -279,6 +305,11 @@ u32 z63h_lv_mask_g7(u64 p,u32 ph,u32 x22){
         u32 menu=g7_menu_pass(p);
         if(menu)e=z63g_acq32(G7_STORED);
         u32 wanted=g7_wanted(g7_view(p,1),e)|(g7_og_pass(p,menu)?8u:0u),recorded=ST32(p,8);
+        /* The first pass after G10 ended its H.265 3:2 recording view (G10 clears the mark after
+         * this hook): with a ratio G10's event has put the window back to the squeezed standby
+         * rows when it held exactly the squeezed 3:2 rows; the recompute gives that window again in
+         * every case and records its rows (until then the recorded rows are the recording's). */
+        if((wanted&7u)&&g7_hv_view(p)==G7_HV_ENDED)mask|=5u;
         if(recorded!=wanted+1) {
             ST32(p,8)=wanted+1;
             /* Movie-view arming (design 3.5): "never recorded" counts as stock, so the first pass
@@ -303,13 +334,19 @@ static int g7_rows(u64 p,struct g7_map *m,u32 og){
 }
 /* The GUI's copy shows exactly the recorded shown rows. */
 static int g7_gui(const struct g7_map *m){return R16(GUI_LV+0xa)==m->y0s&&R16(GUI_LV+0xe)==m->y0s+m->hs;}
-static int g7_map(u64 p,struct g7_map *m){return g7_rows(p,m,g7_og(p))&&g7_gui(m);}
+/* Open gate for the maps: g7_og, or G10's H.265 3:2 recording view while it is decided and the
+ * window adapter recorded its native rows as 0..682 (with a ratio only). Never for the window
+ * and mask adapters (g7_og_pass). */
+__attribute__((noinline)) static u32 g7_og_map(u64 p){
+    return g7_og(p)||(g7_hv_view(p)==G7_HV_DECIDED&&ST32(p,0)==682u<<16);
+}
+static int g7_map(u64 p,struct g7_map *m){return g7_rows(p,m,g7_og_map(p))&&g7_gui(m);}
 /* AF frame, touch, navigator: in open gate the reference is the 3:2 rows 0..682. */
 static int g7_og_reference(u64 p,struct g7_map *m){
 #if !G7_OG_AF_REFERENCE
     (void)p;(void)m;return 1;            /* old combined: the recorded native rows */
 #endif
-    if(!g7_og(p))return 1;
+    if(!g7_og_map(p))return 1;
     if(m->y0s+m->hs>682u||(m->y0s==0&&m->hs==682u))return 0;
     m->y0n=0;m->hn=682u;return 1;
 }
@@ -339,9 +376,9 @@ u64 g7_af_rect(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
 u64 g7_touch(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
     u64 p;u32 ph=g7_live(&p);
     u16 pt[2];struct g7_map m;
-    if(ph&&a0&&g7_rows(p,&m,g7_og(p))) {
+    if(ph&&a0&&g7_rows(p,&m,g7_og_map(p))) {
         stock_gui_refresh();
-        if(g7_rows(p,&m,g7_og(p))&&g7_gui(&m)&&g7_og_reference(p,&m)) {
+        if(g7_rows(p,&m,g7_og_map(p))&&g7_gui(&m)&&g7_og_reference(p,&m)) {
             const volatile u16 *point=(const volatile u16 *)(uintptr_t)a0;
             s32 y=(s32)m.y0n+g7_round(((s32)point[1]-(s32)m.y0s)*(s32)m.hn,(s32)m.hs);
             s32 low=(s32)m.y0n,high=(s32)(m.y0n+m.hn-1u);
@@ -382,14 +419,14 @@ static void g7_nav_og(volatile u64 *at){
 u64 g7_nav_rect(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
     u64 p;u32 ph=g7_live(&p);
     struct g7_map m;
-    if(ph&&a1&&!(a1&7u)&&g7_og(p))g7_nav_og((volatile u64 *)(uintptr_t)a1);
+    if(ph&&a1&&!(a1&7u)&&g7_og_map(p))g7_nav_og((volatile u64 *)(uintptr_t)a1);
     if(ph&&a1&&!(a1&7u)&&g7_map(p,&m)&&g7_og_reference(p,&m)) {
         volatile u64 *at=(volatile u64 *)(uintptr_t)a1;
         u64 rect=*at;
         u32 y0=(u32)(rect>>16)&65535u,y1=(u32)(rect>>48);
         if(y1>y0) {
             u32 h=((y1-y0)*m.hs+m.hn/2u)/m.hn;
-            if(h&&!(g7_og(p)&&h>y1))*at=(rect&~(0xffffull<<16))|((u64)((y1-h)&65535u)<<16);
+            if(h&&!(g7_og_map(p)&&h>y1))*at=(rect&~(0xffffull<<16))|((u64)((y1-h)&65535u)<<16);
         }
     }
     return stock_set_rect(a0,a1,a2,a3,a4,a5,a6,a7);
@@ -417,7 +454,7 @@ static void g7_points(u64 p,u32 result,const volatile u32 *record,u32 count,vola
     if(!g7_view(p,0)||!g7_map(p,&m))return;
     q.h=(s32)m.hs;q.hd=(s32)(grid*9u/16u);
 #if G7_OG_LIT_BASIS
-    if(g7_og(p))q.hd=(s32)((2u*grid+1u)/3u);   /* 10c draws the photo (3:2) layout under open gate */
+    if(g7_og_map(p))q.hd=(s32)((2u*grid+1u)/3u);   /* 10c draws the photo (3:2) layout under open gate */
 #endif
     s32 gap=q.h>q.hd?q.h-q.hd:q.hd-q.h;
     if(gap<=q.hd/64)return;
@@ -433,17 +470,70 @@ u64 g7_lit(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
     return r;
 }
 
+/* ---- playback output slot cap ----
+ * The playback job (0x40D03958) draws a fit result into one slot of the movie playback output
+ * pool: luma at the slot start with pitch align64(3*floor(w/3)) (0x40D03C2C..0x40D03C78), chroma
+ * (4:2:0) right after it at slot + pitch*h, w and h the result rectangle's width and height. Every
+ * slot of the pool of the rear monitor and viewfinder outputs is 0x20F800 bytes (0x40CF5F1C,
+ * 0x40CF5F2C). Stock's own 16:9 fit fits that slot; the 3:2 box of an open-gate clip does not in
+ * the 1600x1200 viewfinder window (1600x1064 needs 2,553,600 bytes). So when the 3:2 result needs
+ * more than one slot, it is held to max(one slot, what stock's own fit of the same call needs):
+ * a pool-6 window then fits its slot, and no window gets more than stock would draw there. The
+ * height steps down to a multiple of 8 within that limit, the width to 3:2 of it (a multiple of
+ * 16, never wider than before), and the box is centred in the old one on an even row. The new
+ * bytes are at most pitch(old w) * new h * 1.5 <= limit, since the pitch does not grow as w
+ * shrinks. Wherever the 3:2 result already fits one slot nothing changes. */
+#define G7_PB_SLOT 0x20F800u
+static s32 g7_s16(const volatile u8 *b){return (s32)(s16)(u16)((u32)b[0]|(u32)b[1]<<8);}
+static void g7_put_s16(volatile u8 *b,s32 v){b[0]=(u8)v;b[1]=(u8)((u32)v>>8);}
+static u32 g7_pb_pitch(u32 w){return (3u*(w/3u)+63u)&~63u;}
+/* Bytes the playback job writes from the slot start for a fit result (0 for an empty rect). */
+static u64 g7_pb_bytes(const volatile u8 *r){
+    s32 w=g7_s16(r+0xa)-g7_s16(r+6),h=g7_s16(r+0xc)-g7_s16(r+8);
+    if(w<=0||h<=0)return 0;
+    return (u64)g7_pb_pitch((u32)w)*(u64)(u32)h*3u/2u;
+}
+/* a0..a7: the caller's own arguments to the fit; the 3:2 result is at a4, the window at a3. */
+__attribute__((noinline)) static void g7_pb_cap(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
+    volatile u8 *result=(volatile u8 *)(uintptr_t)a4;
+    u64 need=g7_pb_bytes(result);
+    if(need<=G7_PB_SLOT)return;
+    u8 own[0x1c]={0};       /* stock leaves it untouched for a media height of 0: no bytes */
+    stock_pb_fit(a0,a1,a2,a3,(u64)(uintptr_t)own,a5,a6,a7);
+    u64 limit=g7_pb_bytes(own);
+    if(limit<G7_PB_SLOT)limit=G7_PB_SLOT;
+    if(need<=limit)return;
+    s32 x0=g7_s16(result+6),y0=g7_s16(result+8);
+    u32 w=(u32)(g7_s16(result+0xa)-x0),h=(u32)(g7_s16(result+0xc)-y0);
+    u32 h2=(u32)(2u*limit/(3u*(u64)g7_pb_pitch(w)))&~7u;
+    u32 w2=3u*h2/2u;
+    if(w2>w)w2=w;
+    w2&=~15u;
+    s32 nx0=x0+(s32)((w-w2)/2u),ny0=(y0+(s32)((h-h2)/2u))&~1;
+    g7_put_s16(result+2,(s32)((w2+63u)&0xffc0u));
+    g7_put_s16(result+4,(s32)h2);
+    g7_put_s16(result+6,nx0);
+    g7_put_s16(result+8,ny0);
+    g7_put_s16(result+0xa,nx0+(s32)w2);
+    g7_put_s16(result+0xc,ny0+(s32)h2);
+}
+
 /* ---- movie playback fit 0x4074AA30(media w, media h, mode, window record, result) ----
  * After the stock fit a result at most 1280 wide gets the height 8*round(h/(8S)), centred. The
  * published ratio applies whatever the current view, as on Z8. */
 u64 g7_pb_fit(u64 a0,u64 a1,u64 a2,u64 a3,u64 a4,u64 a5,u64 a6,u64 a7){
     u64 p;u32 ph=g7_live(&p);
-    u64 media_h=a1;
+    u64 media_w=a0,media_h=a1,mode=a2;
     /* An open-gate clip (G10's play latch) is fitted as 3:2: (3, 2, 1), the old layout's fit
      * arguments (R-PLAY-1); the ratio below still tests the caller's own media height. */
-    if(ph&&g7_og_play(p)){a0=3;a1=2;a2=1;}
+    u32 og=ph&&g7_og_play(p);
+    if(og){a0=3;a1=2;a2=1;}
     u64 r=stock_pb_fit(a0,a1,a2,a3,a4,a5,a6,a7);
     volatile u8 *result=(volatile u8 *)(uintptr_t)a4;const volatile u8 *window=(const volatile u8 *)(uintptr_t)a3;
+    /* The slot cap (above) acts on the substituted result only, before the ratio step and
+     * outside its ACT hold (as the substitution itself), so a refused hold cannot skip it; the
+     * ratio only lowers the height. */
+    if(og&&result&&window)g7_pb_cap(media_w,media_h,mode,a3,a4,a5,a6,a7);
     if(!ph||!result||!window||!(u32)media_h||!z63g_act_enter(p,G7))return r;
     u64 e=z63g_effective(p);
     u32 setting=e?g7_setting(e):0;

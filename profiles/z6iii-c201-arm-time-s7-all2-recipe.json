@@ -3,14 +3,14 @@
   "target": "Z6III C2.01",
   "status": "DO_NOT_FLASH",
   "stage": "s7-all2",
-  "output_sha256": "6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76",
+  "output_sha256": "d2ccaf4e64743fbb685e4495be3371ea42875abdb8c996a5bbf4ab01e47a2441",
   "edits": [
     {
       "offset": 262144,
       "address": "0x401a0000",
       "bytes": 19344,
       "purpose": "arm-time gate core (S7-ALL2)",
-      "after_sha256": "2f5045669f8059e4074db3e6894aa7caebd8c2df194586c50d70d3158972eb76"
+      "after_sha256": "6125db1718f39720b7371ddfafd95f9dbb0abcfc7e9212d70f7cf97a52108acd"
     },
     {
       "offset": 282624,
@@ -78,9 +78,9 @@
     {
       "offset": 438272,
       "address": "0x401cb000",
-      "bytes": 12128,
+      "bytes": 13280,
       "purpose": "arm-time group 7 desqueeze_all2 code",
-      "after_sha256": "bbe36d6dbba26f92bf68a1889944b91773b5c8423e42b7c353ca8e6e8fb2063a"
+      "after_sha256": "276c4fa23130f21ffca173e786aa4d0be5c1f68573e33a2cd583eb3591ccc7ca"
     },
     {
       "offset": 458752,
@@ -134,9 +134,9 @@
     {
       "offset": 507904,
       "address": "0x401dc000",
-      "bytes": 62832,
+      "bytes": 63184,
       "purpose": "arm-time group 10 open_gate_all2 code",
-      "after_sha256": "b3ee269a6d3a61a965ec0e1a6062fff96354e9357f2d2ec06b4ac63108751bf3"
+      "after_sha256": "3deeae5b3a6fa6009ddd471c9b2ba2a1fb5ffeee0b8d95c88254696cc952081e"
     },
     {
       "offset": 589824,
@@ -220,21 +220,21 @@
       "address": "0x401f6000",
       "bytes": 13760,
       "purpose": "arm-time install table (344 records)",
-      "after_sha256": "b3b9e713d0808e52fd3938a98df97015b99cbeceadaacc43a82c6835c9f098c9"
+      "after_sha256": "981615c6d15d9cabe70be51cc67e1f72bca4631775b0f01ed5ca1d4786ea5f30"
     },
     {
       "offset": 655104,
       "address": "0x401fff00",
       "bytes": 64,
       "purpose": "arm-time patch header",
-      "after_sha256": "afe78e970e94990b61d3661994639d9bf129b02bfd74129eac12554c826b10e3"
+      "after_sha256": "db863a93668bff5cec4202b9bf16d2fa5e228fb57aa4e3edd0d9d202907aba78"
     },
     {
       "offset": 216832,
       "address": "0x40194f00",
       "bytes": 112,
       "purpose": "arm-time guard v2 (copied text W3)",
-      "after_sha256": "f1cedb655aa4a41318b4aaf3220bc9d4e104e51069bd795fd2af98828dab1986"
+      "after_sha256": "83c5320f121d1fff94d80307874fc13747f6f2dd035c39f9893b6c43fb7f77b3"
     },
     {
       "offset": 1865356,
@@ -244,7 +244,7 @@
       "after_sha256": "d24b4b1d41c31afa8878599646b0980a1d3a8cde96f49b47d1d5438e4f909ae3"
     }
   ],
-  "stock_digest": "3372b48efc1da3c3e0c6a0df5daedfdeda3bc43412ed69f2fc6dfe714a982b9b",
+  "stock_digest": "8ab46b8d46cbb03552f1face7da7e5e1737a51da61a32b7d9058e6de868cb7da",
   "composition": [
     "marker",
     "menu_all2",
@@ -282,7 +282,7 @@
     "bytes": 19344,
     "end": "0x401a4b90",
     "limit": "0x401a5000",
-    "sha256": "2f5045669f8059e4074db3e6894aa7caebd8c2df194586c50d70d3158972eb76",
+    "sha256": "6125db1718f39720b7371ddfafd95f9dbb0abcfc7e9212d70f7cf97a52108acd",
     "sections": [
       {
         "index": 4,
@@ -1758,25 +1758,25 @@
         "0x401d0000"
       ],
       "address": "0x401cb000",
-      "bytes": 12128,
-      "sha256": "bbe36d6dbba26f92bf68a1889944b91773b5c8423e42b7c353ca8e6e8fb2063a",
+      "bytes": 13280,
+      "sha256": "276c4fa23130f21ffca173e786aa4d0be5c1f68573e33a2cd583eb3591ccc7ca",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401cb000",
-          "bytes": 12112,
+          "bytes": 13252,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata.cst16",
-          "va": "0x401cdf50",
+          "va": "0x401ce3d0",
           "bytes": 16,
           "executable": false
         }
       ],
-      "relocations": 19,
+      "relocations": 21,
       "symbols": {
         "$x": {
           "va": "0x401cb000",
@@ -1787,39 +1787,47 @@
           "bytes": 980
         },
         "g7_view": {
-          "va": "0x401cc20c",
+          "va": "0x401cc2a0",
           "bytes": 100
         },
         "g7_og_pass": {
-          "va": "0x401cc270",
+          "va": "0x401cc304",
           "bytes": 532
         },
         "g7_og_latched": {
-          "va": "0x401cc484",
+          "va": "0x401cc518",
           "bytes": 72
         },
         "g7_numerator": {
-          "va": "0x401cdf50",
+          "va": "0x401ce3d0",
           "bytes": 16
         },
         "g7_og": {
-          "va": "0x401cccf4",
+          "va": "0x401ce110",
           "bytes": 156
         },
+        "g7_og_map": {
+          "va": "0x401ccdcc",
+          "bytes": 116
+        },
         "g7_nav_rec": {
-          "va": "0x401cdd38",
+          "va": "0x401ce1ac",
           "bytes": 88
         },
         "g7_points16": {
-          "va": "0x401cdd90",
+          "va": "0x401ce204",
           "bytes": 356
         },
+        "g7_pb_cap": {
+          "va": "0x401cdabc",
+          "bytes": 652
+        },
         "g7_point": {
-          "va": "0x401cdef4",
+          "va": "0x401ce368",
           "bytes": 92
         },
         "$d": {
-          "va": "0x401cdf50",
+          "va": "0x401ce3d0",
           "bytes": 0
         },
         "z63_settings_valid": {
@@ -1852,34 +1860,34 @@
         },
         "z63h_lv_window_g7": {
           "va": "0x401cbc70",
-          "bytes": 1436
+          "bytes": 1584
         },
         "z63h_lv_mask_g7": {
-          "va": "0x401cc4cc",
-          "bytes": 844
+          "va": "0x401cc560",
+          "bytes": 912
         },
         "g7_af_rect": {
-          "va": "0x401cc818",
+          "va": "0x401cc8f0",
           "bytes": 568
         },
         "g7_touch": {
-          "va": "0x401cca50",
+          "va": "0x401ccb28",
           "bytes": 676
         },
         "g7_nav_rect": {
-          "va": "0x401ccd90",
+          "va": "0x401cce40",
           "bytes": 884
         },
         "g7_lit": {
-          "va": "0x401cd104",
+          "va": "0x401cd1b4",
           "bytes": 1068
         },
         "g7_pb_fit": {
-          "va": "0x401cd530",
-          "bytes": 1088
+          "va": "0x401cd5e0",
+          "bytes": 1244
         },
         "z63h_pb_preview_g7": {
-          "va": "0x401cd970",
+          "va": "0x401cdd48",
           "bytes": 968
         }
       },
@@ -2355,20 +2363,20 @@
         "0x401ec000"
       ],
       "address": "0x401dc000",
-      "bytes": 62832,
-      "sha256": "b3ee269a6d3a61a965ec0e1a6062fff96354e9357f2d2ec06b4ac63108751bf3",
+      "bytes": 63184,
+      "sha256": "3deeae5b3a6fa6009ddd471c9b2ba2a1fb5ffeee0b8d95c88254696cc952081e",
       "sections": [
         {
           "index": 2,
           "name": ".text",
           "va": "0x401dc000",
-          "bytes": 62800,
+          "bytes": 63080,
           "executable": true
         },
         {
           "index": 4,
           "name": ".rodata.str4.4",
-          "va": "0x401eb550",
+          "va": "0x401eb670",
           "bytes": 16,
           "executable": false
         },
@@ -2398,20 +2406,27 @@
         },
         {
           "index": 8,
+          "name": ".rodata",
+          "va": "0x401eb680",
+          "bytes": 56,
+          "executable": false
+        },
+        {
+          "index": 9,
           "name": ".rodata.cst16",
-          "va": "0x401eb560",
+          "va": "0x401eb6c0",
           "bytes": 16,
           "executable": false
         }
       ],
-      "relocations": 301,
+      "relocations": 315,
       "symbols": {
         "$x": {
           "va": "0x401dc000",
           "bytes": 0
         },
         "z63_nraw_configure.indices": {
-          "va": "0x401eb550",
+          "va": "0x401eb670",
           "bytes": 16
         },
         "settings_encode_term": {
@@ -2419,7 +2434,7 @@
           "bytes": 980
         },
         "og_chosen": {
-          "va": "0x401e9adc",
+          "va": "0x401e9bf4",
           "bytes": 540
         },
         "og_words_to_stock": {
@@ -2427,11 +2442,11 @@
           "bytes": 732
         },
         "og_unsync": {
-          "va": "0x401e9cf8",
+          "va": "0x401e9e10",
           "bytes": 1184
         },
         "og_fix_pair": {
-          "va": "0x401ea198",
+          "va": "0x401ea2b0",
           "bytes": 288
         },
         "og_block_mixed": {
@@ -2447,7 +2462,7 @@
           "bytes": 340
         },
         "ent_store": {
-          "va": "0x401ea534",
+          "va": "0x401ea64c",
           "bytes": 380
         },
         "ent_mark": {
@@ -2455,19 +2470,19 @@
           "bytes": 368
         },
         "ent_stored_on": {
-          "va": "0x401ea6b0",
+          "va": "0x401ea7c8",
           "bytes": 36
         },
         "hv_current": {
-          "va": "0x401ea6d4",
+          "va": "0x401ea7ec",
           "bytes": 380
         },
         "ent_next": {
-          "va": "0x401eaafc",
+          "va": "0x401eac14",
           "bytes": 260
         },
         "hv_next": {
-          "va": "0x401ea9f4",
+          "va": "0x401eab0c",
           "bytes": 264
         },
         "ent_commit": {
@@ -2479,7 +2494,7 @@
           "bytes": 344
         },
         "hv_store": {
-          "va": "0x401eac00",
+          "va": "0x401ead18",
           "bytes": 220
         },
         "im_position": {
@@ -2495,15 +2510,15 @@
           "bytes": 484
         },
         "im_title_stock": {
-          "va": "0x401eacdc",
+          "va": "0x401eadf4",
           "bytes": 64
         },
         "hv_title": {
-          "va": "0x401ead1c",
+          "va": "0x401eae34",
           "bytes": 404
         },
         "im_title_text": {
-          "va": "0x401eaeb0",
+          "va": "0x401eafc8",
           "bytes": 112
         },
         "im_next": {
@@ -2511,7 +2526,7 @@
           "bytes": 112
         },
         "og_nrfh_step": {
-          "va": "0x401eb0e0",
+          "va": "0x401eb1f8",
           "bytes": 388
         },
         "og_pb_file": {
@@ -2519,7 +2534,7 @@
           "bytes": 212
         },
         "hv_word_chosen": {
-          "va": "0x401ea850",
+          "va": "0x401ea968",
           "bytes": 420
         },
         "hv_node_ok": {
@@ -2547,7 +2562,7 @@
           "bytes": 220
         },
         "hv_short_store": {
-          "va": "0x401eb474",
+          "va": "0x401eb58c",
           "bytes": 220
         },
         "hv_lv_widget": {
@@ -2558,8 +2573,12 @@
           "va": "0x401e86b4",
           "bytes": 496
         },
+        "ogv_dq_rows": {
+          "va": "0x401eb680",
+          "bytes": 56
+        },
         "og_fix_tier": {
-          "va": "0x401ea2b8",
+          "va": "0x401ea3d0",
           "bytes": 636
         },
         "ent_l4": {
@@ -2627,15 +2646,15 @@
           "bytes": 22
         },
         "hv_word_term": {
-          "va": "0x401eaf20",
+          "va": "0x401eb038",
           "bytes": 448
         },
         "og_ifd_45": {
-          "va": "0x401eb264",
+          "va": "0x401eb37c",
           "bytes": 248
         },
         "og_ifd_step": {
-          "va": "0x401eb35c",
+          "va": "0x401eb474",
           "bytes": 280
         },
         "hv_t1": {
@@ -2663,7 +2682,7 @@
           "bytes": 8
         },
         "$d": {
-          "va": "0x401eb560",
+          "va": "0x401eb6c0",
           "bytes": 0
         },
         "g10_t_d78c": {
@@ -2843,7 +2862,7 @@
           "bytes": 76
         },
         "g10_replan_c": {
-          "va": "0x401e9674",
+          "va": "0x401e978c",
           "bytes": 104
         },
         "z63_nraw_budget": {
@@ -3148,18 +3167,18 @@
         },
         "g10_ogv_stop": {
           "va": "0x401e8f9c",
-          "bytes": 628
+          "bytes": 908
         },
         "og_replan_step": {
-          "va": "0x401e9210",
+          "va": "0x401e9328",
           "bytes": 1124
         },
         "g10_twin_cmp": {
-          "va": "0x401e96dc",
+          "va": "0x401e97f4",
           "bytes": 528
         },
         "z63p_g10": {
-          "va": "0x401e98ec",
+          "va": "0x401e9a04",
           "bytes": 496
         }
       },
@@ -5264,7 +5283,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40394324",
-        "new": "97f8e13d",
+        "new": "97f8e173",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -5281,7 +5300,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x403944fc",
-        "new": "97f8e0c7",
+        "new": "97f8e0fd",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -5298,7 +5317,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x403945f4",
-        "new": "97f8e089",
+        "new": "97f8e0bf",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -5315,7 +5334,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40395064",
-        "new": "97f8dded",
+        "new": "97f8de23",
         "purpose": "AF frame builder call: centre row and height mapped native -> shown on frame copies"
       },
       {
@@ -5332,7 +5351,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4045be6c",
-        "new": "97f5c2f9",
+        "new": "97f5c32f",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -5349,7 +5368,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4045bf3c",
-        "new": "97f5c2c5",
+        "new": "97f5c2fb",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -5366,7 +5385,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4045bf54",
-        "new": "97f5c2bf",
+        "new": "97f5c2f5",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -5383,7 +5402,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4045bf60",
-        "new": "97f5c2bc",
+        "new": "97f5c2f2",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -5400,7 +5419,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4045c0a8",
-        "new": "97f5c26a",
+        "new": "97f5c2a0",
         "purpose": "touch consumer call: GUI refresh, then the touched row mapped shown -> native on a frame copy"
       },
       {
@@ -5417,7 +5436,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40394368",
-        "new": "97f8e367",
+        "new": "97f8e393",
         "purpose": "lit AF points call: after the stock fill, rows rescaled to the shown height"
       },
       {
@@ -5434,7 +5453,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40429a64",
-        "new": "97f68ccb",
+        "new": "97f68cf7",
         "purpose": "navigator: the background rectangle at the caller's [sp+0x48] gets the squeezed height in place before the first set-rect call (the old stores at 0x40429A58/0x40429F98)"
       },
       {
@@ -5451,7 +5470,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4074fdd4",
-        "new": "97e9f5d7",
+        "new": "97e9f603",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5468,7 +5487,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4074fdec",
-        "new": "97e9f5d1",
+        "new": "97e9f5fd",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5485,7 +5504,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4074fe04",
-        "new": "97e9f5cb",
+        "new": "97e9f5f7",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5502,7 +5521,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x4074fe1c",
-        "new": "97e9f5c5",
+        "new": "97e9f5f1",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5519,7 +5538,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40750880",
-        "new": "97e9f32c",
+        "new": "97e9f358",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5536,7 +5555,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x40750898",
-        "new": "97e9f326",
+        "new": "97e9f352",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5553,7 +5572,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x407508b0",
-        "new": "97e9f320",
+        "new": "97e9f34c",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -5570,7 +5589,7 @@
         "tx_pins": 0,
         "owner": "desqueeze_all2",
         "address": "0x407508c8",
-        "new": "97e9f31a",
+        "new": "97e9f346",
         "purpose": "movie playback fit call: after the stock fit, the squeezed height centred"
       },
       {
@@ -9852,10 +9871,10 @@
       "prores_all2": 16,
       "h265_all2": 2811,
       "nraw_all2": 6469,
-      "desqueeze_all2": 8352,
+      "desqueeze_all2": 7200,
       "log_all2": 15120,
       "viewassist_all2": 3036,
-      "open_gate_all2": 2704,
+      "open_gate_all2": 2352,
       "precapture_raw": 4012,
       "nlognr": 1448,
       "blacklevel_seq_optin_all2": 1576
@@ -9865,7 +9884,7 @@
     "address": "0x40194f00",
     "bytes": 112,
     "version": 2,
-    "sha256": "f1cedb655aa4a41318b4aaf3220bc9d4e104e51069bd795fd2af98828dab1986"
+    "sha256": "83c5320f121d1fff94d80307874fc13747f6f2dd035c39f9893b6c43fb7f77b3"
   },
   "entry_hook": {
     "address": "0x4032768c",
@@ -9874,9 +9893,9 @@
   "header": {
     "address": "0x401fff00",
     "magic": "Z63GATE1",
-    "build_id": "a4ff567a235249dd",
+    "build_id": "b8dd52e4b06930ef",
     "version": 1,
-    "crc32": "34fa56da",
+    "crc32": "68ea40e2",
     "entry": "0x401a0000",
     "table": "0x401f6000",
     "records": 344

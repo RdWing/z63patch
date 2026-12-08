@@ -95,6 +95,8 @@ IMMEDIATE_REPLAN = False           # historical: the old design; see REPLAN
 REPLAN = True                      # g10_replan at 0x40F681FC (always built)
 TWIN_COMPARE = False               # option C: only in the variant open_gate_twin
 VIEW_PASS_DEFINE = '-DZ63_OG_VIEW_PASS'   # af_view_kind: only in the variants of the stages without G7
+# (so without it G7 is composed: open_gate_view.c then also builds ogv_dq_stop, the squeezed standby rows
+# at the recording-end event)
 
 PARTS = ('open_gate_geom', 'open_gate_entries', 'open_gate_imenu', 'open_gate_rec', 'open_gate_af', 'open_gate_play')
 # One stage for the group with every part present (each part's tests filter on its own sets), and
@@ -268,7 +270,9 @@ STAGES[_OG_HEVCL_STAGE] = ('marker', 'menu_oghevcl', _HEVCL.name)
 # (gate_groups.all2_variant), so all of them read one
 # record format. G10 here is the two-class variant built from GROUP, not from _VIEW: the stage has G7,
 # whose menu-close prediction drives the window, so the view-pass option stays out (as in s7-all), and
-# G10's H.265 3:2 recording view hooks join G7's on the shared sites lv_window and lv_mask.
+# G10's H.265 3:2 recording view hooks join G7's on the shared sites lv_window and lv_mask (and, the
+# option being out, its recording-end event also puts G7's squeezed 3:2 rows back to G7's squeezed
+# standby rows: ogv_dq_stop).
 from . import ALL2_STAGE as _ALL2_STAGE, all2_variant as _all2_variant   # noqa: E402
 _ALL2 = _all2_variant(_hevc_variant(large=True, base=GROUP), name='open_gate_all2')
 VARIANTS += (_ALL2,)

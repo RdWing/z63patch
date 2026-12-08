@@ -16,13 +16,13 @@ Desqueeze only changes what you see. The recorded file is unchanged, and you des
 
 ## Design notes
 
-The live view is scaled to the chosen ratio and centred, with bars filling the rest of the screen. AF areas, touch focus and the zoom navigator follow the stretched picture, so tapping a face focuses on that face. Desqueeze works together with [open gate RAW](open-gate.md), which suits anamorphic lenses designed for a taller sensor. It doesn't yet work with [open gate H.265](h265-open-gate.md): there the view is squashed while recording.
+The live view is scaled to the chosen ratio and centred, with bars filling the rest of the screen. AF areas, touch focus and the zoom navigator follow the stretched picture, so tapping a face focuses on that face. Desqueeze works together with [open gate RAW](open-gate.md), which suits anamorphic lenses designed for a taller sensor. From v0.2.1 it also works with [open gate H.265](h265-open-gate.md).
 
 ## Tested so far
 
 All in the emulator:
 
-- Every ratio on the rear screen, including with open gate RAW.
+- Every ratio on the rear screen, including with open gate RAW and, at 2.00×, with open gate H.265.
 - AF areas and touch focus following the stretched image.
 - A ratio picked in the menu showing when the menu closes, and returning after a move of the photo/movie lever.
 

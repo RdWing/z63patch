@@ -43,7 +43,8 @@
  * recording (BL 0x40F6E398: the mode event 9, right before the standby plan and the reservation
  * release) ends the view there instead: the window this group changed is put back to the stock
  * 16:9 rows and the state becomes 2; the stop pass then only clears it (no forced recompute: the
- * window already holds what the leaf gives, as at a stock stop pass with mask 0).
+ * window already holds what the leaf gives, as at a stock stop pass with mask 0). Composed with
+ * group 7 (desqueeze), the event also puts back the window group 7 squeezed (ogv_dq_stop).
  * The stored word is not decoded here: hv_on is the session's own decision (made from the stored
  * word at the reservation), so the view follows exactly the session that records.
  * Frames between the record-start pass and the recording plan (still the band) are drawn in the 3:2
@@ -100,12 +101,39 @@ u64 stock_ogv_mode(u64,u64,u64,u64,u64,u64,u64,u64);     /* 0x40F62768 view mode
  * stock call, compared and written as one aligned 64-bit word (the window is copied to the specs
  * outside the view pass, so no reader sees half of it); any other window is left as it is. */
 #define OGV_RECT(y0,y1) (((u64)(y1)<<48)|((u64)OGV_WIDTH<<32)|((u64)(y0)<<16))
+#ifndef Z63_OG_VIEW_PASS
+/* Composed with group 7 (desqueeze; the stages without the view-pass option): with a ratio, group 7
+ * squeezes the 3:2 rows this group's view gives, so during the recording the window holds the 3:2
+ * rows 0..682 squeezed by that ratio. At the event, that window goes back to the stock 16:9 rows
+ * squeezed by the same ratio (group 7's rule on 54..630: nearest even height, ties to even, centred
+ * on an even row), the window group 7 gives in standby, so the first standby frames are drawn there
+ * rather than in the recording's rows until the stop pass. The pairs below are rows y0 | y1 << 16
+ * at ratios 1..7 (x 1.25, 1.30, 1.33, 1.50, 1.60, 1.80, 2.00); any other window is left as it is. */
+static const u32 ogv_dq_rows[7][2]={
+    {68u|614u<<16,112u|572u<<16},{78u|602u<<16,120u|564u<<16},{84u|596u<<16,124u|558u<<16},
+    {114u|568u<<16,150u|534u<<16},{128u|554u<<16,162u|522u<<16},{152u|530u<<16,182u|502u<<16},
+    {170u|510u<<16,198u|486u<<16}};
+static void ogv_dq_stop(void) {
+    u64 w=z63g_ld64(OGV_WINDOW);
+    if((w&0xffff0000ffffull)!=((u64)OGV_WIDTH<<32))return;      /* x0 0, x1 1024 */
+    u32 rows=((u32)(w>>16)&65535u)|(u32)(w>>48)<<16;
+#pragma clang loop unroll(full)
+    for(u32 k=0;k<7u;k++)
+        if(rows==ogv_dq_rows[k][0]) {
+            *(volatile u64 *)(uintptr_t)OGV_WINDOW=OGV_RECT(ogv_dq_rows[k][1]&65535u,ogv_dq_rows[k][1]>>16);
+            return;
+        }
+}
+#endif
 u64 g10_ogv_stop(OG_ARGS) {
     u64 p=z63g_page();
     if((u32)a0==OGV_STOP_EVENT&&p&&z63g_act_enter(p,G10)) {
         if(og_st(p)[OGV_REC]==1u) {
             if(z63g_ld64(OGV_WINDOW)==OGV_RECT(0u,OGV_Y1_32))
                 *(volatile u64 *)(uintptr_t)OGV_WINDOW=OGV_RECT(OGV_Y0_169,OGV_Y1_169);
+#ifndef Z63_OG_VIEW_PASS
+            ogv_dq_stop();
+#endif
             og_put8(p,OGV_REC,OGV_ENDED);
         }
         z63g_act_leave(p,G10);

@@ -36,7 +36,7 @@ NEEDS_MAIN = STOCK and Path(STOCK).is_file() and shutil.which('clang')
 REAL = (os.environ.get('Z63_STOCK_PACKAGE') and os.environ.get('Z63_PACKAGE_KEY') and
         importlib.util.find_spec('cryptography') and shutil.which('clang'))
 OLD_LAYOUT = importlib.util.find_spec('z63patch.verify') and importlib.util.find_spec('z63patch.log_record')
-S7_ALL = '6c1a2d3b5e521bec2e06fd9b63e9b79aab4c3dfa59698bf8d7ad15827f000f76'
+S7_ALL = 'd2ccaf4e64743fbb685e4495be3371ea42875abdb8c996a5bbf4ab01e47a2441'
 
 # Old-layout modules with literal stock bytes (and edit_digest, which only verify uses).
 FORBIDDEN = {'z63patch.verify', 'z63patch.edit_digest', 'z63patch.log_record'}

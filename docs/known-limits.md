@@ -38,22 +38,21 @@ In this build, Reset patch settings also clears stored settings the build can't 
 
 ## Viewfinder playback of open gate RAW clips
 
-**Don't play back open gate N-RAW clips in the viewfinder with this build.** This applies to clips recorded at 6048×4032 or 4032×2688 and to the 1920×1080 proxy files recorded with them.
+**v0.2.0 only: don't play back open gate N-RAW clips in the viewfinder.** In v0.2.0 the viewfinder playback picture of these clips (6048×4032, 4032×2688 and their 1920×1080 proxy files) is larger than the memory the camera sets aside for one playback frame, by about 390 KB per frame. If you still have v0.2.0 installed, review these clips on the rear screen or a computer and set the monitor mode to monitor only.
 
-In the viewfinder the patch asks the camera for a 3:2 playback picture that is larger than the memory the camera sets aside for one playback frame, by about 390 KB per frame. The extra data lands in the neighbouring playback frame. This was found by reading the code after release; it has not been seen on a camera, and the emulator can't play clips. The expected result is a corrupted picture during that playback. Whether it is harmless beyond that is not proven.
+From v0.2.1 the patch limits that picture to the memory available. It was found and fixed by reading the code; it has not been seen on a camera, and the emulator can't play clips, so the fix is checked by tests on the code only.
 
-- Review these clips on the rear screen or on a computer. The rear screen is not affected.
-- Set the monitor mode to monitor only before reviewing them, so the eye sensor can't switch playback to the viewfinder.
-- Setting Desqueeze to Off does not avoid it.
-- Not affected: start-up, live view, photo playback, 16:9 clips, open gate H.265 clips, and desqueeze ratios on any clip.
+What the limit costs:
 
-A fix that limits the viewfinder playback picture to the available memory is planned for the next version.
+- In the viewfinder, an open gate RAW clip plays back at 1344×896, a little smaller than the viewfinder's full width.
+- On some HDMI output modes the playback picture of these clips is smaller than it could be. The limit is deliberately cautious there.
+- The rear screen, other clips and live view are unchanged.
 
 ## Open gate H.265
 
 - At 4800×3200 the camera froze after recording in 2 of 20 emulator runs. See [Open gate H.265](features/h265-open-gate.md).
 - The 8-bit 3:2 entries can also appear on the 10-bit list and the other way round. Choosing one that doesn't match the current file type does nothing.
-- With a Desqueeze ratio set, the view doesn't switch to 3:2 while an H.265 3:2 clip records: the picture on screen is squashed vertically by about 15% and the AF areas probably don't line up. The file is unaffected. Set Desqueeze to Off for these sizes.
+- With a Desqueeze ratio set, a 3:2 H.265 recording shows in its desqueezed 3:2 shape from v0.2.1 (in v0.2.0 the view stayed squashed). While it records, AF points can't be moved into the top and bottom strips of the frame, the same as with Desqueeze Off.
 - The i-menu has no H.265 3:2 entries. Turning its dial away from the stored entry switches to a regular frame size; turning back restores 3:2.
 - Moving through the menu can clear an H.265 3:2 choice; if the 3:2 frame is gone, choose the entry again.
 

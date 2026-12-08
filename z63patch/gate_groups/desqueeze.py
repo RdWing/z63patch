@@ -35,7 +35,10 @@ record: the first one maps the caller's rectangle in place, as the old stores di
 call, the inner rectangle and the frame derived later from [sp+0x48] see the mapped value (a
 copy would leave them native). requires=(2,) (G2, the ratio row and its save); the group reads the published word only.
 G10 is read through z63g_peer_state (open gate off when G10 is absent or not live): +0 og_active
-(window 0..682 before the ratio, navigator 3:2 inset, mask) and +0x38 the play latch (fit).
+(window 0..682 before the ratio, navigator 3:2 inset, mask), +0x30 the H.265 3:2 recording view
+(H.265 3:2 builds only: with a ratio set, the stock 16:9 window of the recording G10 decided to show as
+3:2 becomes 0..682 before the ratio, and the first view pass after G10's recording-end event forces the
+window recompute, so standby is squeezed again) and +0x38 the play latch (fit).
 
 Switches (the one place to change them; each is a camera-emulator item, G10-PLAY-REQUESTS):
   OG_AF_REFERENCE: R-PLAY-5. 'native' (default): with open gate on, the AF frame, touch and

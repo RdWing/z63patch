@@ -27,7 +27,9 @@ the stop event ended it (until the next pass clears it).
 One record of its own (only in those variants): the stock BL 0x40F6E398 -> 0x40F62768 (the mode
 event 9 at the end of a recording, before the standby plan and the reservation release) becomes
 bl g10_ogv_stop, which puts the window back to the 16:9 rows there, so the standby plan's first
-frames are placed in the 16:9 window; the stop pass then only clears the state."""
+frames are placed in the 16:9 window; the stop pass then only clears the state. Composed with G7
+(no view-pass option: s7-all2) it also puts a window holding the 3:2 rows squeezed by one of G7's
+ratios back to the 16:9 rows squeezed by that ratio (G7's standby window; ogv_dq_stop)."""
 from . import Shared, Code, bl_word
 
 SHARED = (Shared(site='lv_window'), Shared(site='lv_mask'))
