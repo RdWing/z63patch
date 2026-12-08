@@ -11,8 +11,6 @@ v0.2.1 has been installed on the author's own Z6III (firmware C2.01). The camera
 - Some of the new 3:2 labels are cut off: in the Frame size/frame rate menu, and in the live view standby display with H.265 3:2 selected.
 - With H.265 10-bit as file type, the Frame size/frame rate page lists the [3:2] 3840x2560 rows twice (30p, 25p and 24p, then the same three again). One of the two blocks does nothing when chosen; it will be removed in the next version.
 
-Every other feature has not yet been checked on a camera.
-
 ## Power-on in movie mode with a stored 3:2 choice or desqueeze ratio
 
 If you switch the camera on with the lever at movie and a 3:2 frame size or a desqueeze ratio was already selected, the patch switches on but the 3:2 frame and the desqueezed view don't appear straight away. They take effect at the first of these:

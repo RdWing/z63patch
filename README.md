@@ -62,7 +62,7 @@ There is one build, and it contains every feature marked 🟢 or 🟡 below. Fea
 | 🟢 | **[High ISO NR in N-Log](docs/features/nlog-nr.md)** | The High ISO NR setting works in N-Log for H.265 and ProRes 422 HQ (stock greys it out), with the noise reduction tables Nikon made for N-Log in the ZR's firmware 2.00 | The menu row is available, the chosen level reaches the noise reduction, and the tables in use match the ZR's. How it looks can only be judged on a camera |
 | 🟢 | **[Black level flicker fix](docs/features/black-level.md)** | Steadier shadows in video: less frame-to-frame jumping of the black level and less green/magenta tint flicker, using a sensor setting from the ZR's firmware 2.00, sent the way the ZR sends it. Always applied in video; the only menu control is an optional switch that extends it to single photos. Experimental | The build sends the fast value after each gain change and the slow value once the gain is steady. The emulator has no image sensor, so the effect comes from a temporary test of the slow value on a real camera |
 
-🟢 works in the emulator · 🟡 partly working · 🔧 in progress, not in the current build
+🟢 working · 🟡 partly working · 🔧 in progress, not in the current build
 
 Click a feature for how it works and what's still unknown.
 
