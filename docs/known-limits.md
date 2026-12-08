@@ -7,7 +7,7 @@ These are the known limits of how the current build behaves. Each feature page l
 v0.2.1 has been installed on the author's own Z6III (firmware C2.01). The camera starts, and the arm file switches the patch on. Seen on that camera so far:
 
 - **Don't record in the H.265 3:2 modes.** Both H.265 3:2 sizes, 3840×2560 and 4800×3200, can be selected, but trying to record in either locked up the live display. Don't record in these modes until this has been investigated. See [Open gate H.265](features/h265-open-gate.md).
-- After arming, menus sometimes show blank lines, for example in the video recording menu. They clear after pressing up or down.
+- After arming, menus sometimes show blank lines, for example in the video recording menu. They show properly after leaving the menu and opening it again.
 - Some of the new 3:2 labels are cut off: in the Frame size/frame rate menu, and in the live view standby display with H.265 3:2 selected.
 - With H.265 10-bit as file type, the Frame size/frame rate page lists the [3:2] 3840x2560 rows twice (30p, 25p and 24p, then the same three again). One of the two blocks does nothing when chosen; it will be removed in the next version.
 

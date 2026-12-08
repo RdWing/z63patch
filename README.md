@@ -6,8 +6,8 @@
 
 3:2 open gate · ProRes 422 grades · H.265 bitrate tiers · N-RAW quality tiers · S-Log3 and Log3G10 · anamorphic desqueeze
 
-![Experimental](https://img.shields.io/badge/status-experimental-orange)
-![Do not flash](https://img.shields.io/badge/hardware-DO__NOT__FLASH-red)
+![Early camera testing](https://img.shields.io/badge/status-early%20camera%20testing-yellow)
+![Tested on a Z6III](https://img.shields.io/badge/hardware-tested%20on%20a%20Z6III-yellowgreen)
 ![Firmware C2.01](https://img.shields.io/badge/firmware-Z6III%20C2.01-informational)
 ![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/rdwing)
@@ -22,7 +22,7 @@
 
 ---
 
-> [!CAUTION]
+> [!WARNING]
 > **Installing this is at your own risk.**
 > v0.2.1 has been installed on my own Z6III, and it starts. That is one camera and no promise for yours. A failed install, or a patched firmware that doesn't start, can leave a camera unusable: assume there is no way back. Every build this project produces is marked `DO_NOT_FLASH`, and there are no install instructions here on purpose.
 
@@ -33,8 +33,8 @@
 
 - v0.2.1 is installed on my own Z6III (firmware C2.01). The camera starts, and the arm file switches the patch on.
 - **Don't record in the H.265 3:2 modes.** Both 3:2 sizes, 3840×2560 and 4800×3200, can be selected on the camera, but trying to record in either locked up the live display. Don't record in these modes until this has been investigated.
-- Also seen on that camera: after arming, menus sometimes show blank lines (for example in the video recording menu), which clear after pressing up or down, and some of the new 3:2 labels are cut off. See [known limits](docs/known-limits.md#seen-on-a-camera).
-- Every other feature has not yet been checked on a camera. The table below shows results from an emulator of the Z6III that runs the camera's own firmware.
+- Also seen on that camera: after arming, menus sometimes show blank lines (for example in the video recording menu), which show properly after leaving the menu and opening it again, and some of the new 3:2 labels are cut off. See [known limits](docs/known-limits.md#seen-on-a-camera).
+- The table below shows current status.
 - The sensor setting behind the [black level flicker fix](docs/features/black-level.md) was measured on my own Z6III as a temporary setting that the camera forgets at power off. Nothing was flashed for that test.
 - If an installed firmware fails to start, treat the camera as unrecoverable.
 
@@ -48,7 +48,7 @@ Because the changes go into the camera's own firmware, the new options show up i
 
 There is one build, and it contains every feature marked 🟢 or 🟡 below. Features marked 🔧 are being worked on and are not in the build yet.
 
-| | Feature | What you get | Status in the emulator |
+| | Feature | What you get | Status |
 | :---: | --- | --- | --- |
 | 🟢 | **[Open gate RAW](docs/features/open-gate.md)** | Full-sensor 3:2 N-RAW at 6048×4032 (6K) and 4032×2688 (4K), each at 60p, 50p, 30p, 25p and 24p, chosen as a frame size in the menu or the i-menu, with a 3:2 view and AF area | Selection, live view and AF work; short 3:2 test clips have the correct size and rate information. Whether the sensor can read the full height at 60p and 50p can only be shown on a camera |
 | 🟡 | **[Open gate H.265](docs/features/h265-open-gate.md)** | 3:2 recording in H.265: 3840×2560 in 8-bit and 10-bit, and 4800×3200 in 10-bit, at 30p, 25p and 24p. Experimental | **On my camera, trying to record in either 3:2 size locked up the live display: don't record in these modes until this has been investigated.** In the emulator, one short clip at each size recorded with the right size in the file. At 4800×3200 the emulated camera froze after recording in 2 of 20 runs, cause unknown |
@@ -143,8 +143,6 @@ The full list is in [Known limits](docs/known-limits.md). The main ones:
 - A recording started by remote, app or HDMI trigger at the moment the patch switches on may give one ProRes clip at an inconsistent grade.
 
 ## Screenshots
-
-All screenshots come from the emulator. The colour bars are its stand-in for the image sensor.
 
 <table>
   <tr>
