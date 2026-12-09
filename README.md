@@ -90,14 +90,20 @@ These are in no particular order. Items marked *feasibility* first need research
 - Dual-card video recording (*feasibility*)
 - Gyro data embedded in recordings, or at least a gyro sidecar file
 - IBIS/VR for video: find and eliminate hitching
+- True 24.00p alongside 23.976p (*feasibility*)
+- Recording time limit, and the limit and remaining-time displays
+- Custom desqueeze ratios, including below 1× for a lens rotated 90°
+- Vertical video orientation tag
 
 **Image quality**
 - ~~Optimized noise reduction for stills and video~~ → [High ISO NR in N-Log](docs/features/nlog-nr.md)
-- DGO mode for stills and video (stretch goal)
+- Dual gain (DGO) mode for stills and video (stretch goal)
 
 **Stills**
 - Sustained C30/C60 RAW bursts
 - SDR RAW+HEIF
+- Flash with focus shift shooting at intervals under 1 second (*feasibility*)
+- Film grain, as on the Zf (*feasibility*)
 
 </td>
 <td valign="top" width="50%">
@@ -109,16 +115,29 @@ These are in no particular order. Items marked *feasibility* first need research
 - `.cube` LUT import and monitoring
 - `.cube` LUT import for stills looks
 - Remove or reprogram the stock Creative Picture Control slots
+- Focus peaking and zebras while a LUT or view assist is on
+- Exposure meter in video mode
+- Histogram and zebras based on the RAW data (*feasibility*)
 
 **Autofocus**
 - Better AF behaviour
 - Improved subject detection
 - Improved eye-detection AF
 
+**Focus aids and controls**
+- Focus peaking only while zoomed in
+- Zoom in when the focus ring turns, and back out on a half-press
+- AF-area modes on more buttons, including the *i* button
+
 **Playback and menus**
 - ~~Desqueeze in playback and previews~~ → built but untested, see [Anamorphic desqueeze](docs/features/desqueeze.md)
 - N-RAW quality names in playback, such as "N-RAW FINE"
 - Translated menus (the new rows are English only for now)
+
+**Other cameras**
+- ZR
+- Z5II
+- Z8
 
 </td>
 </tr>
