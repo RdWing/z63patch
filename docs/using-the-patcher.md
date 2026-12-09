@@ -70,7 +70,7 @@ The camera looks for update files named like `Z6_3_???.BIN` on the card. On an e
 The same input always gives the same output, on any computer. Built from Nikon's unmodified C2.01 file, the patched update file has this SHA-256 hash:
 
 ```text
-faa4d6a54df364fa1b8b4411ecffd4c143e214b790ac30d627f998506851b2f4
+84de9861db5fc5d8463b8e37929b78728b73267b83e915d5ef3c3a1f58482f21
 ```
 
 The patcher already compares its result with this value and refuses to write anything else. To check a written file yourself:
