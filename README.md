@@ -251,7 +251,7 @@ What the project needs is a dedicated test body: a used Z6III that only ever rec
 
 [![Support on Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-ff5e5b?logo=ko-fi&logoColor=white&style=for-the-badge)](https://ko-fi.com/rdwing)
 
-![Test body fund: $165 of $3,000](https://img.shields.io/badge/test%20body%20fund-%24165%20of%20%243%2C000-ff5e5b?style=for-the-badge)
+![Test body fund: $200 of $3,000](https://img.shields.io/badge/test%20body%20fund-%24200%20of%20%243%2C000-ff5e5b?style=for-the-badge)
 
 </div>
 
